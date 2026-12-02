@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e8306e",
+                        "navy-dark": "#2b3345",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211116",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<title>Wedding Planning Dashboard</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-navy-dark dark:text-slate-100 min-h-screen">
+<!-- Header / TopNavBar -->
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-navy-dark/90 backdrop-blur-md border-b border-navy-dark/10 px-6 lg:px-20 py-4">
+<div class="max-w-[1400px] mx-auto flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">favorite</span>
+</div>
+<h1 class="text-navy-dark dark:text-white text-xl font-extrabold tracking-tight">VOWS<span class="text-primary">.</span></h1>
+</div>
+<nav class="hidden md:flex items-center gap-10">
+<a class="text-primary font-bold text-sm" href="#">Dashboard</a>
+<a class="text-navy-dark/70 dark:text-slate-300 hover:text-primary transition-colors font-medium text-sm" href="#">My Plan</a>
+<a class="text-navy-dark/70 dark:text-slate-300 hover:text-primary transition-colors font-medium text-sm" href="#">Vendors</a>
+<a class="text-navy-dark/70 dark:text-slate-300 hover:text-primary transition-colors font-medium text-sm" href="#">Guest List</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 text-navy-dark/60 dark:text-slate-400 hover:bg-navy-dark/5 dark:hover:bg-white/5 rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full border-2 border-white dark:border-navy-dark"></span>
+</button>
+<div class="size-10 rounded-full border-2 border-primary/20 p-0.5">
+<div class="size-full rounded-full bg-cover bg-center" data-alt="User profile avatar of a smiling person" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuABCrLp-FDBsMMqlNKfAiefblV0MjvUVawk0MALzaEVr-oUNuAtqqLOntuD9F0AEyKbcObc_7opXpqDPGtwd25_hflVRzohn89gwbQpjDP-BsBCgA3KpnL3Oh0mnkfA-js2Yr-CrAQxP1MtAhosGze30SHdYkPw18yjNNmkMco4AxfCYyhVWWYBiQE4tcTgp_KLroEgjHJw2EYTuwEzwnU1_lj7fvMej0yGmc0LztEJXESMPS-ix5qt1HRJQLo38x9B0qpZhfTFHcw')"></div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1400px] mx-auto p-6 lg:p-10 space-y-8">
+<!-- Greeting & Countdown Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 bg-white dark:bg-navy-dark rounded-xl p-8 shadow-sm flex flex-col md:flex-row items-center gap-8 border border-navy-dark/5">
+<div class="size-32 rounded-full ring-4 ring-primary/10 overflow-hidden shrink-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="Close up of a happy engaged couple" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBFGY1SZ6UOsyeg4KlBitGYDAJYpwCJODSYw4Oz6S1lW4G8i-uVZ9scHxIv2JVuZ1bm3QzmWY_r9KQg3ep9-Zb5fI9JrBPyNTAdGZJh1dPSrplleOJoRomuTFJfhQW7mNjbiJMea7sVd-s3kiS2XIynn1XGL5-FjOfCDnIw36VqkF7yn273sSLikXUiYsXciVbBleqx_VlMIT5g8D62Bx8zQIqkPBqCX0iMBU3INIEx6BhdiDTI9RUZO6T-3ZKKootaeoQrtoHnHmg')"></div>
+</div>
+<div class="space-y-4 text-center md:text-left grow">
+<div>
+<h2 class="text-3xl font-extrabold text-navy-dark dark:text-white">Pēteris &amp; Anna, Apsveicam!</h2>
+<p class="text-navy-dark/60 dark:text-slate-400 mt-1">Your big day is approaching fast. Here is your planning status.</p>
+</div>
+<div class="flex flex-wrap gap-4 justify-center md:justify-start">
+<div class="bg-navy-dark/5 dark:bg-white/5 px-4 py-2 rounded-lg text-center min-w-[70px]">
+<span class="block text-2xl font-bold text-primary">124</span>
+<span class="text-[10px] uppercase tracking-widest font-bold opacity-60">Days</span>
+</div>
+<div class="bg-navy-dark/5 dark:bg-white/5 px-4 py-2 rounded-lg text-center min-w-[70px]">
+<span class="block text-2xl font-bold text-navy-dark dark:text-white">12</span>
+<span class="text-[10px] uppercase tracking-widest font-bold opacity-60">Hours</span>
+</div>
+<div class="bg-navy-dark/5 dark:bg-white/5 px-4 py-2 rounded-lg text-center min-w-[70px]">
+<span class="block text-2xl font-bold text-navy-dark dark:text-white">45</span>
+<span class="text-[10px] uppercase tracking-widest font-bold opacity-60">Mins</span>
+</div>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-lg font-bold transition-all shadow-lg shadow-primary/20 shrink-0">
+                    Edit Registry
+                </button>
+</div>
+<div class="bg-navy-dark text-white rounded-xl p-8 relative overflow-hidden flex flex-col justify-between">
+<div class="relative z-10">
+<h3 class="text-xl font-bold mb-2">AI Dress Fitting</h3>
+<p class="text-white/60 text-sm leading-relaxed mb-6">Experience our new virtual fitting room technology for the perfect choice.</p>
+<button class="bg-primary text-white px-6 py-2.5 rounded-lg text-sm font-bold flex items-center gap-2 w-fit">
+                        Start Fitting <span class="material-symbols-outlined text-sm">auto_awesome</span>
+</button>
+</div>
+<div class="absolute -right-10 -bottom-10 opacity-20">
+<span class="material-symbols-outlined text-[180px]">apparel</span>
+</div>
+</div>
+</section>
+<!-- Main Grid (3 Columns) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Column 1 -->
+<div class="space-y-8">
+<!-- Your Vision -->
+<div class="bg-white dark:bg-navy-dark rounded-xl overflow-hidden shadow-sm border border-navy-dark/5">
+<div class="h-48 bg-cover bg-center relative" data-alt="Elegant outdoor wedding reception setup with floral arrangements" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB49CpDahVTFZnTei_Vivw-oA7p6XZCRV4ct9DgrZ98JJX9FQbzdzdShvywVRim-PDqz3sldZTIrIZ4z8YB6ukLDfs8P3p4SsUIAiPRK9B2eYYOsPudgt0wUD1Y9Ih4gVJdBsPe16VpKtWsW2F9D2XVNEzWh-wFoArAKKAUFMLFJChWx4xfbCfAOXeDiRQpXHeu9M6V0cEzpASVJ7XL0_9fFOeciHTUd0O_5erDoOgJrO9iM0gUtCgBeQpDUjjuwkiqf0QaehiqYus')">
+<div class="absolute inset-0 bg-gradient-to-t from-navy-dark/80 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<h3 class="text-white font-bold text-lg">Your Vision</h3>
+<p class="text-white/70 text-xs">Bohemian Garden Theme</p>
+</div>
+</div>
+<div class="p-4 flex justify-between items-center">
+<span class="text-xs font-bold text-navy-dark/40 dark:text-slate-500 uppercase">Moodboard</span>
+<button class="text-primary font-bold text-xs flex items-center gap-1">Update <span class="material-symbols-outlined text-sm">edit</span></button>
+</div>
+</div>
+<!-- Upcoming Tasks -->
+<div class="bg-white dark:bg-navy-dark rounded-xl p-6 shadow-sm border border-navy-dark/5">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-bold text-lg">Upcoming Tasks</h3>
+<span class="bg-primary/10 text-primary px-2 py-1 rounded text-[10px] font-bold">8 PENDING</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="size-6 rounded-full border-2 border-primary flex items-center justify-center shrink-0">
+<div class="size-3 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="grow">
+<p class="text-sm font-semibold">Book Flower Wall</p>
+<span class="text-[10px] text-primary font-bold uppercase tracking-wider">Urgent</span>
+</div>
+</div>
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="size-6 rounded-full border-2 border-navy-dark/20 flex items-center justify-center shrink-0"></div>
+<div class="grow">
+<p class="text-sm font-semibold">Finalize Menu</p>
+<span class="text-[10px] text-orange-500 font-bold uppercase tracking-wider">Medium</span>
+</div>
+</div>
+<div class="flex items-center gap-4 group cursor-pointer opacity-50">
+<div class="size-6 rounded-full bg-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-sm">check</span>
+</div>
+<div class="grow">
+<p class="text-sm font-semibold line-through">Send Invitations</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 2 -->
+<div class="space-y-8">
+<!-- Budget Status -->
+<div class="bg-white dark:bg-navy-dark rounded-xl p-6 shadow-sm border border-navy-dark/5">
+<h3 class="font-bold text-lg mb-4">Budget Status</h3>
+<div class="flex justify-between items-end mb-2">
+<div>
+<span class="text-3xl font-extrabold text-navy-dark dark:text-white">$14,250</span>
+<span class="text-navy-dark/40 dark:text-slate-500 text-sm"> / $25,000</span>
+</div>
+<span class="text-primary font-bold text-sm">57% Spent</span>
+</div>
+<div class="w-full bg-navy-dark/5 dark:bg-white/5 h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[57%] rounded-full shadow-[0_0_10px_rgba(232,48,110,0.3)]"></div>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-4">
+<div class="bg-background-light dark:bg-white/5 p-3 rounded-lg">
+<p class="text-[10px] font-bold text-navy-dark/40 dark:text-slate-500 uppercase">Paid</p>
+<p class="font-bold text-sm text-green-500">$9,200</p>
+</div>
+<div class="bg-background-light dark:bg-white/5 p-3 rounded-lg">
+<p class="text-[10px] font-bold text-navy-dark/40 dark:text-slate-500 uppercase">Pending</p>
+<p class="font-bold text-sm text-primary">$5,050</p>
+</div>
+</div>
+</div>
+<!-- Wedding Day Timeline -->
+<div class="bg-white dark:bg-navy-dark rounded-xl p-6 shadow-sm border border-navy-dark/5">
+<h3 class="font-bold text-lg mb-6">Day Timeline</h3>
+<div class="space-y-6 relative before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-[2px] before:bg-navy-dark/5 dark:before:bg-white/5">
+<div class="flex gap-6 relative">
+<div class="size-4 rounded-full bg-primary border-4 border-white dark:border-navy-dark z-10 shrink-0 mt-1"></div>
+<div>
+<p class="text-xs font-bold text-primary">14:00 PM</p>
+<p class="text-sm font-bold">Ceremony Starts</p>
+<p class="text-xs text-navy-dark/50 dark:text-slate-500">St. Peter's Cathedral</p>
+</div>
+</div>
+<div class="flex gap-6 relative">
+<div class="size-4 rounded-full bg-primary/30 border-4 border-white dark:border-navy-dark z-10 shrink-0 mt-1"></div>
+<div>
+<p class="text-xs font-bold text-navy-dark/40 dark:text-slate-500">16:30 PM</p>
+<p class="text-sm font-bold">Photo Session</p>
+<p class="text-xs text-navy-dark/50 dark:text-slate-500">Royal Garden Park</p>
+</div>
+</div>
+<div class="flex gap-6 relative">
+<div class="size-4 rounded-full bg-primary/30 border-4 border-white dark:border-navy-dark z-10 shrink-0 mt-1"></div>
+<div>
+<p class="text-xs font-bold text-navy-dark/40 dark:text-slate-500">19:00 PM</p>
+<p class="text-sm font-bold">Dinner &amp; Party</p>
+<p class="text-xs text-navy-dark/50 dark:text-slate-500">Grand Ballroom</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Column 3 -->
+<div class="space-y-8">
+<!-- Guest List -->
+<div class="bg-white dark:bg-navy-dark rounded-xl p-6 shadow-sm border border-navy-dark/5">
+<h3 class="font-bold text-lg mb-6">Guest List Overview</h3>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="text-center p-4 rounded-xl bg-primary/5 border border-primary/10">
+<p class="text-2xl font-extrabold text-primary">82</p>
+<p class="text-[10px] font-bold text-navy-dark/60 dark:text-slate-400 uppercase">Confirmed</p>
+</div>
+<div class="text-center p-4 rounded-xl bg-navy-dark/5 dark:bg-white/5 border border-navy-dark/10">
+<p class="text-2xl font-extrabold text-navy-dark dark:text-white">14</p>
+<p class="text-[10px] font-bold text-navy-dark/60 dark:text-slate-400 uppercase">Declined</p>
+</div>
+</div>
+<div class="flex -space-x-3 overflow-hidden">
+<div class="inline-block size-10 rounded-full ring-2 ring-white dark:ring-navy-dark bg-cover" data-alt="Headshot of a wedding guest" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAOnEQ0CLjF4jR6hUQD6kfsisFnFu26AGkH-uiRHgfE5rv3sqtMPema3zXZNrLlamQectQWJxX48AFzgjTwOROn0VipDVQlItr8f61S0VZb06EkM3g_jWR0P5YxwI806WyPx07dHbuc9E6hUtugA6dRSvkGfSZbfbOoDdXOZMgjHBvSCXGOlsnwKkUmAMD5UoyWSeHO0Puy_S_TAyFrNUR1t0sANnqGhI9qf2Qm_lOcHT-_YfElGkQ_tHtuyMjClMGk12NXVZlpkZY')"></div>
+<div class="inline-block size-10 rounded-full ring-2 ring-white dark:ring-navy-dark bg-cover" data-alt="Headshot of a wedding guest" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA4QyAFLrjryI5eiG0Wp7MpYZ_hMoW9X9eYovBNoP2rRQ_rTVMJVVh9rI16nFIbql3xaQP7BWI7nnvi3u_ZUuCHnEoyfSNGGubFU3ZCtmeC0aUaKBnowEMoVsg8Ed95WunrwhFtwVhAK4YLLag-7XTDepWXbwJwugQMxyVQAlvWjilbNLEQKw8toHH4ZU1dGnG3VzveLK3rMUHkXBpg6OXXZJyGniaSnKj_GJlpLlZMH4HUirea3Ak3zWB-Xe7L0eakIFiaghOwSck')"></div>
+<div class="inline-block size-10 rounded-full ring-2 ring-white dark:ring-navy-dark bg-cover" data-alt="Headshot of a wedding guest" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDKJfhD8nAU74MvfWzXk4QCIXSMVGux5kYKdSlRj9R1FccKgc0LpdNRmd-HWdGHPGzeBlKMl3HZORprny9n5891M-ZqCXrbUBFCseMp_fL35u4ml0xWDKAeQtdAibPjgd0AFU9tAfk9bpf36ka0o0zVIDXsP0AfTIpgMyUDoS1KR9YqH8Wp4Sbl2YSSyN-7Ph2xsjYpWeudwULzVADgcQgq2tL2cphIo9j-o1CCXAyo0MTF2frp_eopw1V7pwujH-4UIziXbbPbgSk')"></div>
+<div class="inline-block size-10 rounded-full ring-2 ring-white dark:ring-navy-dark bg-cover" data-alt="Headshot of a wedding guest" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBmmKh5FKlrjRu-emAaz8yE4B3sjRVeL9P-EMMJfH4qIfqK43QvqEkeHuxKhH1QJN-72GG_2BF6alMUxQuFiEsOoGvQSJla0MJomNJ4vCNu5bSyKmfxgR1NpxlPFihq2EJMtiT5KxuCc6bClZfvIbKWuPEvduIsIWL5_RCR7lB07zRQkvd3xm1mxc3xkE2OGp85q470AxDjkdXZvsQHSk7BEdIqF96BVo8Vhr5xbtyb2jBcfEpZqWFl0htqNhqcksHzm2hliLSkwxY')"></div>
+<div class="inline-block size-10 rounded-full ring-2 ring-white dark:ring-navy-dark bg-navy-dark/10 flex items-center justify-center text-[10px] font-bold">+78</div>
+</div>
+</div>
+<!-- Vendors Status -->
+<div class="bg-white dark:bg-navy-dark rounded-xl p-6 shadow-sm border border-navy-dark/5">
+<h3 class="font-bold text-lg mb-4">Vendor Status</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-navy-dark/5 dark:hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">restaurant</span>
+<span class="text-sm font-bold">Catering</span>
+</div>
+<span class="text-[10px] font-bold text-green-500 bg-green-500/10 px-2 py-1 rounded">BOOKED</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-navy-dark/5 dark:hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">photo_camera</span>
+<span class="text-sm font-bold">Photography</span>
+</div>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-1 rounded">QUOTED</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-navy-dark/5 dark:hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">music_note</span>
+<span class="text-sm font-bold">Live Band</span>
+</div>
+<span class="text-[10px] font-bold text-navy-dark/30 dark:text-slate-500 bg-navy-dark/5 dark:bg-white/5 px-2 py-1 rounded">PENDING</span>
+</div>
+</div>
+</div>
+<!-- Wedding Albums -->
+<div class="bg-white dark:bg-navy-dark rounded-xl p-6 shadow-sm border border-navy-dark/5">
+<h3 class="font-bold text-lg mb-4">Wedding Albums</h3>
+<div class="grid grid-cols-2 gap-2">
+<div class="aspect-square rounded-lg bg-cover" data-alt="Close up of wedding rings on lace" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBAd7oEF4gFSPRacXtZAElNpl-gsi5Nb_pQGWIAN-0ad11Gqbg7_TAhofd3Ei5C_75juoyZ6YNE6JViU6OG95vBBfRw9QKjyuBQZdr5f6AJPq18XyjKrWYYY_GzvT8HSu6FiRZX7cQuTKlWk6HK2cKq6N3bihlyjfPvlNenfRW0ATy7oSKivudTMgbu65F8UF_PloMfzIa7-Fs3OVh16KabIMls3KBwgJkK_QXzqcl-PLtWM-gwjbj-A3wWJEHz-dWj9CdUOvWR79g')"></div>
+<div class="aspect-square rounded-lg bg-cover" data-alt="Bridesmaids holding colorful flower bouquets" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBSQleC0iVDbKJf9SukAOrrwUKHIvWb60TWTf4opu7QSETpGcsH-dFLV1GalPxzq6MPmRQ3YAVvXrUXEwl7dLfVTaJEdFnrTnDAhsrYrp3dod6aOb4WL_KTGN0VclSzhf5PhBmX5tUZ00lFPTvepA3y0fpF2OviTJST911SoSkBWdkEWHoBxX2yy_JdycCU73v-zaZaMCa6RvwG_WSPe95yUHV2l34SvBVoLNYyKYLyHueUy9pvLNtQhQPSIg81C2ZET4uZzt5rpxk')"></div>
+<div class="aspect-square rounded-lg bg-cover" data-alt="A beautifully decorated multi-tier wedding cake" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAu1ifEhEXr7QJaxiMXeVABugKOAdksQHYF5aByCr0qTzzoNxynUEsDJeU5jZEQ4O0M4ZC1vTX96BQLCbk1ALNoscug602fz3UA1Omi0dUPY1axeyEt5rb5n5p9Kpv4Tl6TFi0TBTbX4aVWEYApaho5-Sw9wZAB4KXK9tX0e9G-MKu88ZclhgkaVCqmDim0uXq2Q9_DMQTEctzmlkdxJEuCeaU0D_sx2x4Q0V35BTsqoB3H-0yr86Wqi82EQeHNBEWAF7I4Q47vhho')"></div>
+<div class="aspect-square rounded-lg bg-cover" data-alt="Wedding invitation suite with calligraphy" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDzqrMAQfrx67-4x7cs3q6gnJpOlo1Jy1Y3VpzJFXNsNjKZqwnNKTJf2NgDNMw0Sro0WqdcZ5aQv7kJR4Tl4Aal2yx8NvFQvI_tvuAuf8HM4syWuKMV5LsmiiBX_Vnzq7NLTl-prlDWfUU4jJiXKD703igcKoVHP2SAJ-OlpNNDT0YuDpuVJgghADp6Sjk4QF5ithmXPHxhPcLMsQKvUQ99u8FgwDkIWdgsDLsh7x2HsdopCxnxfVUMTedLT2wYZfXwz0xEOy6Wwr0')"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-navy-dark text-white pt-16 pb-8 px-6 lg:px-20 mt-20">
+<div class="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-white/10 pb-12 mb-8">
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="size-6 bg-primary rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-xs">favorite</span>
+</div>
+<h2 class="text-white text-lg font-extrabold tracking-tight">VOWS.</h2>
+</div>
+<p class="text-white/50 text-sm leading-relaxed max-w-xs">Making your special day effortless and perfectly organized. The modern standard for premium wedding planning.</p>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-sm uppercase tracking-widest text-primary">Quick Links</h4>
+<div class="grid grid-cols-2 gap-4">
+<a class="text-white/60 hover:text-white text-sm" href="#">Dashboard</a>
+<a class="text-white/60 hover:text-white text-sm" href="#">Guest List</a>
+<a class="text-white/60 hover:text-white text-sm" href="#">Registry</a>
+<a class="text-white/60 hover:text-white text-sm" href="#">Vendors</a>
+</div>
+</div>
+<div class="space-y-4">
+<h4 class="font-bold text-sm uppercase tracking-widest text-primary">Follow Our Journey</h4>
+<div class="flex gap-4">
+<a class="size-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">share</span>
+</a>
+<a class="size-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">alternate_email</span>
+</a>
+<a class="size-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+</a>
+</div>
+<p class="text-white/50 text-xs">support@vowsplanner.com</p>
+</div>
+</div>
+<div class="max-w-[1400px] mx-auto flex flex-col md:row justify-between items-center gap-4 text-white/40 text-[10px] font-bold uppercase tracking-widest">
+<p>© 2024 VOWS PLANNING SYSTEM. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-8">
+<a class="hover:text-white" href="#">Privacy Policy</a>
+<a class="hover:text-white" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</body></html>

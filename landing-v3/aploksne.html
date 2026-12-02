@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aploksne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Caveat:wght@500;700&family=Nunito+Sans:opsz,wght@6..12,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --kraft:#e8d9bd; --kraft-d:#d6c29d; --paper:#fffaf0; --ink:#22305a; --ink-s:#4b5680;
+  --red:#e2483d; --mustard:#f2b134; --mint:#6fbf9a; --sky:#7fb3e6; --plum:#9b5ba8;
+  --accent:var(--red); --accent-2:var(--mustard);
+  --shadow:0 1px 0 rgba(34,48,90,.08),0 10px 24px -10px rgba(60,40,10,.35);
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--kraft);color:var(--ink)}
+body{font-synthesis:none;font-family:"Nunito Sans",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden;
+  background-image:radial-gradient(rgba(120,90,40,.10) 1px,transparent 1.4px),radial-gradient(rgba(255,255,255,.25) 1px,transparent 1.6px);
+  background-size:7px 7px,13px 13px;background-position:0 0,3px 5px}
+h1,h2,h3{font-family:"Young Serif",serif;line-height:1.02;margin:0;letter-spacing:-.02em}
+.hand{font-family:"Caveat",cursive;font-weight:700}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px dashed var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:40;background:rgba(232,217,189,.86);backdrop-filter:blur(8px);border-bottom:2px dashed rgba(34,48,90,.18)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Young Serif",serif;font-weight:800;font-size:22px;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:50% 50% 50% 6px;background:var(--accent);transform:rotate(-12deg);box-shadow:inset -4px -4px 0 rgba(0,0,0,.12);transition:background .4s}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-weight:700;font-size:15px}
+.nav nav a{text-decoration:none;opacity:.8}.nav nav a:hover{opacity:1;text-decoration:underline wavy var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--paper);padding:10px 18px;border-radius:999px;font-weight:800;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s;text-decoration:none}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.solid{background:var(--accent);color:#fff;transition:background .4s,transform .15s,box-shadow .15s}
+
+/* hero */
+.hero{padding:56px 0 40px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,96px);font-weight:800}
+.hero h1 em{font-style:italic;color:var(--accent);transition:color .4s}
+.hero p.lead{font-size:20px;max-width:30ch;color:var(--ink-s);margin:20px 0 28px}
+.note{display:inline-block;font-size:26px;color:var(--ink-s);transform:rotate(-3deg);margin-top:18px}
+.note svg{vertical-align:middle}
+
+.desk{position:relative;height:560px;touch-action:none}
+.envelope{position:absolute;left:50%;top:58%;width:min(440px,92%);aspect-ratio:1.45;transform:translate(-50%,-50%) rotate(-3deg);}
+.env-back{position:absolute;inset:0;background:#f4e7cd;border-radius:8px;box-shadow:var(--shadow)}
+.letter{position:absolute;left:6%;right:6%;top:8%;height:88%;background:var(--paper);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.12);
+  transform:translateY(var(--ly,0px));transition:transform .7s cubic-bezier(.2,.9,.25,1.15);padding:22px 22px 18px;overflow:hidden;z-index:2}
+.letter .tag{font:800 11px/1 "Nunito Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--accent);transition:color .4s}
+.letter h3{font-size:32px;margin:8px 0 6px}
+.letter .meta{font-size:14px;color:var(--ink-s)}
+.letter .drop{margin-top:14px;border:2px dashed rgba(34,48,90,.28);border-radius:10px;height:84px;display:grid;place-items:center;font-size:22px;color:rgba(34,48,90,.45);position:relative;transition:background .2s,border-color .2s}
+.letter .drop.hot{background:rgba(226,72,61,.07);border-color:var(--accent)}
+.stamped{position:absolute;inset:0;display:grid;place-items:center}
+.stamp-ink{font:900 26px/1 "Young Serif";letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border:4px double currentColor;border-radius:8px;transform:rotate(-9deg) scale(1.6);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s;mix-blend-mode:multiply;
+  -webkit-mask:radial-gradient(circle at 30% 40%,#000 60%,transparent 61%) 0 0/9px 9px,linear-gradient(#000,#000);-webkit-mask-composite:source-over}
+.stamp-ink.on{transform:rotate(-9deg) scale(1);opacity:.88}
+.env-front{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:8px;overflow:hidden}
+.env-front:before{content:"";position:absolute;inset:0;background:
+  linear-gradient(to top right,#efdfc0 50%,transparent 50.4%) left bottom/51% 100% no-repeat,
+  linear-gradient(to top left,#ead8b6 50%,transparent 50.4%) right bottom/51% 100% no-repeat,
+  linear-gradient(to top,#e6d2ad 0,#e6d2ad 0) ;}
+.env-front:after{content:"";position:absolute;left:0;right:0;bottom:0;height:56%;background:linear-gradient(170deg,transparent 49.6%,#f1e2c5 50%),linear-gradient(190deg,transparent 49.6%,#f1e2c5 50%);background-size:51% 100%,51% 100%;background-position:right bottom,left bottom;background-repeat:no-repeat}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;transform-origin:top center;z-index:4;transform:rotateX(var(--fa,0deg));transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.flap:before{content:"";position:absolute;inset:0;background:#e9d4ab;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 2px rgba(0,0,0,.15))}
+.seal{position:absolute;left:50%;top:78%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--accent);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 3px 6px rgba(0,0,0,.25);display:grid;place-items:center;color:#fff;font:800 22px "Young Serif";transition:background .4s;border:none;pointer-events:auto}
+.envelope.open .flap{z-index:1}
+.envelope.open .letter{z-index:5;box-shadow:0 18px 40px -12px rgba(60,40,10,.45)}
+.envelope.open .seal{opacity:0;pointer-events:none;transition:opacity .2s}
+.hint{position:absolute;top:6%;left:50%;transform:translateX(-50%) rotate(2deg);font-size:26px;white-space:nowrap;color:var(--ink-s);transition:opacity .3s}
+.envelope.open ~ .hint{opacity:0}
+.stamps{position:absolute;right:0;bottom:0;display:flex;gap:10px;flex-direction:column;align-items:flex-end;opacity:0;transform:translateY(12px);transition:.4s .4s;z-index:6}
+.desk.ready .stamps{opacity:1;transform:none}
+.stamp{touch-action:none;user-select:none;border:none;background:var(--paper);padding:8px 14px 8px 10px;border-radius:6px;box-shadow:var(--shadow);font-weight:800;font-size:14px;display:flex;gap:8px;align-items:center;
+  -webkit-mask:radial-gradient(circle 4px at 4px 50%,transparent 98%,#000) -4px 0/100% 12px,radial-gradient(circle 4px at calc(100% - 0px) 50%,transparent 98%,#000) 4px 0/100% 12px;-webkit-mask-composite:source-in;mask-composite:intersect}
+.stamp b{width:22px;height:22px;border-radius:5px;display:block}
+.stamp.dragging{position:fixed;z-index:100;pointer-events:none;transform:rotate(-6deg) scale(1.08);box-shadow:0 18px 30px -8px rgba(0,0,0,.4)}
+.mini-phone{position:absolute;left:-6px;bottom:0;width:150px;height:290px;border-radius:30px;background:#151a33;padding:8px;box-shadow:var(--shadow);transform:rotate(-8deg);z-index:5}
+.mini-phone .scr{height:100%;border-radius:23px;background:var(--paper);overflow:hidden;padding:26px 12px 10px;font-size:11px;position:relative}
+.mini-phone .scr:before{content:"";position:absolute;top:8px;left:50%;width:46px;height:12px;margin-left:-23px;border-radius:9px;background:#151a33}
+.mini-phone .qr{width:100%;aspect-ratio:1;margin:8px 0;background:
+  conic-gradient(var(--ink) 25%,transparent 0 50%,var(--ink) 0 75%,transparent 0) 0 0/16px 16px;border:6px solid var(--paper);outline:2px solid var(--ink);border-radius:6px;image-rendering:pixelated}
+.mini-phone .st{font-weight:800;font-size:12px;padding:6px 8px;border-radius:8px;background:#eef0f7;transition:background .3s,color .3s}
+
+/* sections */
+section{padding:72px 0}
+.kicker{font-family:"Caveat";font-size:28px;color:var(--accent);transform:rotate(-2deg);display:inline-block;transition:color .4s}
+h2{font-size:clamp(34px,4.6vw,58px);font-weight:750;margin:4px 0 14px;max-width:18ch}
+.sub{max-width:52ch;color:var(--ink-s);font-size:18px}
+.sheet{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);position:relative}
+.tape{position:absolute;width:96px;height:26px;background:rgba(255,245,200,.7);top:-12px;left:50%;margin-left:-48px;transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* themes / stickers */
+.theme-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;margin-top:28px}
+.sticker-tray{display:flex;flex-wrap:wrap;gap:14px}
+.sticker{border:none;background:var(--paper);border-radius:50%;width:96px;height:96px;display:grid;place-items:center;box-shadow:0 0 0 5px #fff,var(--shadow);transform:rotate(var(--rot,0deg));transition:transform .25s cubic-bezier(.3,1.6,.5,1);position:relative;touch-action:none;user-select:none}
+.sticker:hover{transform:rotate(var(--rot,0deg)) scale(1.06)}
+.sticker span{position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);font:700 20px "Caveat";white-space:nowrap}
+.sticker[aria-pressed=true]{box-shadow:0 0 0 5px #fff,0 0 0 9px var(--ink),var(--shadow)}
+.sticker svg{width:52px;height:52px}
+.cake-card{padding:30px 28px 26px;min-height:380px;display:grid;grid-template-rows:auto 1fr auto}
+.cake-card .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cake-card h3{font-size:32px}
+.cake-stage{position:relative;display:grid;place-items:center;padding:20px 0 6px}
+.cake{width:240px;max-width:80%}
+.cake .layer{transition:fill .5s}
+.flame{transform-origin:50% 100%;animation:fl 1.1s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scaleY(.86) skewX(-6deg)}}
+.blown .flame{opacity:0;transition:opacity .2s}
+.placed{position:absolute;width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);animation:pop .35s cubic-bezier(.3,1.7,.5,1)}
+.placed svg{width:36px;height:36px}
+@keyframes pop{from{transform:scale(.2) rotate(-30deg)}}
+.palette{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--ink-s)}
+.palette i{width:22px;height:22px;border-radius:50%;display:block;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.1);transition:background .4s}
+
+/* guests board */
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px;margin-top:34px}
+.postit{border:none;text-align:left;padding:18px 16px 16px;min-height:150px;background:#fff6b8;box-shadow:0 12px 18px -12px rgba(0,0,0,.45);transform:rotate(var(--rot));transition:transform .2s,background .3s;position:relative;border-radius:2px 2px 18px 2px}
+.postit:hover{transform:rotate(0) translateY(-3px)}
+.postit .fam{font:700 28px/1 "Caveat"}
+.postit .kids{font-size:14px;color:var(--ink-s);margin-top:6px}
+.postit .chip{display:inline-block;margin-top:10px;font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.07)}
+.postit .state{position:absolute;right:12px;bottom:10px;font:700 22px "Caveat"}
+.postit[data-s=yes]{background:#cdeedb}.postit[data-s=maybe]{background:#ffe2b0}.postit[data-s=no]{background:#f3d0d0}
+.tally{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px;align-items:flex-end}
+.tally div{font:800 54px/1 "Young Serif"}.tally small{display:block;font:700 14px "Nunito Sans";color:var(--ink-s);margin-top:6px}
+.tally .alg{font:700 24px/1.2 "Caveat";color:var(--red);max-width:24ch}
+
+/* program strip */
+.strip{margin-top:34px;padding:26px 0 26px;background:var(--paper);box-shadow:var(--shadow);position:relative;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
+.strip ol{list-style:none;margin:0;padding:0 28px 14px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.strip li button{width:100%;border:none;background:none;text-align:left;padding:8px 4px;position:relative}
+.strip time{font:800 24px "Young Serif";display:block}
+.strip li span{font-size:15px}
+.strip li .scribble{position:absolute;left:0;top:50%;width:100%;height:30px;margin-top:-10px;pointer-events:none}
+.strip li .scribble path{stroke:var(--accent);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset .5s ease,stroke .4s}
+.strip li.done .scribble path{stroke-dashoffset:0}
+.strip li.done span,.strip li.done time{opacity:.55}
+.progress-note{font:700 26px "Caveat";margin:6px 0 0 28px;color:var(--ink-s)}
+
+/* privacy */
+.privacy{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.lock-card{padding:28px;transform:rotate(1.5deg)}
+.lock-card label{display:flex;gap:12px;align-items:center;font-weight:800;cursor:pointer;margin-bottom:16px}
+.switch{appearance:none;width:52px;height:30px;border-radius:99px;background:#cfc6b4;position:relative;cursor:pointer;transition:background .25s;margin:0;flex:none}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.5,.5,1);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.switch:checked{background:var(--ink)}.switch:checked:after{transform:translateX(22px)}
+.preview-row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px dashed rgba(34,48,90,.2);font-size:15px}
+.preview-row b{transition:filter .3s}
+.blurme{filter:blur(5px)}
+ul.ticks{list-style:none;padding:0;margin:20px 0 0}
+ul.ticks li{padding-left:34px;position:relative;margin:10px 0}
+ul.ticks li:before{content:"";position:absolute;left:0;top:4px;width:20px;height:14px;border-left:4px solid var(--mint);border-bottom:4px solid var(--mint);transform:rotate(-45deg) skew(-6deg);border-radius:2px}
+
+/* cta */
+.postcard{display:grid;grid-template-columns:1.3fr 1fr;padding:0;overflow:hidden;transform:rotate(-1deg)}
+.postcard .l{padding:44px 40px;border-right:2px dashed rgba(34,48,90,.25)}
+.postcard .r{padding:36px 32px;display:flex;flex-direction:column;gap:16px;background:repeating-linear-gradient(0deg,transparent 0 37px,rgba(34,48,90,.12) 37px 38px)}
+.postcard .r input{border:none;border-bottom:2px solid var(--ink);background:transparent;font:700 28px "Caveat";padding:4px 2px;color:var(--ink);width:100%}
+.postcard .r input:focus{outline:none;border-color:var(--accent)}
+.postage{align-self:flex-end;width:84px;height:100px;background:var(--accent);color:#fff;display:grid;place-items:center;text-align:center;font:800 13px/1.1 "Young Serif";padding:8px;transition:background .4s;
+  -webkit-mask:radial-gradient(circle 5px,transparent 98%,#000) -5px -5px/14px 14px;mask:radial-gradient(circle 5px,transparent 98%,#000) -5px -5px/14px 14px}
+footer{padding:44px 0 60px;font-size:14px;color:var(--ink-s)}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;border-top:2px dashed rgba(34,48,90,.2);padding-top:26px}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;z-index:90;transition:transform .35s cubic-bezier(.3,1.4,.5,1);max-width:90vw}
+.toast.on{transform:translate(-50%,0)}.toast:not(.on){opacity:0}
+.confetti{position:fixed;width:10px;height:14px;z-index:95;pointer-events:none;border-radius:2px}
+
+@media (max-width:900px){
+  .hero .wrap,.theme-grid,.privacy,.postcard{grid-template-columns:1fr}
+  .nav nav{display:none}
+  .nav .btn{margin-left:auto}
+  .desk{height:520px}
+  .strip ol{grid-template-columns:1fr 1fr}
+  .postcard .l{border-right:none;border-bottom:2px dashed rgba(34,48,90,.25)}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .hero{padding-top:30px}
+  .desk{height:470px}
+  .mini-phone{width:104px;height:200px;left:-4px;bottom:0}
+  .mini-phone .scr{font-size:9px;padding:22px 8px 8px}
+  .sticker{width:78px;height:78px}.sticker svg{width:42px;height:42px}
+  .strip ol{grid-template-columns:1fr}
+  .postcard .l{padding:30px 22px}.postcard .r{padding:26px 22px}
+  .nav .btn{padding:8px 12px;font-size:14px}
+  section{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#"><i></i>Digi.party</a>
+    <nav aria-label="Galvenā"><a href="#tema">Tēma</a><a href="#viesi">Viesi</a><a href="#programma">Programma</a><a href="#privatums">Privātums</a></nav>
+    <a class="btn solid" href="#sakt">Sākt plānot</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-top:56px">
+  <div class="wrap">
+    <div>
+      <h1>Ielūgums, kas <em>atveras</em> pats.</h1>
+      <p class="lead">Viena privāta saite katrai ģimenei. Viņi atbild ar vienu klikšķi, un tu redzi visu vienā lapā, bez čata haosa.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn solid" href="#sakt">Izveidot ballīti</a>
+        <button class="btn" id="replay" type="button">Atvērt vēlreiz</button>
+      </div>
+      <div class="note hand">
+        <svg width="46" height="30" viewBox="0 0 46 30" aria-hidden="true"><path d="M2 6c12 16 26 20 40 12m0 0-9-1m9 1-3 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        pavelc vāciņu vai uzspied zīmogu
+      </div>
+    </div>
+
+    <div class="desk" id="desk">
+      <div class="mini-phone" aria-hidden="true">
+        <div class="scr">
+          <div style="font-weight:800">Martas ballīte</div>
+          <div style="opacity:.6">sest., 18. jūl. · 15:00</div>
+          <div class="qr"></div>
+          <div class="st" id="phoneState">Gaida atbildi…</div>
+        </div>
+      </div>
+      <div class="envelope" id="env">
+        <div class="env-back"></div>
+        <div class="letter" id="letter">
+          <div class="tag">Tu esi ielūgts</div>
+          <h3>Martai paliek 7!</h3>
+          <div class="meta">Sestdien, 18. jūlijā, 15:00 · Radošā studija, Rīga</div>
+          <div class="drop" id="drop"><span class="hand" id="dropText">uzspied zīmogu šeit</span><div class="stamped"><div class="stamp-ink" id="ink">Nāksim</div></div></div>
+        </div>
+        <div class="env-front"></div>
+        <div class="flap" id="flap"><button class="seal" id="seal" type="button" aria-label="Atvērt aploksni">M</button></div>
+      </div>
+      <div class="hint hand">pavelc uz augšu ↑</div>
+      <div class="stamps" id="stamps" aria-label="Atbildes zīmogi">
+        <button class="stamp" type="button" data-v="Nāksim" data-c="#2f8f5f"><b style="background:#2f8f5f"></b>Nāksim</button>
+        <button class="stamp" type="button" data-v="Varbūt" data-c="#c98a12"><b style="background:#c98a12"></b>Varbūt</button>
+        <button class="stamp" type="button" data-v="Nevarēsim" data-c="#c23a30"><b style="background:#c23a30"></b>Nevarēsim</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tema">
+  <div class="wrap">
+    <span class="kicker">1. solis</span>
+    <h2>Izvēlies tēmu ar uzlīmi.</h2>
+    <p class="sub">Uzlīme pārkrāso visu: ielūgumu, ballītes lapu un pat šo lapu. Pavelc to uz torti vai vienkārši uzspied.</p>
+    <div class="theme-grid">
+      <div class="sticker-tray" id="tray" style="padding-bottom:36px">
+        <button class="sticker" type="button" data-theme="kosmoss" style="--rot:-8deg" aria-pressed="false"><svg viewBox="0 0 48 48"><path d="M24 4c8 6 11 15 9 26l-9 6-9-6C13 19 16 10 24 4z" fill="#e2483d"/><circle cx="24" cy="20" r="4.5" fill="#fff"/><path d="M15 30l-6 8 9-3m21-5 6 8-9-3" fill="#22305a"/><path d="M20 38l4 7 4-7" fill="#f2b134"/></svg><span>Kosmoss</span></button>
+        <button class="sticker" type="button" data-theme="dzungli" style="--rot:6deg" aria-pressed="false"><svg viewBox="0 0 48 48"><path d="M24 44V22" stroke="#7a5a2b" stroke-width="4"/><path d="M24 22C18 10 6 12 4 16c8-2 14 1 20 6zm0 0c6-12 18-10 20-6-8-2-14 1-20 6zm0 0c-2-10 2-16 6-18-2 6-3 11-6 18z" fill="#3e9b6c"/></svg><span>Džungļi</span></button>
+        <button class="sticker" type="button" data-theme="zemudens" style="--rot:-3deg" aria-pressed="false"><svg viewBox="0 0 48 48"><path d="M8 24c6-9 18-11 26-4l8-6v20l-8-6c-8 7-20 5-26-4z" fill="#3c8fd6"/><circle cx="16" cy="22" r="2.6" fill="#fff"/><circle cx="36" cy="8" r="3" fill="none" stroke="#3c8fd6" stroke-width="2"/><circle cx="40" cy="15" r="2" fill="none" stroke="#3c8fd6" stroke-width="2"/></svg><span>Zemūdens</span></button>
+        <button class="sticker" type="button" data-theme="cirks" style="--rot:9deg" aria-pressed="false"><svg viewBox="0 0 48 48"><path d="M6 20 24 6l18 14z" fill="#9b5ba8"/><path d="M8 20h32v22H8z" fill="#fff" stroke="#9b5ba8" stroke-width="2"/><path d="M14 20v22M24 20v22M34 20v22" stroke="#e2483d" stroke-width="4"/><path d="M24 6V1l6 2-6 2" fill="#f2b134"/></svg><span>Cirks</span></button>
+      </div>
+      <div class="sheet cake-card" id="cakeCard">
+        <div class="tape"></div>
+        <div class="head"><h3 id="themeName">Bez tēmas</h3><div class="palette" id="pal"><i></i><i></i><i></i></div></div>
+        <div class="cake-stage" id="cakeStage">
+          <svg class="cake" id="cake" viewBox="0 0 240 200" role="img" aria-label="Torte ar 7 svecītēm">
+            <g id="candles"></g>
+            <rect class="layer" id="l1" x="40" y="96" width="160" height="44" rx="10" fill="#f6c7c3"/>
+            <path d="M40 108c14 10 22-6 34 4s22-6 34 4 22-6 34 4 22-6 34 4 20-6 24-2v-12H40z" fill="#fff" opacity=".85"/>
+            <rect class="layer" id="l2" x="24" y="138" width="192" height="46" rx="10" fill="#f2b134"/>
+            <ellipse cx="120" cy="190" rx="112" ry="8" fill="rgba(0,0,0,.1)"/>
+          </svg>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="hand" style="font-size:22px" id="cakeHint">7 svecītes. Pūt!</span>
+          <button class="btn" type="button" id="blow">Nopūst svecītes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="viesi" style="padding-top:20px">
+  <div class="wrap">
+    <span class="kicker">2. solis</span>
+    <h2>Viesu saraksts, ko var aptvert ar skatienu.</h2>
+    <p class="sub">Katra līmlapiņa ir viena ģimene. Pieskaries tai, lai nomainītu atbildi, un skaitītājs uzreiz pārrēķinās.</p>
+    <div class="board" id="board"></div>
+    <div class="tally" aria-live="polite">
+      <div id="tYes">0<small>bērni nāks</small></div>
+      <div id="tAdults">0<small>pieaugušie</small></div>
+      <div id="tWait">0<small>vēl gaidām</small></div>
+      <div class="alg" id="tAlg"></div>
+    </div>
+  </div>
+</section>
+
+<section id="programma" style="padding-top:20px">
+  <div class="wrap">
+    <span class="kicker">3. solis</span>
+    <h2>Dienas programma uz papīra strēmeles.</h2>
+    <p class="sub">Viesi redz to pašu programmu savā telefonā. Ballītes dienā tu svītro punktus, un vecāki zina, kad brauks pakaļ.</p>
+  </div>
+  <div class="wrap">
+    <div class="strip">
+      <ol id="prog"></ol>
+      <div class="progress-note" id="progNote">Pieskaries punktam, lai to nosvītrotu.</div>
+    </div>
+  </div>
+</section>
+
+<section id="privatums">
+  <div class="wrap privacy">
+    <div>
+      <span class="kicker">Aizlīmēts</span>
+      <h2>Privāts kā aploksne, nevis kā sociālais tīkls.</h2>
+      <ul class="ticks">
+        <li>Lapu atver tikai tie, kam ir saite. Meklētājos tā neparādās.</li>
+        <li>Svešiniekiem bērna vārds redzams tikai ar iniciāli.</li>
+        <li>Foto, ko pievieno viesi, vispirms apstiprini tu.</li>
+        <li>Bērniem konts nav vajadzīgs, vecākiem nav jāinstalē lietotne.</li>
+      </ul>
+    </div>
+    <div class="sheet lock-card">
+      <div class="tape"></div>
+      <label><input type="checkbox" class="switch" id="stranger"> Skatīt kā svešinieks</label>
+      <div class="preview-row"><span>Gaviļniece</span><b data-full="Marta Ozoliņa" data-short="M.">Marta Ozoliņa</b></div>
+      <div class="preview-row"><span>Adrese</span><b data-full="Tērbatas iela 12, Rīga" data-short="Pēc RSVP">Tērbatas iela 12, Rīga</b></div>
+      <div class="preview-row"><span>Viesu saraksts</span><b data-full="Elza, Roberts, Markuss +9" data-short="Paslēpts">Elza, Roberts, Markuss +9</b></div>
+      <div class="preview-row"><span>Foto</span><b data-full="24 apstiprināti" data-short="Tikai ģimenēm">24 apstiprināti</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="sakt">
+  <div class="wrap">
+    <div class="sheet postcard">
+      <div class="l">
+        <span class="kicker">Pastkarte sev</span>
+        <h2 style="margin-bottom:10px">Pirmā ballīte gatava 10 minūtēs.</h2>
+        <p class="sub">Ielūgumi, RSVP, programma un viesu foto vienā privātā lapā. Cena: [CENA] par ballīti, pirmā izmēģināšana bez maksas.</p>
+      </div>
+      <form class="r" id="cta">
+        <div class="postage" id="postage">Digi<br>.party<br>2026</div>
+        <label class="hand" style="font-size:20px" for="who">Kam ir ballīte?</label>
+        <input id="who" placeholder="Martai, 7 gadi" autocomplete="off">
+        <button class="btn solid" type="submit" style="align-self:flex-start">Nosūtīt un sākt</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 R4S SIA · Digi.party</span><span>Privāta plānošanas vieta bērnu dzimšanas dienām, klases ballītēm un ģimenes svētkiem.</span><a href="mailto:info@example.com">Sazinies ar mums</a></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=(t)=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)};
+function confetti(x,y,n=40){ if(reduce)return; const cols=['#e2483d','#f2b134','#6fbf9a','#7fb3e6','#9b5ba8'];
+  for(let i=0;i<n;i++){const c=document.createElement('i');c.className='confetti';c.style.background=cols[i%5];c.style.left=x+'px';c.style.top=y+'px';document.body.appendChild(c);
+    const a=Math.random()*Math.PI*2,v=4+Math.random()*7;let vx=Math.cos(a)*v,vy=Math.sin(a)*v-6,px=x,py=y,r=0,life=0;
+    (function f(){life++;vy+=.32;vx*=.98;px+=vx;py+=vy;r+=vx*3;c.style.transform=`translate(${px-x}px,${py-y}px) rotate(${r}deg)`;c.style.opacity=1-life/90;life<90?requestAnimationFrame(f):c.remove()})();}}
+
+/* ENVELOPE */
+const env=$('#env'),flap=$('#flap'),letter=$('#letter'),desk=$('#desk');
+let opened=false;
+function setOpen(o){opened=o;env.classList.toggle('open',o);flap.style.setProperty('--fa',o?'180deg':'0deg');
+  letter.style.setProperty('--ly',o?(innerWidth<520?'-34%':'-40%'):'0px');desk.classList.toggle('ready',o)}
+let sy=null;
+env.addEventListener('pointerdown',e=>{if(opened||e.target.closest('.stamp'))return;sy=e.clientY;env.setPointerCapture(e.pointerId)});
+env.addEventListener('pointermove',e=>{if(sy===null)return;const d=Math.max(0,Math.min(1,(sy-e.clientY)/120));flap.style.transition='none';flap.style.setProperty('--fa',(d*180)+'deg')});
+env.addEventListener('pointerup',e=>{if(sy===null)return;flap.style.transition='';const moved=sy-e.clientY;sy=null;setOpen(moved>40||Math.abs(moved)<6)});
+env.addEventListener('pointercancel',()=>{sy=null;flap.style.transition='';setOpen(false)});
+$('#seal').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(true)}});
+$('#replay').addEventListener('click',()=>{setOpen(false);stamp(null);setTimeout(()=>setOpen(true),650)});
+
+/* STAMPS (drag or click) */
+const drop=$('#drop'),ink=$('#ink');
+function stamp(v,c){ if(!v){ink.classList.remove('on');$('#dropText').style.opacity=1;$('#phoneState').textContent='Gaida atbildi…';$('#phoneState').style.background='';$('#phoneState').style.color='';return}
+  ink.classList.remove('on');void ink.offsetWidth;ink.textContent=v;ink.style.color=c;ink.classList.add('on');$('#dropText').style.opacity=0;
+  const ps=$('#phoneState');ps.textContent='Ozoliņi: '+v.toLowerCase();ps.style.background=c;ps.style.color='#fff';
+  const r=drop.getBoundingClientRect();if(v==='Nāksim')confetti(r.left+r.width/2,r.top+r.height/2,50);
+  toast(v==='Nāksim'?'Atbilde saņemta: Ozoliņi nāks':'Atbilde saņemta: '+v.toLowerCase());}
+$$('.stamp').forEach(s=>{
+  let ghost=null,start=null;
+  s.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY};s.setPointerCapture(e.pointerId)});
+  s.addEventListener('pointermove',e=>{if(!start)return;if(!ghost&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>6){ghost=s.cloneNode(true);ghost.classList.add('dragging');document.body.appendChild(ghost)}
+    if(ghost){ghost.style.left=(e.clientX-50)+'px';ghost.style.top=(e.clientY-20)+'px';const r=drop.getBoundingClientRect();drop.classList.toggle('hot',e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)}});
+  const end=e=>{if(!start)return;start=null;if(ghost){ghost.remove();ghost=null;if(drop.classList.contains('hot'))stamp(s.dataset.v,s.dataset.c);drop.classList.remove('hot')}};
+  s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end);
+  s.addEventListener('click',e=>{if(e.detail===0||!ghost)stamp(s.dataset.v,s.dataset.c)});
+});
+setTimeout(()=>{if(!opened&&!reduce)setOpen(true)},1400);
+
+/* THEMES */
+const themes={none:{n:'Bez tēmas',a:'#e2483d',b:'#f2b134',l1:'#f6c7c3',l2:'#f2b134',p:['#e2483d','#f2b134','#6fbf9a']},
+ kosmoss:{n:'Kosmoss',a:'#3b4fd8',b:'#f2b134',l1:'#c9cff7',l2:'#22305a',p:['#3b4fd8','#22305a','#f2b134'],ic:0},
+ dzungli:{n:'Džungļi',a:'#2f8f5f',b:'#f2b134',l1:'#cdeedb',l2:'#7a5a2b',p:['#2f8f5f','#7a5a2b','#f2b134'],ic:1},
+ zemudens:{n:'Zemūdens',a:'#2a7fc4',b:'#6fd0c9',l1:'#cfe7fb',l2:'#6fd0c9',p:['#2a7fc4','#6fd0c9','#fff6b8'],ic:2},
+ cirks:{n:'Cirks',a:'#9b3fb0',b:'#e2483d',l1:'#f3d6f7',l2:'#e2483d',p:['#9b3fb0','#e2483d','#f2b134'],ic:3}};
+const candles=$('#candles');
+for(let i=0;i<7;i++){const x=56+i*21.5;candles.insertAdjacentHTML('beforeend',`<rect x="${x}" y="64" width="7" height="34" rx="2" fill="${['#7fb3e6','#e2483d','#6fbf9a','#f2b134'][i%4]}"/><path class="flame" style="animation-delay:${i*.13}s" d="M${x+3.5} 46c5 7 5 12 0 16-5-4-5-9 0-16z" fill="#ffb547"/>`)}
+function applyTheme(k){const t=themes[k];document.documentElement.style.setProperty('--accent',t.a);document.documentElement.style.setProperty('--accent-2',t.b);
+  $('#l1').setAttribute('fill',t.l1);$('#l2').setAttribute('fill',t.l2);$('#themeName').textContent=t.n;
+  $$('#pal i').forEach((i,n)=>i.style.background=t.p[n]);
+  $$('.sticker').forEach(s=>s.setAttribute('aria-pressed',s.dataset.theme===k));
+  const st=$('#cakeStage');st.querySelectorAll('.placed').forEach(p=>p.remove());
+  if(t.ic!==undefined){const src=$$('.sticker')[t.ic].querySelector('svg').cloneNode(true);const p=document.createElement('div');p.className='placed';p.appendChild(src);p.style.left='calc(50% + 70px)';p.style.top='18px';st.appendChild(p)}
+  $('#cake').classList.remove('blown');$('#cakeHint').textContent='7 svecītes. Pūt!';}
+applyTheme('none');
+$$('.sticker').forEach(s=>{
+  let ghost=null,start=null;
+  s.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY};s.setPointerCapture(e.pointerId)});
+  s.addEventListener('pointermove',e=>{if(!start)return;if(!ghost&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>6){ghost=s.cloneNode(true);ghost.querySelector('span').remove();ghost.style.cssText='position:fixed;z-index:100;pointer-events:none;width:80px;height:80px;transform:rotate(-8deg) scale(1.1)';document.body.appendChild(ghost)}
+    if(ghost){ghost.style.left=(e.clientX-40)+'px';ghost.style.top=(e.clientY-40)+'px'}});
+  const end=e=>{if(!start)return;start=null;if(ghost){ghost.remove();ghost=null;const r=$('#cakeCard').getBoundingClientRect();if(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom){applyTheme(s.dataset.theme);toast('Tēma: '+themes[s.dataset.theme].n)}}};
+  s.addEventListener('pointerup',end);s.addEventListener('pointercancel',()=>{start=null;ghost&&ghost.remove();ghost=null});
+  s.addEventListener('click',e=>{if(!ghost){applyTheme(s.dataset.theme)}});
+});
+$('#blow').addEventListener('click',()=>{const c=$('#cake');if(c.classList.contains('blown')){c.classList.remove('blown');$('#cakeHint').textContent='7 svecītes. Pūt!';$('#blow').textContent='Nopūst svecītes';return}
+  c.classList.add('blown');$('#cakeHint').textContent='Daudz laimes, Marta!';$('#blow').textContent='Iedegt no jauna';const r=c.getBoundingClientRect();confetti(r.left+r.width/2,r.top+30,70)});
+
+/* GUESTS */
+const fams=[{f:'Ozoliņi',k:'Elza (7)',a:2,s:'yes',al:'rieksti'},{f:'Bērziņi',k:'Roberts (6) + māsa',a:1,s:'maybe'},{f:'Kalniņi',k:'Markuss (7)',a:1,s:'yes',al:'laktoze'},
+ {f:'Liepiņi',k:'Anna (7)',a:2,s:'wait'},{f:'Krūmiņi',k:'Toms (8)',a:1,s:'no'},{f:'Zariņi',k:'Paula (7) + brālis',a:2,s:'yes'},{f:'Vītoli',k:'Kārlis (6)',a:1,s:'wait'},{f:'Eglītes',k:'Līva (7)',a:1,s:'yes'}];
+const lab={yes:'nāks ✓',maybe:'varbūt',no:'nevarēs',wait:'gaidām…'},order=['wait','yes','maybe','no'];
+const board=$('#board');
+fams.forEach((g,i)=>{const b=document.createElement('button');b.type='button';b.className='postit';b.style.setProperty('--rot',((i*37)%9-4)+'deg');
+  b.innerHTML=`<div class="fam">${g.f}</div><div class="kids">${g.k} · ${g.a} pieaug.</div>${g.al?`<span class="chip">alerģija: ${g.al}</span>`:''}<div class="state"></div>`;
+  b.addEventListener('click',()=>{g.s=order[(order.indexOf(g.s)+1)%4];render()});g.el=b;board.appendChild(b)});
+function count(el,to){const from=+el.dataset.v||0;el.dataset.v=to;const sm=el.querySelector('small').outerHTML;if(reduce||from===to){el.innerHTML=to+sm;return}
+  const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/400);el.innerHTML=Math.round(from+(to-from)*p)+sm;p<1&&requestAnimationFrame(f)})(t0)}
+function render(){let kids=0,ad=0,w=0;const al=[];fams.forEach(g=>{g.el.dataset.s=g.s;g.el.querySelector('.state').textContent=lab[g.s];g.el.setAttribute('aria-label',g.f+': '+lab[g.s]);
+  if(g.s==='yes'){kids+=g.k.includes('+')?2:1;ad+=g.a;g.al&&al.push(g.al)}if(g.s==='wait'||g.s==='maybe')w++});
+  count($('#tYes'),kids);count($('#tAdults'),ad);count($('#tWait'),w);$('#tAlg').textContent=al.length?'Neaizmirsti: '+al.join(', ')+'!':'Alerģiju nav.'}
+render();
+
+/* PROGRAM */
+const prog=[['15:00','Sagaidīšana un vārdu uzlīmes'],['15:30','Kosmosa misija: spēles'],['16:15','Torte un svecītes'],['16:45','Dāvanu atvēršana'],['17:30','Vecāki brauc pakaļ']];
+const pl=$('#prog');prog.forEach(([t,s],i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" aria-pressed="false"><time>${t}</time><span>${s}</span><svg class="scribble" viewBox="0 0 200 30" preserveAspectRatio="none"><path d="M2 18C40 8 70 24 110 12s70 8 88-2"/></svg></button>`;
+  li.querySelector('button').addEventListener('click',e=>{li.classList.toggle('done');e.currentTarget.setAttribute('aria-pressed',li.classList.contains('done'));const d=$$('#prog li.done').length;
+    $('#progNote').textContent=d===0?'Pieskaries punktam, lai to nosvītrotu.':d===prog.length?'Ballīte galā! Vecākiem jau aizgāja ziņa.':`${d} no ${prog.length} izdarīti · viesi to redz telefonā`});pl.appendChild(li)});
+
+/* PRIVACY */
+$('#stranger').addEventListener('change',e=>{$$('.preview-row b').forEach(b=>{b.classList.add('blurme');setTimeout(()=>{b.textContent=e.target.checked?b.dataset.short:b.dataset.full;b.classList.remove('blurme')},220)})});
+
+/* CTA */
+$('#cta').addEventListener('submit',e=>{e.preventDefault();const v=$('#who').value.trim()||'Martai, 7 gadi';const r=$('#postage').getBoundingClientRect();confetti(r.left+40,r.top+40,60);toast('Lieliski! Sākam ballīti: '+v)});
+})();
+</script>
+</body>
+</html>

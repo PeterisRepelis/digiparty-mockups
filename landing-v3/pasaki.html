@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasaki un gatavs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f3ef;--card:#fff;--ink:#101010;--mute:#6b6a66;--line:#e2e0da;--acc:#5b3cff;--hot:#ff4d8d;--ok:#12a36b;--warn:#e89a00;--r:18px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.5;overflow-x:hidden}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:.98;font-weight:600}
+header{display:flex;align-items:center;gap:24px;height:72px}
+.logo{font-weight:700;font-size:20px;display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+.logo b{width:12px;height:12px;background:var(--acc);border-radius:3px;display:block;transform:rotate(45deg)}
+header nav{margin-left:auto;display:flex;gap:26px;font-size:15px}
+header nav a{color:var(--mute);text-decoration:none}header nav a:hover{color:var(--ink)}
+.kbd{display:inline-flex;align-items:center;gap:4px;font:600 12px "JetBrains Mono";border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;background:#fff;color:var(--mute)}
+.btn{border:none;background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;display:inline-flex;gap:10px;align-items:center;text-decoration:none;transition:transform .15s,background .2s}
+.btn:hover{background:#2a2a2a}.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.acc{background:var(--acc)}
+
+/* hero */
+.hero{padding:44px 0 30px}
+.hero h1{font-size:clamp(48px,8.4vw,132px);font-weight:600;max-width:11ch}
+.hero h1 span{color:var(--acc)}
+.hero .row{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;margin-top:40px;align-items:start}
+.prompt{background:var(--card);border-radius:22px;padding:10px;box-shadow:0 1px 0 var(--line),0 24px 60px -30px rgba(40,20,120,.35);position:relative}
+.prompt form{display:flex;gap:10px;align-items:center;padding:8px 8px 8px 16px}
+.prompt .caret{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;box-shadow:0 0 0 6px rgba(91,60,255,.14);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 11px rgba(91,60,255,0)}}
+.prompt input{flex:1;min-width:0;border:none;font:500 22px "Space Grotesk";padding:12px 4px;background:transparent;color:var(--ink)}
+.prompt input:focus{outline:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:6px 14px 12px}
+.chip{border:1px solid var(--line);background:#faf9f6;border-radius:99px;padding:6px 12px;font-size:14px;color:var(--mute);transition:border-color .2s,color .2s}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.parse{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 14px;border-top:1px solid var(--line);min-height:56px;align-items:center}
+.tok{font:600 13px "JetBrains Mono";padding:6px 10px;border-radius:8px;background:#f1efff;color:var(--acc);opacity:0;transform:translateY(6px);animation:tin .35s forwards}
+.tok i{font-style:normal;color:var(--mute);font-weight:400;margin-right:6px}
+.tok.miss{background:#fff4e0;color:#a26a00}
+@keyframes tin{to{opacity:1;transform:none}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden}
+.stats div{background:var(--bg);padding:18px 18px 16px}
+.stats b{display:block;font-size:44px;letter-spacing:-.04em;font-weight:600}
+.stats small{color:var(--mute);font-size:14px}
+
+/* build area */
+.build{display:grid;grid-template-columns:360px 1fr;gap:28px;margin-top:44px;align-items:start}
+.phone{width:340px;height:690px;border-radius:52px;background:#0d0d0d;padding:12px;position:sticky;top:20px;box-shadow:0 40px 80px -40px rgba(0,0,0,.5),inset 0 0 0 2px #2b2b2b}
+.screen{height:100%;border-radius:41px;overflow:hidden;background:#fff;position:relative}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:104px;height:30px;border-radius:20px;background:#000;z-index:5;transition:width .45s cubic-bezier(.3,1.3,.5,1),height .45s cubic-bezier(.3,1.3,.5,1);display:flex;align-items:center;gap:8px;padding:0 12px;color:#fff;font-size:12px;overflow:hidden;white-space:nowrap}
+.island.wide{width:280px;height:54px}
+.island .dot{width:26px;height:26px;border-radius:50%;background:var(--ok);flex:none;opacity:0;transition:opacity .2s}
+.island.wide .dot{opacity:1}
+.island .txt{opacity:0;transition:opacity .2s .15s}.island.wide .txt{opacity:1}
+.sbar{display:flex;justify-content:space-between;padding:16px 28px 0;font:600 13px "Space Grotesk"}
+.app{position:absolute;inset:52px 0 0;overflow:hidden auto;padding:0 18px 20px;scrollbar-width:none}
+.app::-webkit-scrollbar{display:none}
+.cover{height:170px;border-radius:22px;background:var(--th1,#ddd);position:relative;overflow:hidden;transition:background .6s}
+.cover:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,var(--th2,#fff) 0 24%,transparent 25%),radial-gradient(circle at 15% 90%,rgba(255,255,255,.35) 0 18%,transparent 19%);transition:background .6s}
+.cover .badge{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600;z-index:2}
+.ph-title{font-size:28px;font-weight:600;letter-spacing:-.03em;margin:16px 0 4px;line-height:1.05}
+.ph-meta{color:var(--mute);font-size:14px}
+.ph-rsvp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0}
+.ph-rsvp button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;font-weight:600;font-size:14px;transition:background .2s,color .2s,border-color .2s}
+.ph-rsvp button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ph-sec{font:600 11px "JetBrains Mono";text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin:18px 0 8px}
+.ph-tl div{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid #f0efeb;font-size:14px}
+.ph-tl time{font:600 13px "JetBrains Mono";width:44px;flex:none}
+.ph-gift{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:#f7f6f2;margin-bottom:6px;font-size:14px}
+.ph-gift button{border:none;background:var(--ink);color:#fff;border-radius:8px;padding:5px 10px;font-size:12px}
+.ph-gift button:disabled{background:#d8d6cf;color:#777;cursor:default}
+.skel{background:linear-gradient(90deg,#efede8 0,#f8f7f4 40%,#efede8 80%) 0 0/300% 100%;animation:sh 1.2s linear infinite;border-radius:10px;color:transparent!important}
+.skel *{visibility:hidden}
+@keyframes sh{to{background-position:-300% 0}}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(130px,auto);gap:14px}
+.tile{background:var(--card);border-radius:var(--r);padding:20px;position:relative;overflow:hidden;box-shadow:0 1px 0 var(--line);transition:transform .3s,box-shadow .3s}
+.tile.flash{animation:fl 1s}
+@keyframes fl{0%{box-shadow:0 0 0 0 rgba(91,60,255,.5)}100%{box-shadow:0 0 0 16px rgba(91,60,255,0)}}
+.tile h3{font-size:15px;font-weight:600;color:var(--mute);letter-spacing:0;display:flex;justify-content:space-between;align-items:center}
+.tile .big{font-size:64px;letter-spacing:-.05em;font-weight:600;line-height:1;margin-top:10px}
+.tile .big small{font-size:20px;color:var(--mute);letter-spacing:0}
+.t-rsvp{grid-column:span 3;grid-row:span 2}
+.t-budget{grid-column:span 3}
+.t-tasks{grid-column:span 3}
+.t-alg{grid-column:span 2}
+.t-inv{grid-column:span 4}
+.bar{height:14px;border-radius:99px;background:#f0efea;display:flex;overflow:hidden;margin-top:16px}
+.bar i{display:block;height:100%;transition:width .6s cubic-bezier(.3,1,.4,1)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mute)}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--c)}
+.people{margin-top:16px;display:flex;flex-direction:column;gap:2px;max-height:210px;overflow:auto}
+.people div{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-bottom:1px solid #f2f1ec}
+.people em{font-style:normal;font:600 12px "JetBrains Mono";padding:2px 8px;border-radius:6px}
+.y{background:#e3f6ee;color:var(--ok)}.m{background:#fff4e0;color:#a26a00}.n{background:#fde8ee;color:#c2185b}.w{background:#f0efea;color:var(--mute)}
+.task{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:15px;border:none;background:none;width:100%;text-align:left}
+.task .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);flex:none;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.task[aria-pressed=true] .box{background:var(--ok);border-color:var(--ok)}
+.task[aria-pressed=true] .box:after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.task[aria-pressed=true] span{text-decoration:line-through;color:var(--mute)}
+.spark{display:flex;align-items:flex-end;gap:5px;height:60px;margin-top:14px}
+.spark i{flex:1;background:#ece9ff;border-radius:4px 4px 0 0;transition:height .6s cubic-bezier(.3,1.2,.4,1),background .3s}
+.spark i.on{background:var(--acc)}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.links span{font:600 12px "JetBrains Mono";padding:6px 9px;border-radius:8px;background:#f6f5f1}
+.links span.sent{background:#e3f6ee;color:var(--ok)}
+
+/* command palette */
+.cmdk-wrap{position:fixed;inset:0;z-index:80;background:rgba(16,16,16,.35);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
+.cmdk-wrap.on{display:flex}
+.cmdk{width:min(620px,92vw);background:#fff;border-radius:18px;box-shadow:0 40px 90px -20px rgba(0,0,0,.45);overflow:hidden;animation:cin .22s cubic-bezier(.3,1.3,.5,1)}
+@keyframes cin{from{transform:scale(.96) translateY(-8px);opacity:0}}
+.cmdk input{width:100%;border:none;border-bottom:1px solid var(--line);font:500 19px "Space Grotesk";padding:18px 20px;color:var(--ink)}
+.cmdk input:focus{outline:none}
+.cmdk ul{list-style:none;margin:0;padding:8px;max-height:340px;overflow:auto}
+.cmdk li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;cursor:pointer;font-size:16px}
+.cmdk li[aria-selected=true]{background:#f1efff}
+.cmdk li small{color:var(--mute);font-size:13px}
+.cmdk .foot{display:flex;gap:14px;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+
+/* sections */
+section{padding:90px 0}
+.eyebrow{font:600 12px "JetBrains Mono";text-transform:uppercase;letter-spacing:.14em;color:var(--acc)}
+h2{font-size:clamp(36px,5vw,72px);margin:12px 0 18px;max-width:16ch}
+.lead{color:var(--mute);max-width:54ch;font-size:19px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.vs .side{background:#fff;border-radius:var(--r);padding:26px;min-height:300px;position:relative}
+.toggle{display:inline-flex;background:#e7e5df;border-radius:99px;padding:4px;margin-top:20px;position:relative}
+.toggle button{border:none;background:none;padding:10px 18px;border-radius:99px;font-weight:600;position:relative;z-index:2;transition:color .2s}
+.toggle button[aria-pressed=true]{color:#fff}
+.toggle .pill{position:absolute;top:4px;bottom:4px;border-radius:99px;background:var(--ink);transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s;z-index:1}
+.msgs{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.msg{align-self:flex-start;background:#f0efea;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:14px;max-width:85%;transition:opacity .3s,transform .3s}
+.msg b{display:block;font-size:12px;color:var(--mute)}
+.gone .msg{opacity:0;transform:translateX(-20px)}
+.one-link{position:absolute;inset:26px;display:grid;place-items:center;text-align:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.gone .one-link{opacity:1;pointer-events:auto}
+.one-link .url{font:600 18px "JetBrains Mono";background:#f1efff;color:var(--acc);padding:14px 18px;border-radius:14px;margin-top:12px;display:inline-block}
+.num-cmp{font-size:120px;letter-spacing:-.06em;font-weight:600;line-height:1;transition:color .3s}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;margin-top:40px}
+.grid3 div{background:var(--bg);padding:28px}
+.grid3 b{font-size:22px;display:block;margin:12px 0 6px;letter-spacing:-.02em}
+.grid3 p{margin:0;color:var(--mute);font-size:16px}
+.price{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:28px;padding:48px}
+.price h2{color:#fff;margin:0}
+.price p{color:#a9a8a3;margin:10px 0 0}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;right:22px;bottom:22px;z-index:90;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:15px;transform:translateY(150%);transition:transform .35s cubic-bezier(.3,1.4,.5,1);max-width:calc(100vw - 44px)}
+.toast.on{transform:none}.toast:not(.on){opacity:0}
+
+@media (max-width:1000px){
+  .hero .row{grid-template-columns:1fr}
+  .build{grid-template-columns:1fr}
+  .phone{position:relative;top:0;margin:0 auto}
+  header nav{display:none}
+  #openCmd{margin-left:auto}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .prompt input{font-size:18px}
+  .prompt form .btn span:first-child{display:none}
+  .bento{grid-template-columns:1fr 1fr}
+  .t-rsvp,.t-budget,.t-tasks,.t-inv{grid-column:span 2}
+  .t-alg{grid-column:span 2}
+  .vs,.grid3{grid-template-columns:1fr}
+  .phone{width:300px;height:610px;border-radius:46px;padding:10px}
+  .screen{border-radius:37px}
+  .island.wide{width:250px}
+  .tile .big{font-size:52px}
+  .num-cmp{font-size:88px}
+  .price{padding:30px 24px}
+  section{padding:64px 0}
+  header .kbd{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><b></b>Digi.party</a>
+  <nav aria-label="Galvenā"><a href="#veido">Kā tas strādā</a><a href="#pirms">Pirms un pēc</a><a href="#cena">Cena</a></nav>
+  <button class="btn ghost" id="openCmd" type="button">Komandas <span class="kbd">/</span></button>
+</header>
+
+<section class="hero" style="padding-top:44px">
+  <div class="mono" style="color:var(--mute);font-size:13px;margin-bottom:22px">BĒRNU SVĒTKU PLĀNOTĀJS · LV</div>
+  <h1>Pasaki vienā teikumā. <span>Ballīte gatava.</span></h1>
+  <div class="row">
+    <div class="prompt">
+      <form id="pform" autocomplete="off">
+        <span class="caret" aria-hidden="true"></span>
+        <label for="pin" class="sr" style="position:absolute;left:-9999px">Apraksti ballīti</label>
+        <input id="pin" value="" placeholder="Martai 7 gadi, kosmoss, 12 bērni, sestdien 15:00">
+        <button class="btn acc" type="submit"><span>Uzbūvēt</span> <span class="kbd" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">↵</span></button>
+      </form>
+      <div class="chips" id="chips">
+        <button class="chip" type="button">Robertam 5, dinozauri, 8 bērni, svētdien 12:00</button>
+        <button class="chip" type="button">Elzai 9 gadi, zemūdens, 15 bērni, piektdien 17:30</button>
+        <button class="chip" type="button">Markusam 6, futbols, 10 bērni, sestdien 11:00</button>
+      </div>
+      <div class="parse" id="parse" aria-live="polite"><span class="mono" style="font-size:13px;color:var(--mute)">Saprastais parādīsies šeit →</span></div>
+    </div>
+    <div class="stats">
+      <div><b id="sLinks">0</b><small>personīgas saites</small></div>
+      <div><b id="sTasks">0</b><small>uzdevumi sarakstā</small></div>
+      <div><b id="sBudget">0 €</b><small>aptuvens budžets</small></div>
+      <div><b id="sTime">0 s</b><small>līdz gatavai lapai</small></div>
+    </div>
+  </div>
+
+  <div class="build" id="veido">
+    <div class="phone" aria-label="Viesa telefona priekšskatījums">
+      <div class="screen">
+        <div class="island" id="island"><span class="dot"></span><span class="txt" id="islandTxt">Ozoliņi: nāks</span></div>
+        <div class="sbar"><span>15:00</span><span class="mono" style="font-size:11px">5G ▮▮▮</span></div>
+        <div class="app" id="app">
+          <div class="cover skel" id="cover"><span class="badge" id="badge">Privāta ballīte</span></div>
+          <div class="ph-title skel" id="phTitle">Martas 7. dzimšanas diena</div>
+          <div class="ph-meta skel" id="phMeta">Sestdien · 15:00 · Rīga</div>
+          <div class="ph-rsvp" id="phRsvp"><button type="button" aria-pressed="false" data-v="y">Nāksim</button><button type="button" aria-pressed="false" data-v="m">Varbūt</button><button type="button" aria-pressed="false" data-v="n">Nevarēsim</button></div>
+          <div class="ph-sec">Programma</div>
+          <div class="ph-tl skel" id="phTl"><div><time>15:00</time>Sagaidīšana</div><div><time>15:30</time>Spēles</div><div><time>16:15</time>Torte</div></div>
+          <div class="ph-sec">Dāvanu saraksts</div>
+          <div id="phGifts" class="skel"><div class="ph-gift">Lego komplekts<button type="button">Ņemšu</button></div><div class="ph-gift">Grāmata<button type="button">Ņemšu</button></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento">
+      <div class="tile t-rsvp" id="tRsvp">
+        <h3>Atbildes <span class="kbd" id="rsvpOf">0 / 0</span></h3>
+        <div class="big" id="bigYes">0<small> nāks</small></div>
+        <div class="bar"><i id="bY" style="background:var(--ok);width:0"></i><i id="bM" style="background:var(--warn);width:0"></i><i id="bN" style="background:var(--hot);width:0"></i></div>
+        <div class="legend"><span style="--c:var(--ok)">nāks</span><span style="--c:var(--warn)">varbūt</span><span style="--c:var(--hot)">nevarēs</span><span style="--c:#e2e0da">gaidām</span></div>
+        <div class="people" id="people"></div>
+      </div>
+      <div class="tile t-budget" id="tBudget">
+        <h3>Budžets <span class="mono" style="font-size:12px" id="perKid">— € / bērns</span></h3>
+        <div class="big" id="bigBudget">0<small> €</small></div>
+        <div class="spark" id="spark"></div>
+      </div>
+      <div class="tile t-tasks" id="tTasks"><h3>Uzdevumi <span class="kbd" id="taskOf">0/0</span></h3><div id="tasks" style="margin-top:10px"></div></div>
+      <div class="tile t-alg" id="tAlg"><h3>Alerģijas</h3><div class="big" id="bigAlg" style="font-size:44px">—</div><div style="color:var(--mute);font-size:14px;margin-top:6px" id="algList">Vēl neviena</div></div>
+      <div class="tile t-inv" id="tInv"><h3>Ielūgumu saites <button class="btn ghost" type="button" id="sendAll" style="padding:6px 12px;font-size:13px">Nosūtīt visiem</button></h3><div class="links" id="links"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pirms">
+  <div class="eyebrow">Pirms un pēc</div>
+  <h2>47 ziņas klases čatā vai viena saite.</h2>
+  <p class="lead">Pārslēdz un paskaties, kas notiek ar jautājumiem „kurā sestdienā?” un „vai būs rieksti?”.</p>
+  <div class="toggle" id="vsToggle" role="group" aria-label="Pirms vai pēc"><span class="pill"></span><button type="button" aria-pressed="true" data-v="0">Čats</button><button type="button" aria-pressed="false" data-v="1">Digi.party</button></div>
+  <div class="vs">
+    <div class="side" id="chatSide">
+      <div class="msgs">
+        <div class="msg"><b>Ilze</b>Kurā sestdienā tieši?</div>
+        <div class="msg"><b>Jānis</b>Mēs varbūt, vēl nezinu...</div>
+        <div class="msg"><b>Anna</b>Elzai nedrīkst riekstus!!</div>
+        <div class="msg"><b>Ilze</b>Kāda ir adrese?</div>
+        <div class="msg"><b>Kārlis</b>Ko dāvināt? Lai nav divi vienādi</div>
+      </div>
+      <div class="one-link"><div><div style="font-size:15px;color:var(--mute)">Visi jautājumi atbildēti vienā lapā</div><div class="url">digi.party/marta-7</div></div></div>
+    </div>
+    <div class="side" style="display:flex;flex-direction:column;justify-content:space-between">
+      <div class="eyebrow" style="color:var(--mute)">Ziņas, uz kurām jāatbild tev</div>
+      <div class="num-cmp" id="numCmp">47</div>
+      <p style="margin:0;color:var(--mute)" id="numTxt">Vidēji vienai klases ballītei, ja visu kārto čatā.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Ko dabū katra ģimene</div>
+  <h2>Nav lietotnes. Nav konta. Tikai saite.</h2>
+  <div class="grid3">
+    <div><span class="kbd">01</span><b>Atbild 10 sekundēs</b><p>Nāksim, varbūt vai nevarēsim, bērnu skaits un alerģijas vienā ekrānā.</p></div>
+    <div><span class="kbd">02</span><b>Rezervē dāvanu</b><p>Redz, kas jau paņemts, tāpēc divi vienādi Lego komplekti vairs nesanāk.</p></div>
+    <div><span class="kbd">03</span><b>Pievieno foto</b><p>Ballītes dienā noskenē QR kodu. Tu apstiprini, ko redz pārējie.</p></div>
+  </div>
+</section>
+
+<section id="cena" style="padding-top:20px">
+  <div class="price">
+    <div><h2 style="font-size:clamp(32px,4vw,56px)">Pirmā ballīte bez maksas.</h2><p>Pēc tam [CENA] par ballīti. Bez abonementa.</p></div>
+    <button class="btn acc" type="button" id="ctaBtn" style="font-size:18px;padding:16px 24px">Sākt plānot <span class="kbd" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">↵</span></button>
+  </div>
+</section>
+
+<footer><span>© 2026 R4S SIA · Digi.party</span><span>Privāti. Saite nav atrodama meklētājos.</span></footer>
+</div>
+
+<div class="cmdk-wrap" id="cmdk" role="dialog" aria-modal="true" aria-label="Komandas">
+  <div class="cmdk">
+    <input id="cmdIn" placeholder="Ko izdarīt? Piem., „atgādini”…" autocomplete="off">
+    <ul id="cmdList" role="listbox"></ul>
+    <div class="foot"><span><span class="kbd">↑↓</span> izvēlēties</span><span><span class="kbd">↵</span> izpildīt</span><span><span class="kbd">esc</span> aizvērt</span></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)};
+const flash=id=>{const e=$(id);e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')};
+function tween(el,to,suffix=''){const from=+el.dataset.v||0;el.dataset.v=to;const tk=el._tk=(el._tk||0)+1;const t0=performance.now(),d=reduce?0:600;
+  const sm=el.querySelector('small');const smh=sm?sm.outerHTML:'';
+  (function f(t){const p=d?Math.min(1,(t-t0)/d):1;const v=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(el._tk!==tk)return;el.innerHTML=v+suffix+smh;p<1&&requestAnimationFrame(f)})(t0)}
+
+const THEMES={kosmoss:['#1d1b5e','#ffb547'],dinozauri:['#2f8f5f','#d9f26b'],zemūdens:['#0f6fae','#7fe0d8'],futbols:['#14853f','#ffffff'],princeses:['#e85d9a','#ffd6e7'],cirks:['#b2246b','#ffc94a'],default:['#5b3cff','#ff4d8d']};
+const DAYS={pirmdien:'Pirmdien',otrdien:'Otrdien',trešdien:'Trešdien',ceturtdien:'Ceturtdien',piektdien:'Piektdien',sestdien:'Sestdien',svētdien:'Svētdien'};
+const FAM=['Ozoliņi','Bērziņi','Kalniņi','Liepiņi','Krūmiņi','Zariņi','Vītoli','Eglītes','Ābeles','Siliņi','Kļaviņi','Priedes','Dūmiņi','Lapiņi','Rozes','Sproģi','Mežiņi','Pētersoni','Jansoni','Grīnbergi'];
+let state=null;
+
+function parse(s){
+  const t=s.toLowerCase();
+  const nm=s.match(/^\s*([A-ZĀČĒĢĪĶĻŅŠŪŽ][a-zāčēģīķļņšūž]+)/);
+  let name=nm?nm[1]:null;
+  if(name){ // dative -> nominative (rough)
+    const R=[[/ai$/,'a'],[/am$/,'s'],[/im$/,'is'],[/um$/,'us'],[/ei$/,'e']].find(([r])=>r.test(name));if(R)name=name.replace(R[0],R[1]);}
+  const age=(t.match(/(?:^|\D)(\d{1,2})(?:\s*(?:gad|g\.|,|\s|$))/)||[])[1];
+  const kids=(t.match(/(\d{1,2})\s*(?:bērn|viesi|draug)/)||[])[1];
+  const time=(t.match(/(\d{1,2})[:.](\d{2})/)||[]);
+  const day=Object.keys(DAYS).find(d=>t.includes(d));
+  const theme=Object.keys(THEMES).find(k=>k!=='default'&&t.includes(k.slice(0,5)));
+  return {name,age:age&&+age,kids:kids&&+kids,time:time[0]?time[1].padStart(2,'0')+':'+time[2]:null,day,theme};
+}
+function genitive(n){if(/a$/.test(n))return n+'s';if(/e$/.test(n))return n+'s';if(/is$/.test(n))return n.slice(0,-2)+'a';if(/s$/.test(n))return n.slice(0,-1)+'a';return n}
+
+let gen=0;
+async function build(text){
+  const my=++gen;const alive=()=>my===gen;
+  const t0=performance.now();
+  const p=parse(text);
+  const d={name:p.name||'Marta',age:p.age||7,kids:Math.min(p.kids||12,20),time:p.time||'15:00',day:p.day?DAYS[p.day]:'Sestdien',theme:p.theme||'default'};
+  const pe=$('#parse');pe.innerHTML='';
+  const toks=[['vārds',p.name?d.name:null],['vecums',p.age?d.age+' g.':null],['tēma',p.theme],['bērni',p.kids?d.kids:null],['diena',p.day?d.day:null],['laiks',p.time]];
+  for(const [k,v] of toks){const s=document.createElement('span');s.className='tok'+(v?'':' miss');s.innerHTML=`<i>${k}</i>${v||'pieņemu'}`;pe.appendChild(s);await sleep(110);if(!alive())return}
+  // phone skeleton
+  ['#cover','#phTitle','#phMeta','#phTl','#phGifts'].forEach(i=>$(i).classList.add('skel'));
+  $$('#phRsvp button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  await sleep(350);if(!alive())return;
+  const th=THEMES[d.theme];$('#cover').style.setProperty('--th1',th[0]);$('#cover').style.setProperty('--th2',th[1]);
+  $('#cover').classList.remove('skel');$('#badge').textContent=(p.theme?p.theme[0].toUpperCase()+p.theme.slice(1)+' · ':'')+'Privāta ballīte';await sleep(160);if(!alive())return;
+  $('#phTitle').textContent=`${genitive(d.name)} ${d.age}. dzimšanas diena`;$('#phTitle').classList.remove('skel');await sleep(140);if(!alive())return;
+  $('#phMeta').textContent=`${d.day} · ${d.time} · Radošā studija, Rīga`;$('#phMeta').classList.remove('skel');await sleep(140);if(!alive())return;
+  const [h,m]=d.time.split(':').map(Number);const at=o=>{const x=h*60+m+o;return String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+  const act={kosmoss:'Kosmosa misija',dinozauri:'Dinozauru izrakumi',zemūdens:'Zemūdens dārgumi',futbols:'Mini turnīrs',cirks:'Cirka skola',princeses:'Pils balle',default:'Spēles'}[d.theme];
+  $('#phTl').innerHTML=`<div><time>${at(0)}</time>Sagaidīšana</div><div><time>${at(30)}</time>${act}</div><div><time>${at(75)}</time>Torte un svecītes</div><div><time>${at(150)}</time>Vecāki brauc pakaļ</div>`;$('#phTl').classList.remove('skel');await sleep(140);if(!alive())return;
+  const gifts={kosmoss:['Planetārija projektors','Raķešu Lego'],dinozauri:['Dino izrakumu komplekts','Grāmata par T-rex'],zemūdens:['Akvārija Lego','Snorkelēšanas maska'],futbols:['Futbola bumba','Vārtsarga cimdi']}[d.theme]||['Lego komplekts','Zīmēšanas komplekts'];
+  $('#phGifts').innerHTML=gifts.concat('Galda spēle').map(g=>`<div class="ph-gift">${g}<button type="button">Ņemšu</button></div>`).join('');$('#phGifts').classList.remove('skel');
+  $$('#phGifts button').forEach(b=>b.addEventListener('click',()=>{b.disabled=true;b.textContent='Rezervēts';toast('Dāvana rezervēta. Citi to redz kā paņemtu.')}));
+  // state
+  state={...d,guests:FAM.slice(0,d.kids).map((f,i)=>({f,s:i<Math.round(d.kids*.4)?'y':i<Math.round(d.kids*.55)?'m':i<Math.round(d.kids*.62)?'n':'w',al:i===0?'rieksti':i===3?'laktoze':null})),
+    tasks:[['Rezervēt vietu',true],['Nosūtīt ielūgumus',false],['Pasūtīt torti ('+d.kids+' porc.)',false],[act+': materiāli',false],['Atgādināt nepieteiktajiem',false]],sent:false};
+  renderBento();
+  const secs=((performance.now()-t0)/1000).toFixed(1);
+  $('#sTime').innerHTML=secs+' s';tween($('#sLinks'),d.kids);tween($('#sTasks'),state.tasks.length);tween($('#sBudget'),budget(),' €');
+  ['#tRsvp','#tBudget','#tTasks','#tAlg','#tInv'].forEach((i,n)=>setTimeout(()=>flash(i),n*90));
+}
+function budget(){return state.kids*14+90}
+function renderBento(){
+  const g=state.guests,c={y:0,m:0,n:0,w:0};g.forEach(x=>c[x.s]++);const N=g.length;
+  tween($('#bigYes'),c.y);$('#rsvpOf').textContent=(N-c.w)+' / '+N;
+  $('#bY').style.width=(c.y/N*100)+'%';$('#bM').style.width=(c.m/N*100)+'%';$('#bN').style.width=(c.n/N*100)+'%';
+  const lab={y:'nāks',m:'varbūt',n:'nevarēs',w:'gaidām'};
+  $('#people').innerHTML=g.map(x=>`<div><span>${x.f}${x.al?' · <span style="color:var(--hot)">'+x.al+'</span>':''}</span><em class="${x.s}">${lab[x.s]}</em></div>`).join('');
+  const b=budget();tween($('#bigBudget'),b);$('#perKid').textContent=Math.round(b/state.kids)+' € / bērns';
+  const parts=[.35,.2,.15,.12,.1,.08];$('#spark').innerHTML=parts.map((p,i)=>`<i class="${i===0?'on':''}" style="height:${p*240}%" title=""></i>`).join('');
+  const done=state.tasks.filter(t=>t[1]).length;$('#taskOf').textContent=done+'/'+state.tasks.length;
+  $('#tasks').innerHTML='';state.tasks.forEach((t,i)=>{const bt=document.createElement('button');bt.type='button';bt.className='task';bt.setAttribute('aria-pressed',t[1]);bt.innerHTML=`<span class="box"></span><span>${t[0]}</span>`;
+    bt.onclick=()=>{t[1]=!t[1];renderBento()};$('#tasks').appendChild(bt)});
+  const al=[...new Set(g.filter(x=>x.al&&x.s!=='n').map(x=>x.al))];$('#bigAlg').textContent=al.length||'0';$('#algList').textContent=al.length?al.join(', '):'Neviena';
+  $('#links').innerHTML=g.map(x=>`<span class="${state.sent||x.s!=='w'?'sent':''}">/${x.f.toLowerCase().replace(/[āčēģīķļņšūž]/g,ch=>'acegiklnsuz'['āčēģīķļņšūž'.indexOf(ch)])}</span>`).join('');
+}
+function island(t){const i=$('#island');$('#islandTxt').textContent=t;i.classList.add('wide');clearTimeout(island.t);island.t=setTimeout(()=>i.classList.remove('wide'),2300)}
+
+$('#pform').addEventListener('submit',e=>{e.preventDefault();build($('#pin').value||$('#pin').placeholder)});
+$$('#chips .chip').forEach(c=>c.addEventListener('click',()=>{$('#pin').value=c.textContent;build(c.textContent)}));
+$$('#phRsvp button').forEach(b=>b.addEventListener('click',()=>{ if(!state)return;
+  $$('#phRsvp button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const me=state.guests.find(x=>x.f==='Liepiņi')||state.guests[state.guests.length-1];me.s=b.dataset.v;renderBento();flash('#tRsvp');
+  island(me.f+': '+{y:'nāks',m:'varbūt',n:'nevarēs'}[b.dataset.v])}));
+$('#sendAll').addEventListener('click',()=>{if(!state)return;state.sent=true;renderBento();state.tasks[1][1]=true;renderBento();flash('#tInv');toast(state.guests.length+' personīgas saites nosūtītas');island('Saites nosūtītas: '+state.guests.length)});
+
+/* command palette */
+const CMDS=[
+ {t:'Atgādināt nepieteiktajiem',k:'atgādini',d:'nosūta ziņu tiem, kas vēl nav atbildējuši',run:()=>{const w=state.guests.filter(x=>x.s==='w');w.slice(0,Math.ceil(w.length/2)).forEach(x=>x.s='y');state.tasks[4][1]=true;renderBento();flash('#tRsvp');toast(`Atgādinājums aizgāja ${w.length} ģimenēm. Dažas jau atbildēja!`);island('+'+Math.ceil(w.length/2)+' jaunas atbildes')}},
+ {t:'Kuram ir alerģijas?',k:'alerģ',d:'parāda sarakstu pavāram',run:()=>{flash('#tAlg');const al=state.guests.filter(x=>x.al);toast(al.length?al.map(x=>x.f+': '+x.al).join(' · '):'Alerģiju nav')}},
+ {t:'Pievienot viesi: Vanagi',k:'pievieno',d:'izveido jaunu personīgu saiti',run:()=>{state.guests.push({f:'Vanagi',s:'w'});state.kids++;renderBento();flash('#tInv');toast('Vanagi pievienoti, saite gatava')}},
+ {t:'Pārcelt torti par 30 min vēlāk',k:'pārcel',d:'programma atjaunojas visiem viesiem',run:()=>{const r=$$('#phTl div')[2];if(r){const tm=r.querySelector('time');const [h,m]=tm.textContent.split(':').map(Number);const x=h*60+m+30;tm.textContent=String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}island('Programma atjaunota');toast('Torte pārcelta. Viesu telefonos jau redzams.')}},
+ {t:'Atzīmēt: tortes pasūtījums',k:'tort',d:'uzdevums izpildīts',run:()=>{state.tasks[2][1]=true;renderBento();flash('#tTasks');toast('Uzdevums izpildīts')}},
+];
+let sel=0,list=CMDS;
+function openCmd(){if(!state)build($('#pin').placeholder);$('#cmdk').classList.add('on');$('#cmdIn').value='';filter();$('#cmdIn').focus()}
+function closeCmd(){$('#cmdk').classList.remove('on');$('#openCmd').focus()}
+function filter(){const q=$('#cmdIn').value.toLowerCase();list=CMDS.filter(c=>!q||c.t.toLowerCase().includes(q)||c.k.includes(q));sel=0;drawCmd()}
+function drawCmd(){$('#cmdList').innerHTML=list.length?list.map((c,i)=>`<li role="option" aria-selected="${i===sel}" data-i="${i}"><span>${c.t}</span><small>${c.d}</small></li>`).join(''):'<li><small>Nekas neatbilst</small></li>';
+  $$('#cmdList li[data-i]').forEach(li=>{li.onclick=()=>{sel=+li.dataset.i;exec()};li.onpointermove=()=>{if(sel!==+li.dataset.i){sel=+li.dataset.i;drawCmd()}}})}
+async function exec(){const c=list[sel];if(!c)return;closeCmd();if(!state)await build($('#pin').placeholder);c.run()}
+$('#openCmd').onclick=openCmd;
+$('#cmdIn').addEventListener('input',filter);
+$('#cmdIn').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(list.length-1,sel+1);drawCmd()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);drawCmd()}else if(e.key==='Enter'){e.preventDefault();exec()}else if(e.key==='Escape'){closeCmd()}});
+$('#cmdk').addEventListener('click',e=>{if(e.target.id==='cmdk')closeCmd()});
+document.addEventListener('keydown',e=>{if((e.key==='/'||(e.key==='k'&&(e.metaKey||e.ctrlKey)))&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openCmd()}});
+
+/* before/after */
+const tg=$('#vsToggle'),pill=tg.querySelector('.pill');
+function setVs(v){$$('#vsToggle button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));const b=tg.querySelector(`[data-v="${v}"]`);pill.style.left=b.offsetLeft+'px';pill.style.width=b.offsetWidth+'px';
+  $('#chatSide').classList.toggle('gone',v==1);const n=$('#numCmp');n.dataset.v=v==1?47:1;tween(n,v==1?1:47);n.style.color=v==1?'var(--ok)':'var(--ink)';
+  $('#numTxt').textContent=v==1?'Tikai viena: saite, ko ieliec čatā.':'Vidēji vienai klases ballītei, ja visu kārto čatā.'}
+$$('#vsToggle button').forEach(b=>b.onclick=()=>setVs(+b.dataset.v));
+requestAnimationFrame(()=>setVs(0));addEventListener('resize',()=>setVs(+tg.querySelector('[aria-pressed=true]').dataset.v));
+$('#ctaBtn').onclick=()=>{scrollTo({top:0,behavior:reduce?'auto':'smooth'});$('#pin').focus()};
+
+/* autoplay: type the placeholder */
+(async()=>{const s=$('#pin').placeholder;if(reduce){$('#pin').value=s;build(s);return}await sleep(700);for(const ch of s){if(document.activeElement===$('#pin')&&$('#pin').value!==s.slice(0,$('#pin').value.length))return;$('#pin').value+=ch;await sleep(28)}build(s)})();
+})();
+</script>
+</body>
+</html>

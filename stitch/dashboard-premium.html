@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e8306e",
+                        "secondary": "#1a1f33",
+                        "background-light": "#fdfafb",
+                        "background-dark": "#0d0f1a",
+                        "sage": "#98a886",
+                        "rose": "#e8a9a9",
+                        "cream": "#fcf8f4",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }</script>
+<title>DigiWedding | Premium Dashboard</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display dark:text-slate-100 antialiased text-secondary">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between border-b bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-6 lg:px-20 py-4 border-secondary/10">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="bg-primary text-white p-2 rounded-lg">
+<span class="material-symbols-outlined block">favorite</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">DigiWedding</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-semibold hover:text-primary transition-colors border-b-2 border-primary pb-1 text-secondary/60" href="#">Dashboard</a>
+<a class="text-sm font-medium dark:text-slate-400 hover:text-primary transition-colors text-secondary/60" href="#">Vision</a>
+<a class="text-sm font-medium dark:text-slate-400 hover:text-primary transition-colors text-secondary/60" href="#">Vendors</a>
+<a class="text-sm font-medium dark:text-slate-400 hover:text-primary transition-colors text-secondary/60" href="#">Guest List</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden sm:flex relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="w-64 dark:bg-slate-800 border-none rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/50 transition-all bg-secondary/5" placeholder="Search planning..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full border-2 border-white dark:border-background-dark"></span>
+</button>
+<div class="h-10 w-10 rounded-full border-2 border-primary/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Elegant wedding couple profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6PN3hQhNIz5zQ0uZwUnDp-Gb_waU75ejh5tpfzSjWst6bJwvE8eP3_YOXxXBFPJuJub9Gddmgjaz1yFkkWi6jzjfRD_b7q2e7CYUZMC5TlVTL10v7X7vyYMeM36k5bPda7gFtSdVzAvHw-NLJVjCbAosaC_DtaoQd2_Za_oS2czN-VS1exyPa7DjBieU4Xk0NifcPX8TPRkrKxibZ6fNEIezojZz9S0axSThuatBxPgfx1EUJyHfVhf6fqB8f3Yq5l0YZ6MSKnBE"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto w-full p-6 lg:p-12 space-y-10">
+<!-- Hero Greeting & Countdown -->
+<section class="flex flex-col lg:flex-row items-center justify-between gap-8 bg-white dark:bg-slate-900/50 p-8 rounded-xl border border-primary/5">
+<div class="space-y-4 text-center lg:text-left">
+<h1 class="text-4xl lg:text-5xl font-extrabold dark:text-white text-secondary">Pēteris un Anna, Apsveicam!</h1>
+<p class="text-lg dark:text-slate-400 max-w-lg italic text-secondary/60">"Love is not about how many days, months, or years you have been together. Love is about how much you love each other every single day."</p>
+<div class="flex gap-4 pt-4">
+<button class="bg-primary text-white px-6 py-3 rounded-lg font-bold flex items-center gap-2 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-xl">edit_calendar</span> Edit Wedding Info
+                        </button>
+<button class="bg-primary/10 text-primary px-6 py-3 rounded-lg font-bold flex items-center gap-2 hover:bg-primary/20 transition-all">
+<span class="material-symbols-outlined text-xl">share</span> Share Registry
+                        </button>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4 w-full lg:w-auto">
+<div class="bg-primary/5 dark:bg-primary/10 p-6 rounded-xl flex flex-col items-center min-w-[90px] border border-primary/10">
+<span class="text-3xl font-black text-primary">142</span>
+<span class="text-xs uppercase tracking-widest font-bold">Days</span>
+</div>
+<div class="bg-primary/5 dark:bg-primary/10 p-6 rounded-xl flex flex-col items-center min-w-[90px] border border-primary/10">
+<span class="text-3xl font-black text-primary">12</span>
+<span class="text-xs uppercase tracking-widest font-bold">Hours</span>
+</div>
+<div class="bg-primary/5 dark:bg-primary/10 p-6 rounded-xl flex flex-col items-center min-w-[90px] border border-primary/10">
+<span class="text-3xl font-black text-primary">45</span>
+<span class="text-xs uppercase tracking-widest font-bold">Mins</span>
+</div>
+<div class="bg-primary/5 dark:bg-primary/10 p-6 rounded-xl flex flex-col items-center min-w-[90px] border border-primary/10">
+<span class="text-3xl font-black text-primary">08</span>
+<span class="text-xs uppercase tracking-widest font-bold">Secs</span>
+</div>
+</div>
+</section>
+<!-- Grid Layout for Modules -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<!-- Your Vision Card -->
+<div class="group relative overflow-hidden rounded-xl aspect-square border border-primary/5 shadow-sm bg-white dark:bg-slate-900">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Romantic moodboard with flowers and lace" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBDUdMRBaPEZvRbvJCXoQSFwPjnPmTo-tw5mOX8bkNn71HsKg8cbdROJ9p0yz9d0MNr9loTtrCc1-ofUKwlRs8SOG7WMRD6n7TBjWZhcTUMsuXmVxVR9jzyMKzRk040kBoZs0QQyfbrdlXpIpDZ0C4IGkxfD3FOngMOwG4k9IOVzP8PJlO5urZgIW7Wa927w2vyCaQluOvLDLheygjcLk10itu2nA2w-gK3YJTUaJ8kXlMm-YrepOo98zy2EKzM5EUqmZNAqpo8QPw')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6">
+<h3 class="text-xl font-bold text-white">Your Vision</h3>
+<p class="text-slate-300 text-sm mt-1">Sage Green &amp; Dusty Rose Theme</p>
+<div class="mt-4 flex gap-2">
+<span class="bg-sage/80 px-3 py-1 rounded-full text-[10px] text-white font-bold uppercase">Modern</span>
+<span class="bg-rose/80 px-3 py-1 rounded-full text-[10px] text-white font-bold uppercase">Romantic</span>
+</div>
+</div>
+</div>
+<!-- Wedding Website Card -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-primary/5 shadow-sm space-y-4">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-3xl">language</span>
+<span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded font-bold uppercase">Live</span>
+</div>
+<div>
+<h3 class="text-lg font-bold">Wedding Website</h3>
+<p class="text-sm">peteris-anna-2024.com</p>
+</div>
+<div class="pt-4 space-y-2">
+<div class="flex items-center justify-between text-xs">
+<span class="">Total Visits</span>
+<span class="font-bold">1,240</span>
+</div>
+<div class="w-full dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[75%]"></div>
+</div>
+</div>
+<button class="w-full border border-primary/20 text-primary py-2 rounded-lg text-sm font-bold hover:bg-primary/5 transition-all">Edit Design</button>
+</div>
+<!-- Budget Status Card -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-primary/5 shadow-sm space-y-4">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-3xl">account_balance_wallet</span>
+<p class="text-xs font-medium">Budget: $25,000</p>
+</div>
+<div>
+<h3 class="text-lg font-bold">Budget Status</h3>
+<p class="text-3xl font-black text-slate-900 dark:text-white">$14,250 <span class="text-sm font-normal">spent</span></p>
+</div>
+<div class="pt-4 space-y-3">
+<div class="w-full dark:bg-slate-800 h-3 rounded-full overflow-hidden flex">
+<div class="bg-primary h-full w-[57%]"></div>
+<div class="bg-primary/30 h-full w-[15%]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-bold uppercase tracking-tighter">
+<span>Used (57%)</span>
+<span>Pending (15%)</span>
+<span>Free (28%)</span>
+</div>
+</div>
+</div>
+<!-- Guest List Card -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-primary/5 shadow-sm space-y-4">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-3xl">group</span>
+<div class="flex -space-x-2">
+<div class="h-6 w-6 rounded-full border border-white bg-slate-300"></div>
+<div class="h-6 w-6 rounded-full border border-white bg-slate-400"></div>
+<div class="h-6 w-6 rounded-full border border-white bg-slate-500"></div>
+</div>
+</div>
+<div>
+<h3 class="text-lg font-bold">Guest List</h3>
+<p class="text-sm">150 Invited Guests</p>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2">
+<div class="dark:bg-slate-800 p-3 rounded-lg text-center">
+<p class="text-xl font-bold text-sage">85</p>
+<p class="text-[10px] uppercase font-bold">Attending</p>
+</div>
+<div class="dark:bg-slate-800 p-3 rounded-lg text-center">
+<p class="text-xl font-bold text-rose">12</p>
+<p class="text-[10px] uppercase font-bold">Declined</p>
+</div>
+</div>
+</div>
+<!-- Upcoming Tasks Card -->
+<div class="lg:col-span-2 bg-white dark:bg-slate-900 p-6 rounded-xl border border-primary/5 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold">Upcoming Tasks</h3>
+<button class="text-primary text-sm font-bold flex items-center gap-1">View All <span class="material-symbols-outlined text-xs">arrow_forward</span></button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-all group">
+<div class="h-5 w-5 rounded border-2 border-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xs hidden group-hover:block">check</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Confirm menu with catering</p>
+<p class="text-xs">Due in 3 days • High Priority</p>
+</div>
+<span class="text-xs font-bold text-rose bg-rose/10 px-2 py-1 rounded">Urgent</span>
+</div>
+<div class="flex items-center gap-4 p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-all group">
+<div class="h-5 w-5 rounded border-2 border-slate-300"></div>
+<div class="flex-1">
+<p class="text-sm font-bold">Finalize seating chart</p>
+<p class="text-xs">Due in 1 week • Medium Priority</p>
+</div>
+<span class="text-xs font-bold dark:bg-slate-800 px-2 py-1 rounded">Medium</span>
+</div>
+<div class="flex items-center gap-4 p-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg transition-all group">
+<div class="h-5 w-5 rounded border-2 border-slate-300"></div>
+<div class="flex-1">
+<p class="text-sm font-bold">Pick up bridesmaid dresses</p>
+<p class="text-xs">Due in 2 weeks • Low Priority</p>
+</div>
+<span class="text-xs font-bold text-sage bg-sage/10 px-2 py-1 rounded">Relaxed</span>
+</div>
+</div>
+</div>
+<!-- AI Dress Fitting Card -->
+<div class="bg-gradient-to-br from-primary to-rose p-6 rounded-xl text-white shadow-lg space-y-4 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-2xl">magic_button</span>
+<span class="text-[10px] uppercase font-black tracking-widest opacity-80">Beta Feature</span>
+</div>
+<h3 class="text-xl font-bold">AI Dress Fitting</h3>
+<p class="text-sm opacity-90 mt-2">Virtually try on 500+ designer dresses with your own photo.</p>
+</div>
+<button class="bg-white text-primary w-full py-3 rounded-lg text-sm font-black hover:bg-slate-50 transition-all uppercase tracking-wider">Start Fitting</button>
+</div>
+<!-- Photo Albums Card -->
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-primary/5 shadow-sm">
+<div class="grid grid-cols-2 gap-2">
+<div class="aspect-square bg-slate-200 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Engagement photos in park" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByKptWmsz9DsCq5g31le4JZ0pVv_hJD0emq7S3RVqyCTAKesTtw8oHnp4XND4g-t3t5KvkKYbWlKk6dnmbP9Ht6Af8P_XKgtKa9K7BX50TrsgXDBXx3_bivbuheVjc9n0Cx7X_Wf5GMlfj9iCyOYZc-qDQ_Vi4GhWdZrQLGj5bmTa2NUGZVSbbgWDRVH5lpj6Yc8kzs3Wf88mRm2QvQ0P6cDUu7WvT_c97n0GwTWUOrVHwBjabX94uAu-oWqZQQsF6Wd23Mi-jX3Q"/>
+</div>
+<div class="aspect-square bg-slate-200 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Wedding rings and jewelry" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlmBwmJqEe8T_SMHR8ko687gT_YISrtP1s0M0fFwRIWT-r2TmvX_JuC3cFJfiQgiDyrHyKQokrNJJI8nhG_2PH2XnWcwptJjr7gYvujYdxhxF5nNYDeiC67o-I99CqA0cAeIg3yIlZItQ9PS6Cf4oFbk-WwUs88XZ5_kdHr2HPHceIBuNRMpDZOZAD4grUiCbLdYqThjFsDZvsTkcEO5BKK2fJDeRlrgxCeoHMLL3SPFlYF_qgTiwKNOZmRngTX6Skytt8fFGnLOo"/>
+</div>
+<div class="aspect-square bg-slate-200 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Floral arrangements and bouquet" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-B8ik8DKE8li5q1FqPW0iiAjpTAf39C7b1qMHrSyT7JmRTThjAVL1KUZaUwAdHOfqQws1BkL-rugklcJNgNmOEpOAnAzh7aDFcvOtEtSkn4zF1XT75UUCsIv4g6spDjWaknypS4ugq8LbQHz6oTmLvWXSfp2ltpOQTplr67Qz-ZSEDwDg5r_USQuTHg-Ne9up-YMCLYlesDq6lBeX5_KbodPLJh-VUgbYBAJrYTlmZcO2LrlmfDcBym0-Hhu789tLEtfHyZcV4zk"/>
+</div>
+<div class="aspect-square bg-primary/5 rounded-lg flex flex-col items-center justify-center text-primary cursor-pointer hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-3xl">add_a_photo</span>
+<span class="text-[10px] font-bold mt-1">+12 More</span>
+</div>
+</div>
+<div class="mt-4">
+<h3 class="text-sm font-bold">Wedding Albums</h3>
+<p class="text-xs">4 Folders • 256 Photos</p>
+</div>
+</div>
+<!-- Vendors Card -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-primary/5 shadow-sm lg:col-span-1">
+<h3 class="text-lg font-bold mb-4">Vendors</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-sage/20 flex items-center justify-center text-sage">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div class="flex-1">
+<p class="text-xs font-bold">Catering &amp; Bar</p>
+<p class="text-[10px]">Fine Dine Catering Co.</p>
+</div>
+<span class="material-symbols-outlined text-sage text-sm">check_circle</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-rose/20 flex items-center justify-center text-rose">
+<span class="material-symbols-outlined">photo_camera</span>
+</div>
+<div class="flex-1">
+<p class="text-xs font-bold">Photography</p>
+<p class="text-[10px]">Lumina Studios</p>
+</div>
+<span class="material-symbols-outlined text-sage text-sm">check_circle</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-500">
+<span class="material-symbols-outlined">music_note</span>
+</div>
+<div class="flex-1">
+<p class="text-xs font-bold">Entertainment</p>
+<p class="text-[10px]">Searching for DJ...</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 text-sm">circle</span>
+</div>
+</div>
+<button class="w-full mt-6 py-2 dark:bg-slate-800 dark:text-slate-300 rounded-lg text-xs font-bold hover:bg-slate-100 transition-all">Manage All Vendors</button>
+</div>
+<!-- Timeline Card -->
+<div class="lg:col-span-3 bg-white dark:bg-slate-900 p-6 rounded-xl border border-primary/5 shadow-sm overflow-hidden">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-lg font-bold">Wedding Day Timeline</h3>
+<p class="text-xs">August 24th, 2024</p>
+</div>
+<button class="bg-primary/5 text-primary px-4 py-2 rounded-lg text-xs font-bold hover:bg-primary/10">Print Schedule</button>
+</div>
+<div class="relative">
+<div class="absolute top-1/2 left-0 w-full h-0.5 dark:bg-slate-800 -translate-y-1/2"></div>
+<div class="relative flex justify-between">
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-4 h-4 rounded-full bg-sage z-10 border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-transform"></div>
+<div class="text-center">
+<p class="text-[10px] font-black">10:00 AM</p>
+<p class="text-[10px] whitespace-nowrap">Bride Prep</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-4 h-4 rounded-full bg-sage z-10 border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-transform"></div>
+<div class="text-center">
+<p class="text-[10px] font-black">02:00 PM</p>
+<p class="text-[10px] whitespace-nowrap">Ceremony</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-4 h-4 rounded-full bg-primary z-10 border-4 border-white dark:border-slate-900 scale-150 shadow-md shadow-primary/30"></div>
+<div class="text-center mt-1">
+<p class="text-[10px] font-black text-primary uppercase">Wedding Feast</p>
+<p class="text-[10px] whitespace-nowrap">05:30 PM</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-4 h-4 rounded-full bg-slate-300 z-10 border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-transform"></div>
+<div class="text-center">
+<p class="text-[10px] font-black">08:00 PM</p>
+<p class="text-[10px] whitespace-nowrap">First Dance</p>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-4 h-4 rounded-full bg-slate-300 z-10 border-4 border-white dark:border-slate-900 group-hover:scale-125 transition-transform"></div>
+<div class="text-center">
+<p class="text-[10px] font-black">11:30 PM</p>
+<p class="text-[10px] whitespace-nowrap">Grand Exit</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-auto py-10 px-6 border-t border-primary/10 dark:bg-background-dark text-center space-y-4 bg-secondary text-white">
+<div class="flex items-center justify-center gap-2 opacity-60 hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary">favorite</span>
+<p class="text-sm font-medium text-white/70">Made with love by DigiWedding Team</p>
+</div>
+<div class="flex justify-center gap-8 text-xs font-bold uppercase tracking-widest">
+<a class="hover:text-primary text-white/70" href="#">Support</a>
+<a class="hover:text-primary text-white/70" href="#">Legal</a>
+<a class="hover:text-primary text-white/70" href="#">Partners</a>
+</div>
+</footer>
+</div>
+</body></html>

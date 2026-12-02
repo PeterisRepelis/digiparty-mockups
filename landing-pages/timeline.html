@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi.party · Party Timeline</title>
+<style>:root{color-scheme:light}html,body{background:#f6f3ff}</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=DM+Mono:wght@400;500&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4b2fd6}a:hover{color:#1b1340}
+.tl-fill{transition:width .7s cubic-bezier(.22,1,.36,1)}
+.tl-stop{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.tl-stop:hover{transform:translateY(-3px)}
+.tl-panel{animation:tlin .45s cubic-bezier(.22,1,.36,1)}
+@keyframes tlin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tl-fill,.tl-stop{transition:none}.tl-panel{animation:none}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="min-height: 100vh; background: #fff8ec; color: #1b1340; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
+
+  <header style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+    <a href="#top" style="text-decoration: none; color: #1b1340; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; font-stretch: 85%; letter-spacing: -0.03em">Digi<span style="color: #ff4d8d">.</span>party</a>
+    <nav style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center" aria-label="Main">
+      <a href="#journey" style="padding: 10px 14px; text-decoration: none; color: #4a4170; font-weight: 650">The journey</a>
+      <a href="#faq" style="padding: 10px 14px; text-decoration: none; color: #4a4170; font-weight: 650">Questions</a>
+      <a href="#journey" style="padding: 12px 20px; border-radius: 999px; text-decoration: none; background: #1b1340; color: #ffffff; font-weight: 700">Plan a party</a>
+    </nav>
+  </header>
+
+  <section id="top" style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 40px; text-align: center">
+    <p style="margin: 0 0 18px; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #8a4a00">THREE WEEKS, ONE PAGE</p>
+    <h1 style="margin: 0 auto; max-width: 1000px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 78%; font-size: clamp(52px, 7.6vw, 108px); line-height: .88; letter-spacing: -0.045em">From the first balloon to the last thank-you.</h1>
+    <p style="margin: 26px auto 0; max-width: 600px; font-size: 19px; line-height: 1.55; color: #4a4170">Click through a real birthday. Digi.party picks up a different job at every stage, so you are never juggling chats, lists and photo links.</p>
+  </section>
+
+  <section id="journey" style="max-width: 1240px; margin: 0 auto; padding: 30px 24px 96px">
+    <div style="position: relative; padding: 0 4px">
+      <div style="position: absolute; left: 28px; right: 28px; top: 27px; height: 6px; border-radius: 6px; background: #f3e2c4"></div>
+      <div class="tl-fill" style="position: absolute; left: 28px; top: 27px; height: 6px; border-radius: 6px; background: #ff4d8d; width: {{fill}}"></div>
+      <div style="position: relative; display: flex; justify-content: space-between; gap: 8px; overflow-x: auto">
+        <sc-for list="{{stops}}" as="s" hint-placeholder-count="5">
+          <button type="button" class="tl-stop" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="flex: 1 1 0; min-width: 110px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0; border: 0; background: transparent; cursor: pointer; font-family: Figtree, sans-serif; color: #1b1340">
+            <span style="{{s.dotStyle}}">{{s.n}}</span>
+            <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .1em; color: #6b5a3a">{{s.when}}</span>
+            <span style="font-weight: 750; font-size: 16px">{{s.short}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div class="tl-panel" style="margin-top: 44px; display: flex; flex-wrap: wrap; gap: 24px; padding: 34px; border-radius: 34px; background: #ffffff; border: 1px solid #f0e2c8; box-shadow: 0 40px 80px -50px rgba(27,19,64,.45)">
+      <div style="flex: 1 1 420px; min-width: 0">
+        <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #c41f5c">{{stop.when}}</span>
+        <h2 style="margin: 10px 0 14px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 86%; font-size: clamp(32px, 4vw, 48px); line-height: 1; letter-spacing: -0.03em">{{stop.title}}</h2>
+        <p style="margin: 0 0 22px; font-size: 18px; line-height: 1.55; color: #4a4170">{{stop.body}}</p>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{stop.items}}" as="it" hint-placeholder-count="3">
+            <li style="display: flex; gap: 12px; align-items: center; font-size: 16px; font-weight: 600">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17a673" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
+              {{it}}
+            </li>
+          </sc-for>
+        </ul>
+        <div style="display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap">
+          <button type="button" onClick="{{prev}}" disabled="{{atStart}}" style="min-height: 46px; padding: 0 20px; border: 1.5px solid #e6d6b8; border-radius: 999px; background: #ffffff; font-family: Figtree, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; color: #1b1340">Earlier</button>
+          <button type="button" onClick="{{next}}" disabled="{{atEnd}}" style="min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: #1b1340; color: #ffffff; font-family: Figtree, sans-serif; font-weight: 750; font-size: 15px; cursor: pointer">Next stage</button>
+        </div>
+      </div>
+      <div style="flex: 1 1 340px; min-width: 0; padding: 26px; border-radius: 26px; background: {{stop.wash}}; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+        <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .14em; color: #4a4170">ON YOUR COCKPIT</span>
+        <sc-for list="{{stop.cards}}" as="c" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 18px; background: #ffffff; box-shadow: 0 14px 30px -24px rgba(27,19,64,.5)">
+            <span style="font-weight: 650">{{c.label}}</span>
+            <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">{{c.value}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="max-width: 900px; margin: 0 auto; padding: 0 24px 96px">
+    <h2 style="margin: 0 0 30px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 86%; font-size: clamp(34px, 4.4vw, 54px); line-height: 1; letter-spacing: -0.03em">Questions parents ask</h2>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{faqs}}" as="q" hint-placeholder-count="4">
+        <div style="border-radius: 22px; background: #ffffff; border: 1px solid #f0e2c8">
+          <button type="button" onClick="{{q.toggle}}" aria-expanded="{{q.expanded}}" style="width: 100%; min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 24px; border: 0; background: transparent; cursor: pointer; font-family: Figtree, sans-serif; font-weight: 750; font-size: 18px; color: #1b1340; text-align: left">
+            {{q.q}}
+            <span style="font-family: 'DM Mono', monospace; font-size: 22px; color: #c41f5c">{{q.sign}}</span>
+          </button>
+          <sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; padding: 0 24px 22px; font-size: 16px; line-height: 1.6; color: #4a4170">{{q.a}}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <footer style="background: #1b1340; color: #d9d2f5">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap">
+      <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(28px, 3.4vw, 40px); color: #ffffff; letter-spacing: -0.03em">Start at stage one today.</p>
+      <a href="#journey" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 28px; border-radius: 999px; background: #ffb547; color: #1b1340; text-decoration: none; font-weight: 750; font-size: 17px">Create your party page</a>
+    </div>
+  </footer>
+</div>
+</template>
+<script>
+// Minimal renderer for the mockups: {{holes}}, sc-for, sc-if, onClick/onInput, DOM patching.
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(patch) {
+    const next = typeof patch === 'function' ? patch(this.state) : patch;
+    this.state = Object.assign({}, this.state, next);
+    if (this.__mounted) this.__render();
+  }
+}
+
+(function () {
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const lookup = (scope, path) => {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    return path.split('.').reduce((v, k) => (v == null ? undefined : v[k]), scope);
+  };
+  const single = (str) => { const m = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/.exec(str); return m && m[1]; };
+  const fill = (str, scope) => str.replace(HOLE, (_, p) => { const v = lookup(scope, p); return v == null ? '' : String(v); });
+
+  function build(src, scope, out) {
+    src.childNodes.forEach((node) => {
+      if (node.nodeType === 3) { out.appendChild(document.createTextNode(fill(node.data, scope))); return; }
+      if (node.nodeType !== 1) return;
+      const tag = node.tagName.toLowerCase();
+      if (tag === 'sc-for') {
+        const list = lookup(scope, single(node.getAttribute('list')) || '') || [];
+        const as = node.getAttribute('as') || 'item';
+        list.forEach((item, index) => build(node, Object.assign(Object.create(scope), { [as]: item, index }), out));
+        return;
+      }
+      if (tag === 'sc-if') {
+        if (lookup(scope, single(node.getAttribute('value')) || '')) build(node, scope, out);
+        return;
+      }
+      const el = node.namespaceURI === 'http://www.w3.org/2000/svg'
+        ? document.createElementNS(node.namespaceURI, node.tagName)
+        : document.createElement(tag);
+      el.__dc = {};
+      for (const attr of node.attributes) {
+        const name = attr.name;
+        if (name.startsWith('hint-')) continue;
+        if (/^on[a-z]+$/.test(name)) {
+          const fn = lookup(scope, single(attr.value) || '');
+          if (typeof fn === 'function') el.__dc[name.slice(2)] = fn;
+          continue;
+        }
+        el.setAttribute(name, fill(attr.value, scope));
+      }
+      build(node.content || node, scope, el);
+      out.appendChild(el);
+    });
+    return out;
+  }
+
+  function restartFlip(el) {
+    if (el && el.classList && el.classList.contains('tb-flip')) {
+      el.classList.remove('tb-flip'); void el.offsetWidth; el.classList.add('tb-flip');
+    }
+  }
+
+  function patch(live, next) {
+    const a = Array.from(live.childNodes);
+    const b = Array.from(next.childNodes);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const l = a[i], n = b[i];
+      if (!n) { live.removeChild(l); continue; }
+      if (!l) { live.appendChild(n); continue; }
+      if (l.nodeType !== n.nodeType || l.nodeName !== n.nodeName) { live.replaceChild(n, l); continue; }
+      if (l.nodeType === 3) {
+        if (l.data !== n.data) { l.data = n.data; restartFlip(live); }
+        continue;
+      }
+      if (l.nodeType !== 1) continue;
+      for (const attr of Array.from(l.attributes)) if (!n.hasAttribute(attr.name)) l.removeAttribute(attr.name);
+      for (const attr of Array.from(n.attributes)) if (l.getAttribute(attr.name) !== attr.value) l.setAttribute(attr.name, attr.value);
+      if ('value' in n && (l.tagName === 'INPUT' || l.tagName === 'TEXTAREA') && l.value !== n.getAttribute('value') && n.hasAttribute('value')) l.value = n.getAttribute('value');
+      l.__dc = n.__dc;
+      patch(l, n);
+    }
+  }
+
+  window.mountDC = function (Component, root, template) {
+    const c = new Component({});
+    c.__render = () => {
+      const frag = build(template.content, c.renderVals(), document.createDocumentFragment());
+      patch(root, frag);
+    };
+    c.__mounted = true;
+    c.__render();
+    ['click', 'input', 'change'].forEach((type) => root.addEventListener(type, (e) => {
+      for (let el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        const fn = el.__dc && el.__dc[type];
+        if (fn) { if (type === 'click' && el.tagName === 'A') e.preventDefault(); fn(e); return; }
+      }
+    }));
+    if (c.componentDidMount) c.componentDidMount();
+  };
+})();
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { stop: 0, faq: 0 };
+  }
+  renderVals() {
+    const stops = [
+      { short: 'The idea', when: '3 WEEKS BEFORE', wash: '#ece6ff',
+        title: 'Pick a date, a place and a theme.',
+        body: 'Create the party in four short steps. You get a private page and an invitation e-card in the theme you chose.',
+        items: ['Private party page, hidden from search', 'Invitation e-card in your theme', 'Checklist and budget to start from'],
+        cards: [{ label: 'Checklist', value: '2 / 14' }, { label: 'Budget', value: '0 €' }, { label: 'Status', value: 'Draft' }] },
+      { short: 'Invites', when: '2 WEEKS BEFORE', wash: '#ffe3ef',
+        title: 'Send one link to the whole class.',
+        body: 'Share the link in the class chat or print the QR code. Each family can also get a personal link that remembers their reply.',
+        items: ['Link and QR code for the invitation', 'Personal RSVP links per family', 'Gift wishlist families can claim'],
+        cards: [{ label: 'Invited families', value: '18' }, { label: 'Replied', value: '7' }, { label: 'Gifts claimed', value: '3' }] },
+      { short: 'Replies', when: '1 WEEK BEFORE', wash: '#dff7f5',
+        title: 'Know exactly who is coming.',
+        body: 'Replies, allergies and siblings collect in one place. Send one update to everyone when something changes.',
+        items: ['Allergy summary for the cake order', 'Reminder to families who have not replied', 'Run-of-show for the day'],
+        cards: [{ label: 'Coming', value: '14' }, { label: 'Allergies', value: '2' }, { label: 'Waiting', value: '1' }] },
+      { short: 'Party day', when: 'SATURDAY 15:00', wash: '#fff0d6',
+        title: 'Run the party from your phone.',
+        body: 'Tick children in at the door, follow the run-of-show and let parents scan the QR to add photos as it happens.',
+        items: ['Door check-in and pick-up list', 'Live schedule for helpers', 'QR photo uploads with photo challenges'],
+        cards: [{ label: 'Checked in', value: '13 / 14' }, { label: 'Next', value: 'Cake 16:30' }, { label: 'New photos', value: '26' }] },
+      { short: 'After', when: 'THE DAY AFTER', wash: '#ece6ff',
+        title: 'Keep the memories, say thank you.',
+        body: 'Approve the photos you want to share, download the album and send one thank-you note to every family.',
+        items: ['Review queue for guest photos', 'Album download for the family', 'Thank-you note to all guests'],
+        cards: [{ label: 'Approved photos', value: '41' }, { label: 'To review', value: '6' }, { label: 'Thank-you', value: 'Sent' }] }
+    ];
+    const i = this.state.stop;
+    const faqs = [
+      { q: 'Do guests need to install anything?', a: 'No. Families open the link or scan the QR code in their phone browser. There is no account and no password for guests.' },
+      { q: 'Who can see the party page?', a: 'Only people with the link. The page is hidden from search engines and shows the child by initials unless you choose otherwise.' },
+      { q: 'What happens to guest photos?', a: 'Every upload goes to your review queue first. Nothing appears in the shared album until you approve it.' },
+      { q: 'Can my partner help plan?', a: 'Yes. Invite a co-host to your household and you both see the same cockpit.' }
+    ];
+    return {
+      stops: stops.map((s, k) => ({
+        n: String(k + 1),
+        when: s.when,
+        short: s.short,
+        pressed: k === i ? 'true' : 'false',
+        pick: () => this.setState({ stop: k }),
+        dotStyle: k <= i
+          ? 'width: 60px; height: 60px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #ff4d8d; color: #ffffff; font-family: Bricolage Grotesque, sans-serif; font-weight: 800; font-size: 22px; box-shadow: 0 0 0 6px #fff8ec' + (k === i ? ', 0 0 0 12px rgba(255,77,141,.25)' : '')
+          : 'width: 60px; height: 60px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #ffffff; color: #6b5a3a; border: 2px solid #f0e2c8; font-family: Bricolage Grotesque, sans-serif; font-weight: 800; font-size: 22px; box-shadow: 0 0 0 6px #fff8ec'
+      })),
+      stop: stops[i],
+      fill: 'calc((100% - 56px) * ' + (i / (stops.length - 1)) + ')',
+      prev: () => this.setState({ stop: Math.max(0, i - 1) }),
+      next: () => this.setState({ stop: Math.min(stops.length - 1, i + 1) }),
+      atStart: i === 0,
+      atEnd: i === stops.length - 1,
+      faqs: faqs.map((f, k) => ({
+        q: f.q, a: f.a,
+        open: this.state.faq === k,
+        expanded: this.state.faq === k ? 'true' : 'false',
+        sign: this.state.faq === k ? '−' : '+',
+        toggle: () => this.setState({ faq: this.state.faq === k ? -1 : k })
+      }))
+    };
+  }
+}
+
+mountDC(Component, document.getElementById('app'), document.getElementById('tpl'));
+</script>
+</body>
+</html>

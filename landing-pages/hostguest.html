@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi.party · Host and Guest</title>
+<style>:root{color-scheme:light}html,body{background:#f6f3ff}</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=DM+Mono:wght@400;500&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4b2fd6}a:hover{color:#1b1340}
+.hg-stage{animation:hgin .45s cubic-bezier(.22,1,.36,1)}
+@keyframes hgin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.hg-feed{animation:hgfeed .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes hgfeed{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.hg-ring{transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
+.hg-reply{transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.hg-reply:hover{transform:translateY(-2px)}
+.hg-bento{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.hg-bento:hover{transform:translateY(-5px)}
+@media (prefers-reduced-motion:reduce){.hg-stage,.hg-feed{animation:none}.hg-ring,.hg-reply,.hg-bento{transition:none}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="min-height: 100vh; background: #fbfaff; color: #1b1340; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
+
+  <header style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+    <a href="#top" style="text-decoration: none; color: #1b1340; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; font-stretch: 85%; letter-spacing: -0.03em">Digi<span style="color: #ff4d8d">.</span>party</a>
+    <nav style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center" aria-label="Main">
+      <a href="#bento" style="padding: 10px 14px; text-decoration: none; color: #4a4170; font-weight: 650">Features</a>
+      <a href="#cta" style="padding: 12px 20px; border-radius: 999px; text-decoration: none; background: #1b1340; color: #ffffff; font-weight: 700">Start free</a>
+    </nav>
+  </header>
+
+  <section id="top" style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 90px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+    <div style="flex: 1 1 400px; min-width: 0">
+      <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 80%; font-size: clamp(52px, 7vw, 96px); line-height: .9; letter-spacing: -0.045em">One party.<br>Two sides.<br><span style="color: #ff4d8d">Zero chasing.</span></h1>
+      <p style="margin: 26px 0 0; max-width: 480px; font-size: 19px; line-height: 1.55; color: #4a4170">Families reply on their phone. You see it on your cockpit the same second — no class-chat scrolling, no lost messages.</p>
+
+      <div role="group" aria-label="Choose a view" style="margin-top: 34px; display: inline-flex; padding: 6px; border-radius: 999px; background: #ffffff; border: 1px solid #e4dcff; box-shadow: 0 12px 30px -20px rgba(27,19,64,.4)">
+        <button type="button" onClick="{{showGuest}}" aria-pressed="{{guestPressed}}" style="{{guestTab}}">Guest's phone</button>
+        <button type="button" onClick="{{showHost}}" aria-pressed="{{hostPressed}}" style="{{hostTab}}">Your cockpit</button>
+      </div>
+      <p style="margin: 16px 0 0; font-size: 15px; color: #6b6290">{{hint}}</p>
+    </div>
+
+    <div style="flex: 1 1 520px; min-width: 0; display: flex; justify-content: center">
+      <sc-if value="{{isGuest}}" hint-placeholder-val="{{ true }}">
+        <div class="hg-stage" style="width: 340px; max-width: 100%; padding: 14px; border-radius: 46px; background: #1b1340; box-shadow: 0 50px 90px -40px rgba(27,19,64,.6)">
+          <div style="border-radius: 34px; overflow: hidden; background: #ffffff">
+            <div style="padding: 28px 22px 22px; background: #ffe3ef">
+              <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .14em; color: #c41f5c">YOU ARE INVITED</span>
+              <h2 style="margin: 10px 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 82%; font-size: 34px; line-height: .95; letter-spacing: -0.03em">Marta turns 7</h2>
+              <p style="margin: 0; font-size: 15px; color: #4a4170">Sat 14 Nov · 15:00 · Back garden</p>
+            </div>
+            <div style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+              <sc-if value="{{hasWaiting}}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; flex-direction: column; gap: 14px">
+                  <label for="hg-family" style="font-weight: 700; font-size: 15px">Replying as</label>
+                  <div id="hg-family" style="padding: 12px 14px; border-radius: 14px; background: #f6f3ff; font-weight: 700">{{family}} family</div>
+                  <span style="font-weight: 700; font-size: 15px">Can you come?</span>
+                  <div style="display: flex; flex-direction: column; gap: 8px">
+                    <button type="button" class="hg-reply" onClick="{{replyYes}}" style="min-height: 50px; border: 0; border-radius: 16px; background: #ff4d8d; color: #ffffff; font-family: Figtree, sans-serif; font-weight: 750; font-size: 16px; cursor: pointer">Yes, we're coming</button>
+                    <button type="button" class="hg-reply" onClick="{{replyMaybe}}" style="min-height: 50px; border: 1.5px solid #d3c9f2; border-radius: 16px; background: #ffffff; color: #1b1340; font-family: Figtree, sans-serif; font-weight: 700; font-size: 16px; cursor: pointer">Maybe</button>
+                    <button type="button" class="hg-reply" onClick="{{replyNo}}" style="min-height: 50px; border: 1.5px solid #d3c9f2; border-radius: 16px; background: #ffffff; color: #1b1340; font-family: Figtree, sans-serif; font-weight: 700; font-size: 16px; cursor: pointer">Sorry, we can't</button>
+                  </div>
+                </div>
+              </sc-if>
+              <sc-if value="{{allReplied}}" hint-placeholder-val="{{ false }}">
+                <div style="padding: 24px 6px; text-align: center">
+                  <p style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px">Everyone replied</p>
+                  <p style="margin: 0 0 16px; color: #4a4170">Flip to the cockpit to see the result.</p>
+                  <button type="button" onClick="{{reset}}" style="min-height: 44px; padding: 0 18px; border: 1.5px solid #d3c9f2; border-radius: 999px; background: #ffffff; font-family: Figtree, sans-serif; font-weight: 700; cursor: pointer">Start the demo again</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{lastReply}}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; padding: 12px 14px; border-radius: 14px; background: #dff7f5; color: #0b6f6a; font-weight: 650; font-size: 14px">Sent: {{lastReply}}</p>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isHost}}" hint-placeholder-val="{{ false }}">
+        <div class="hg-stage" style="width: 100%; max-width: 560px; padding: 26px; border-radius: 32px; background: #ffffff; border: 1px solid #e4dcff; box-shadow: 0 50px 90px -50px rgba(27,19,64,.55); display: flex; flex-direction: column; gap: 22px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+            <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">Marta turns 7</h2>
+            <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #17a673; color: #ffffff; font-weight: 700; font-size: 13px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ffffff"></span>Live</span>
+          </div>
+          <div style="display: flex; gap: 22px; align-items: center; flex-wrap: wrap">
+            <div style="position: relative; width: 132px; height: 132px; flex: 0 0 auto">
+              <svg width="132" height="132" viewBox="0 0 108 108" style="transform: rotate(-90deg)" aria-hidden="true">
+                <circle cx="54" cy="54" r="46" fill="none" stroke="#ece6ff" stroke-width="10"></circle>
+                <circle class="hg-ring" cx="54" cy="54" r="46" fill="none" stroke="#6d4aff" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="{{ringOffset}}"></circle>
+              </svg>
+              <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px">{{pct}}%</span>
+            </div>
+            <div style="flex: 1 1 200px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+              <sc-for list="{{tally}}" as="t" hint-placeholder-count="4">
+                <div style="padding: 12px 14px; border-radius: 16px; background: {{t.bg}}">
+                  <span style="display: block; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px; line-height: 1">{{t.value}}</span>
+                  <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .1em; color: #4a4170">{{t.label}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div>
+            <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #6b6290">LATEST ACTIVITY</span>
+            <ul style="list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+              <sc-for list="{{feed}}" as="f" hint-placeholder-count="4">
+                <li class="hg-feed" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #f6f3ff">
+                  <span style="width: 34px; height: 34px; flex: 0 0 auto; border-radius: 50%; background: {{f.color}}; display: inline-flex; align-items: center; justify-content: center; color: #ffffff; font-weight: 800; font-size: 14px">{{f.initial}}</span>
+                  <span style="flex: 1 1 auto; font-weight: 650">{{f.text}}</span>
+                  <span style="font-family: 'DM Mono', monospace; font-size: 12px; color: #6b6290">{{f.when}}</span>
+                </li>
+              </sc-for>
+            </ul>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <section id="bento" style="max-width: 1240px; margin: 0 auto; padding: 20px 24px 96px">
+    <h2 style="margin: 0 0 36px; max-width: 720px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 86%; font-size: clamp(36px, 4.6vw, 58px); line-height: .98; letter-spacing: -0.03em">Families get a page. You get a cockpit.</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+      <div class="hg-bento" style="grid-column: span 2; min-height: 220px; padding: 30px; border-radius: 28px; background: #1b1340; color: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
+        <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #ffb547">FOR GUESTS</span>
+        <div>
+          <h3 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em; color: #ffffff">No app, no account, no password.</h3>
+          <p style="margin: 0; max-width: 520px; color: #d9d2f5; font-size: 17px">A link or QR code opens the party page. Replies, allergies, photos and gift claims all happen there.</p>
+        </div>
+      </div>
+      <div class="hg-bento" style="min-height: 220px; padding: 30px; border-radius: 28px; background: #ffe3ef; display: flex; flex-direction: column; justify-content: space-between">
+        <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #c41f5c">ALLERGIES</span>
+        <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 750; font-size: 26px">Every allergy in one list before you order the cake.</h3>
+      </div>
+      <div class="hg-bento" style="min-height: 220px; padding: 30px; border-radius: 28px; background: #dff7f5; display: flex; flex-direction: column; justify-content: space-between">
+        <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #0b6f6a">REMINDERS</span>
+        <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 750; font-size: 26px">One update to every family — the time changed, bring wellies.</h3>
+      </div>
+      <div class="hg-bento" style="min-height: 220px; padding: 30px; border-radius: 28px; background: #fff0d6; display: flex; flex-direction: column; justify-content: space-between">
+        <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #8a4a00">GIFTS</span>
+        <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 750; font-size: 26px">A wishlist families claim, so no two LEGO sets.</h3>
+      </div>
+      <div class="hg-bento" style="min-height: 220px; padding: 30px; border-radius: 28px; background: #ece6ff; display: flex; flex-direction: column; justify-content: space-between">
+        <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #4b2fd6">DOOR</span>
+        <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 750; font-size: 26px">Check children in and out at the door.</h3>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" style="margin: 0 16px 16px; border-radius: 40px; background: #ff4d8d; color: #ffffff">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+      <h2 style="margin: 0; flex: 1 1 480px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 82%; font-size: clamp(40px, 5vw, 68px); line-height: .95; letter-spacing: -0.04em; color: #ffffff">Stop counting thumbs-up emojis in the class chat.</h2>
+      <a href="#top" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 30px; border-radius: 999px; background: #1b1340; color: #ffffff; text-decoration: none; font-weight: 750; font-size: 18px">Create your party page</a>
+    </div>
+  </section>
+</div>
+</template>
+<script>
+// Minimal renderer for the mockups: {{holes}}, sc-for, sc-if, onClick/onInput, DOM patching.
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(patch) {
+    const next = typeof patch === 'function' ? patch(this.state) : patch;
+    this.state = Object.assign({}, this.state, next);
+    if (this.__mounted) this.__render();
+  }
+}
+
+(function () {
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const lookup = (scope, path) => {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    return path.split('.').reduce((v, k) => (v == null ? undefined : v[k]), scope);
+  };
+  const single = (str) => { const m = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/.exec(str); return m && m[1]; };
+  const fill = (str, scope) => str.replace(HOLE, (_, p) => { const v = lookup(scope, p); return v == null ? '' : String(v); });
+
+  function build(src, scope, out) {
+    src.childNodes.forEach((node) => {
+      if (node.nodeType === 3) { out.appendChild(document.createTextNode(fill(node.data, scope))); return; }
+      if (node.nodeType !== 1) return;
+      const tag = node.tagName.toLowerCase();
+      if (tag === 'sc-for') {
+        const list = lookup(scope, single(node.getAttribute('list')) || '') || [];
+        const as = node.getAttribute('as') || 'item';
+        list.forEach((item, index) => build(node, Object.assign(Object.create(scope), { [as]: item, index }), out));
+        return;
+      }
+      if (tag === 'sc-if') {
+        if (lookup(scope, single(node.getAttribute('value')) || '')) build(node, scope, out);
+        return;
+      }
+      const el = node.namespaceURI === 'http://www.w3.org/2000/svg'
+        ? document.createElementNS(node.namespaceURI, node.tagName)
+        : document.createElement(tag);
+      el.__dc = {};
+      for (const attr of node.attributes) {
+        const name = attr.name;
+        if (name.startsWith('hint-')) continue;
+        if (/^on[a-z]+$/.test(name)) {
+          const fn = lookup(scope, single(attr.value) || '');
+          if (typeof fn === 'function') el.__dc[name.slice(2)] = fn;
+          continue;
+        }
+        el.setAttribute(name, fill(attr.value, scope));
+      }
+      build(node.content || node, scope, el);
+      out.appendChild(el);
+    });
+    return out;
+  }
+
+  function restartFlip(el) {
+    if (el && el.classList && el.classList.contains('tb-flip')) {
+      el.classList.remove('tb-flip'); void el.offsetWidth; el.classList.add('tb-flip');
+    }
+  }
+
+  function patch(live, next) {
+    const a = Array.from(live.childNodes);
+    const b = Array.from(next.childNodes);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const l = a[i], n = b[i];
+      if (!n) { live.removeChild(l); continue; }
+      if (!l) { live.appendChild(n); continue; }
+      if (l.nodeType !== n.nodeType || l.nodeName !== n.nodeName) { live.replaceChild(n, l); continue; }
+      if (l.nodeType === 3) {
+        if (l.data !== n.data) { l.data = n.data; restartFlip(live); }
+        continue;
+      }
+      if (l.nodeType !== 1) continue;
+      for (const attr of Array.from(l.attributes)) if (!n.hasAttribute(attr.name)) l.removeAttribute(attr.name);
+      for (const attr of Array.from(n.attributes)) if (l.getAttribute(attr.name) !== attr.value) l.setAttribute(attr.name, attr.value);
+      if ('value' in n && (l.tagName === 'INPUT' || l.tagName === 'TEXTAREA') && l.value !== n.getAttribute('value') && n.hasAttribute('value')) l.value = n.getAttribute('value');
+      l.__dc = n.__dc;
+      patch(l, n);
+    }
+  }
+
+  window.mountDC = function (Component, root, template) {
+    const c = new Component({});
+    c.__render = () => {
+      const frag = build(template.content, c.renderVals(), document.createDocumentFragment());
+      patch(root, frag);
+    };
+    c.__mounted = true;
+    c.__render();
+    ['click', 'input', 'change'].forEach((type) => root.addEventListener(type, (e) => {
+      for (let el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        const fn = el.__dc && el.__dc[type];
+        if (fn) { if (type === 'click' && el.tagName === 'A') e.preventDefault(); fn(e); return; }
+      }
+    }));
+    if (c.componentDidMount) c.componentDidMount();
+  };
+})();
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.initial();
+  }
+  initial() {
+    return {
+      view: 'guest',
+      coming: 11, maybe: 2, no: 1,
+      waiting: ['Ozoliņi', 'Kalniņi', 'Bērziņi', 'Liepas'],
+      lastReply: '',
+      feed: [
+        { initial: 'A', color: '#1fbfb8', text: 'Anna added 3 photos', when: '2m' },
+        { initial: 'B', color: '#ff4d8d', text: 'Bērziņi claimed the kite', when: '1h' },
+        { initial: 'K', color: '#6d4aff', text: 'Kārlis requested "Happy"', when: '3h' }
+      ]
+    };
+  }
+  reply(kind) {
+    const s = this.state;
+    if (!s.waiting.length) return;
+    const family = s.waiting[0];
+    const verbs = { yes: 'is coming', maybe: 'might come', no: "can't make it" };
+    const colors = { yes: '#17a673', maybe: '#c46a00', no: '#6b6290' };
+    this.setState({
+      coming: s.coming + (kind === 'yes' ? 1 : 0),
+      maybe: s.maybe + (kind === 'maybe' ? 1 : 0),
+      no: s.no + (kind === 'no' ? 1 : 0),
+      waiting: s.waiting.slice(1),
+      lastReply: family + ' ' + verbs[kind],
+      feed: [{ initial: family[0], color: colors[kind], text: family + ' ' + verbs[kind], when: 'now' }].concat(s.feed).slice(0, 4)
+    });
+  }
+  renderVals() {
+    const s = this.state;
+    const total = s.coming + s.maybe + s.no + s.waiting.length;
+    const replied = total - s.waiting.length;
+    const pct = Math.round((replied / total) * 100);
+    const tab = (on) => on
+      ? 'min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: #1b1340; color: #ffffff; font-family: Figtree, sans-serif; font-weight: 750; font-size: 15px; cursor: pointer'
+      : 'min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; color: #4a4170; font-family: Figtree, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer';
+    const isGuest = s.view === 'guest';
+    return {
+      isGuest,
+      isHost: !isGuest,
+      guestTab: tab(isGuest),
+      hostTab: tab(!isGuest),
+      guestPressed: isGuest ? 'true' : 'false',
+      hostPressed: isGuest ? 'false' : 'true',
+      showGuest: () => this.setState({ view: 'guest' }),
+      showHost: () => this.setState({ view: 'host' }),
+      hint: isGuest ? 'Reply as a guest family, then flip to your cockpit.' : (s.lastReply ? 'Your reply is already on the cockpit.' : 'Flip to the guest phone and reply.'),
+      hasWaiting: s.waiting.length > 0,
+      allReplied: s.waiting.length === 0,
+      family: s.waiting[0] || '',
+      lastReply: s.lastReply,
+      replyYes: () => this.reply('yes'),
+      replyMaybe: () => this.reply('maybe'),
+      replyNo: () => this.reply('no'),
+      reset: () => this.setState(this.initial()),
+      pct,
+      ringOffset: String(289 - (289 * pct) / 100),
+      tally: [
+        { label: 'COMING', value: s.coming, bg: '#dff7f5' },
+        { label: 'MAYBE', value: s.maybe, bg: '#fff0d6' },
+        { label: "CAN'T", value: s.no, bg: '#f1eefb' },
+        { label: 'WAITING', value: s.waiting.length, bg: '#ffe3ef' }
+      ],
+      feed: s.feed
+    };
+  }
+}
+
+mountDC(Component, document.getElementById('app'), document.getElementById('tpl'));
+</script>
+</body>
+</html>

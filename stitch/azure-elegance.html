@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Azure Elegance - AI Planning Suite</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@400;500;600&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary": "#2b6768",
+              "outline-variant": "#bec8cb",
+              "on-primary-fixed-variant": "#004e5b",
+              "on-tertiary": "#ffffff",
+              "on-secondary-container": "#306b6d",
+              "surface-container-high": "#e9e9e0",
+              "tertiary-container": "#627187",
+              "on-tertiary-fixed": "#0c1c2f",
+              "surface-container": "#eeeee5",
+              "secondary-container": "#afeaeb",
+              "surface-container-low": "#f4f4eb",
+              "on-error-container": "#93000a",
+              "on-secondary": "#ffffff",
+              "error-container": "#ffdad6",
+              "inverse-surface": "#2f312b",
+              "tertiary-fixed-dim": "#b8c8e0",
+              "surface": "#fafaf1",
+              "primary-fixed-dim": "#88d2e3",
+              "on-tertiary-container": "#f1f5ff",
+              "surface-container-lowest": "#ffffff",
+              "on-surface": "#1a1c17",
+              "on-secondary-fixed": "#002020",
+              "surface-dim": "#dadbd2",
+              "on-surface-variant": "#3f484b",
+              "primary-container": "#2a7a8a",
+              "inverse-primary": "#88d2e3",
+              "error": "#ba1a1a",
+              "outline": "#6f797b",
+              "background": "#fafaf1",
+              "surface-tint": "#0b6877",
+              "primary": "#006170",
+              "on-primary-container": "#e4f9ff",
+              "secondary-fixed-dim": "#96d1d2",
+              "on-tertiary-fixed-variant": "#39485c",
+              "on-primary": "#ffffff",
+              "on-error": "#ffffff",
+              "on-background": "#1a1c17",
+              "tertiary": "#4a596d",
+              "on-secondary-fixed-variant": "#094f50",
+              "inverse-on-surface": "#f1f1e8",
+              "surface-container-highest": "#e3e3da",
+              "surface-variant": "#e3e3da",
+              "primary-fixed": "#a7eeff",
+              "surface-bright": "#fafaf1",
+              "secondary-fixed": "#b2edee",
+              "tertiary-fixed": "#d4e4fd",
+              "on-primary-fixed": "#001f25"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Inter"],
+              "label": ["Work Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .serif-italic { font-style: italic; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#fafaf1]/80 dark:bg-slate-950/80 backdrop-blur-md">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-serif tracking-tight text-[#006170] dark:text-[#88d2e3]">Azure Elegance</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-[#006170] dark:text-[#88d2e3] font-bold border-b-2 border-[#006170] dark:border-[#88d2e3] pb-1 font-label uppercase text-[10px] tracking-[0.05rem]" href="#">AI Planner</a>
+<a class="text-[#1a1c17]/70 dark:text-slate-400 hover:text-[#006170] dark:hover:text-[#88d2e3] transition-colors font-label uppercase text-[10px] tracking-[0.05rem]" href="#">Venues</a>
+<a class="text-[#1a1c17]/70 dark:text-slate-400 hover:text-[#006170] dark:hover:text-[#88d2e3] transition-colors font-label uppercase text-[10px] tracking-[0.05rem]" href="#">Registry</a>
+<a class="text-[#1a1c17]/70 dark:text-slate-400 hover:text-[#006170] dark:hover:text-[#88d2e3] transition-colors font-label uppercase text-[10px] tracking-[0.05rem]" href="#">Gifts</a>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-6 py-2 rounded-sm font-label uppercase text-[10px] tracking-[0.05rem] hover:opacity-80 transition-opacity duration-300 scale-95 active:scale-100">
+                Get Started
+            </button>
+</div>
+<div class="bg-[#e9e9e0] dark:bg-slate-800 h-[1px] w-full"></div>
+</nav>
+<main class="pt-24 pb-16 px-6 max-w-7xl mx-auto">
+<!-- Header Section -->
+<header class="mb-12">
+<span class="font-label text-primary uppercase tracking-[0.2rem] text-[10px] mb-2 block">Intelligent Suite</span>
+<h1 class="font-headline text-5xl md:text-6xl text-on-surface leading-tight max-w-3xl">
+                Bespoke <span class="serif-italic">Intelligence</span> for Your Forever.
+            </h1>
+</header>
+<!-- Bento Grid Integrated AI Tools -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-6">
+<!-- Virtual Dress Fitting (Featured Large) -->
+<div class="md:col-span-8 group relative overflow-hidden bg-surface-container-low rounded-xl">
+<div class="absolute inset-0 z-0">
+<img alt="Wedding dress fitting" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Elegant bride during a virtual dress fitting session" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxoThnjbs2ZgWFI4KKCqylAEAvy_qiUXpusl2opFK89BOedKB2QnJ5SCltIHwVlPXIXjMmqYg-3psXGj8gdeL5RmxZDfQ1id22P6l6bmsyRbVnOTheyTKBejVaLlmGbHbxTWW5uhcYzbs9Xyvp-5FYDY2sk4bVCuFw6vJRPUPywS3BMyGsuzi7yd3c1GDAHXlmzxURwVwotYtNi_jhpvGYAcZDU1zZh63s97Zo3G2QAjBwFdVFr3tU17ZK4H5y5RQrFknq42-uuzOk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/60 to-transparent"></div>
+</div>
+<div class="relative z-10 h-full flex flex-col justify-end p-8 md:p-12 text-on-primary">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-3xl">accessibility_new</span>
+<h3 class="font-headline text-3xl">Virtual Dress Fitting</h3>
+</div>
+<p class="font-body text-on-primary/90 max-w-md mb-6 leading-relaxed">
+                        Experience your dream attire through advanced AR overlays. Perfect fit visualization before your first appointment.
+                    </p>
+<button class="glass-panel w-fit px-8 py-3 text-on-surface font-label uppercase text-[10px] tracking-[0.1rem] hover:bg-white transition-colors">
+                        Launch Studio
+                    </button>
+</div>
+</div>
+<!-- AI Task Assistant -->
+<div class="md:col-span-4 bg-primary-container p-8 text-on-primary-container flex flex-col justify-between rounded-xl relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-48 h-48 bg-primary/20 rounded-full blur-3xl"></div>
+<div>
+<span class="material-symbols-outlined text-4xl mb-6">auto_awesome</span>
+<h3 class="font-headline text-2xl mb-4">AI Task Assistant</h3>
+<p class="font-body text-sm leading-relaxed opacity-80">
+                        Proactive management that learns your pace. Automating reminders, vendor follow-ups, and checklist prioritization.
+                    </p>
+</div>
+<div class="mt-8 border-t border-on-primary-container/20 pt-6">
+<div class="flex items-center justify-between">
+<span class="font-label text-[10px] uppercase">Next Task</span>
+<span class="font-label text-[10px] uppercase bg-on-primary-container text-primary-container px-2 py-0.5 rounded">Active</span>
+</div>
+<p class="font-body text-sm mt-2">Confirm floral arrangement logistics</p>
+</div>
+</div>
+<!-- Seating Optimizer -->
+<div class="md:col-span-4 bg-surface-container-high p-8 flex flex-col gap-6 rounded-xl hover:bg-surface-container transition-colors">
+<div class="flex items-start justify-between">
+<div class="bg-white p-3 rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-primary text-2xl">grid_view</span>
+</div>
+<span class="font-label text-[9px] uppercase tracking-wider text-primary">Advanced Logic</span>
+</div>
+<div>
+<h3 class="font-headline text-xl mb-2">Seating Optimizer</h3>
+<p class="font-body text-sm text-on-surface-variant">
+                        Algorithmic placement that balances social dynamics and accessibility for a seamless guest experience.
+                    </p>
+</div>
+<div class="mt-auto pt-4 flex gap-1">
+<div class="h-1 w-full bg-primary/30 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+</div>
+</div>
+<!-- Day Program Generator -->
+<div class="md:col-span-4 glass-panel border border-outline-variant/15 p-8 flex flex-col gap-6 rounded-xl group cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<h3 class="font-headline text-xl">Day Program</h3>
+</div>
+<p class="font-body text-sm text-on-surface-variant">
+                    Minute-by-minute itinerary generation based on venue logistics and sun-tracking for optimal photography windows.
+                </p>
+<div class="flex items-center gap-2 text-primary font-label text-[10px] uppercase tracking-widest group-hover:gap-4 transition-all">
+                    Generate Timeline <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+<!-- Smart Budget Forecasting -->
+<div class="md:col-span-4 bg-surface-container-lowest p-8 flex flex-col justify-between rounded-xl shadow-sm border border-outline-variant/10">
+<div>
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-headline text-xl">Budget Smart-Forecast</h3>
+<span class="material-symbols-outlined text-primary">monitoring</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<span class="text-3xl font-light text-on-surface">$42,500</span>
+<span class="text-secondary text-[10px] font-label uppercase">+2.4% Est.</span>
+</div>
+<div class="flex gap-1 h-2">
+<div class="bg-primary flex-[4] rounded-full"></div>
+<div class="bg-primary-container flex-[2] rounded-full"></div>
+<div class="bg-surface-container-highest flex-[3] rounded-full"></div>
+</div>
+</div>
+</div>
+<p class="font-body text-xs text-on-surface-variant mt-6 italic">
+                    "AI suggests adjusting Floral allocation by 5% to accommodate late guest count increases."
+                </p>
+</div>
+</div>
+<!-- Integrated Call to Action -->
+<section class="mt-20 bg-surface-container-low p-12 text-center rounded-xl relative overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
+<span class="text-[12rem] font-serif">Azure</span>
+</div>
+<div class="relative z-10 max-w-2xl mx-auto">
+<h2 class="font-headline text-3xl mb-6">Your personal concierge is ready.</h2>
+<p class="font-body text-on-surface-variant mb-8">
+                    Start your journey with Azure Elegance and let our AI handle the complexities while you cherish the moments.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-sm font-label uppercase text-[11px] tracking-[0.15rem] hover:bg-primary-container transition-colors">
+                        Begin Planning
+                    </button>
+<button class="border border-outline px-10 py-4 rounded-sm font-label uppercase text-[11px] tracking-[0.15rem] hover:bg-surface-container-high transition-colors">
+                        View Demo
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#e9e9e0] dark:bg-slate-900 w-full py-12 px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-7xl mx-auto">
+<div class="flex flex-col gap-4">
+<div class="text-lg font-serif italic text-[#006170] dark:text-[#88d2e3]">Azure Elegance AI</div>
+<p class="text-[#1a1c17]/60 dark:text-slate-400 font-body text-xs max-w-xs leading-relaxed">
+                    © 2024 Azure Elegance AI. Crafted for your forever. Redefining the wedding planning experience through sophisticated intelligence.
+                </p>
+</div>
+<div class="flex flex-wrap md:justify-end gap-x-8 gap-y-4">
+<a class="text-[#1a1c17]/60 dark:text-slate-400 hover:text-[#2a7a8a] dark:hover:text-[#88d2e3] transition-colors font-label text-[10px] uppercase tracking-[0.05rem]" href="#">Privacy Policy</a>
+<a class="text-[#1a1c17]/60 dark:text-slate-400 hover:text-[#2a7a8a] dark:hover:text-[#88d2e3] transition-colors font-label text-[10px] uppercase tracking-[0.05rem]" href="#">Terms of Service</a>
+<a class="text-[#1a1c17]/60 dark:text-slate-400 hover:text-[#2a7a8a] dark:hover:text-[#88d2e3] transition-colors font-label text-[10px] uppercase tracking-[0.05rem]" href="#">AI Ethics</a>
+<a class="text-[#1a1c17]/60 dark:text-slate-400 hover:text-[#2a7a8a] dark:hover:text-[#88d2e3] transition-colors font-label text-[10px] uppercase tracking-[0.05rem]" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

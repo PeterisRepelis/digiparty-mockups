@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi.party · Ticket Booth</title>
+<style>:root{color-scheme:light}html,body{background:#f6f3ff}</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=DM+Mono:wght@400;500&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4b2fd6}a:hover{color:#1b1340}
+.tb-chip{transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s}
+.tb-chip:hover{transform:translateY(-2px)}
+.tb-ticket{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.tb-ticket:hover{transform:rotate(0deg) scale(1.02)}
+.tb-tile{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.tb-tile:hover{transform:translateY(-6px);box-shadow:0 28px 50px -24px rgba(27,19,64,.35)}
+.tb-flip{animation:tbflip .5s ease}
+@keyframes tbflip{0%{transform:rotateX(70deg);opacity:.3}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.tb-ticket,.tb-tile,.tb-chip{transition:none}.tb-flip{animation:none}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="min-height: 100vh; background: #f6f3ff; color: #1b1340; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
+
+  <header style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+    <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1b1340; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; font-stretch: 85%; letter-spacing: -0.03em">
+      <span style="width: 38px; height: 38px; border-radius: 12px; background: #1b1340; display: inline-flex; align-items: center; justify-content: center">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffb547" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20l5-13 8 8z"></path><path d="M14 4l1 2M19 6l-2 1M20 11h-2" stroke="#ff4d8d"></path></svg>
+      </span>
+      Digi<span style="color: #ff4d8d">.</span>party
+    </a>
+    <nav style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap" aria-label="Main">
+      <a href="#how" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #4a4170; font-weight: 650; font-size: 15px">How it works</a>
+      <a href="#features" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #4a4170; font-weight: 650; font-size: 15px">Features</a>
+      <a href="#privacy" style="padding: 10px 14px; border-radius: 999px; text-decoration: none; color: #4a4170; font-weight: 650; font-size: 15px">Privacy</a>
+      <a href="#start" style="padding: 12px 20px; border-radius: 999px; text-decoration: none; background: #1b1340; color: #ffffff; font-weight: 700; font-size: 15px">Plan a party</a>
+    </nav>
+  </header>
+
+  <section id="top" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+    <div style="flex: 1 1 440px; min-width: 0">
+      <p style="margin: 0 0 18px; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #d6286a">Children's party planner</p>
+      <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 78%; font-size: clamp(56px, 8vw, 112px); line-height: .86; letter-spacing: -0.045em">Your party,<br>one ticket<br>away.</h1>
+      <p style="margin: 28px 0 0; max-width: 520px; font-size: 20px; line-height: 1.55; color: #4a4170">Digi.party gives every children's party its own private page. Families RSVP from one link, you see who is coming, and guest photos land in an album only you approve.</p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px">
+        <a href="#start" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #ff4d8d; color: #ffffff; text-decoration: none; font-weight: 750; font-size: 17px; box-shadow: 0 16px 30px -12px rgba(255,77,141,.7)">Create your ticket — free</a>
+        <a href="#how" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 24px; border-radius: 999px; background: #ffffff; border: 1.5px solid #d3c9f2; color: #1b1340; text-decoration: none; font-weight: 700; font-size: 17px">See how it works</a>
+      </div>
+    </div>
+
+    <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+        <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #6b6290">Try a theme</span>
+        <sc-for list="{{themes}}" as="t" hint-placeholder-count="4">
+          <button type="button" class="tb-chip" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="{{t.chipStyle}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+
+      <div class="tb-ticket" style="position: relative; display: flex; flex-wrap: wrap; border-radius: 30px; overflow: hidden; transform: rotate(-2deg); box-shadow: 0 40px 80px -40px rgba(27,19,64,.55)">
+        <div style="flex: 1 1 300px; min-width: 0; padding: 34px; background: {{theme.wash}}; display: flex; flex-direction: column; gap: 14px; position: relative">
+          <span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #ffffff; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: {{theme.ink}}">You are invited</span>
+          <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 82%; font-size: 48px; line-height: .95; letter-spacing: -0.035em">{{theme.title}}</h2>
+          <p style="margin: 0; font-size: 18px; font-weight: 650; color: #4a4170">{{theme.sub}}</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px">
+            <span style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,.75); font-weight: 650; font-size: 15px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+              {{dateLabel}}
+            </span>
+            <span style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,.75); font-weight: 650; font-size: 15px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+              {{theme.place}}
+            </span>
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap">
+            <span style="padding: 12px 20px; border-radius: 999px; background: {{theme.accent}}; color: #ffffff; font-weight: 750">RSVP</span>
+            <span style="padding: 12px 20px; border-radius: 999px; background: #ffffff; border: 1.5px solid #d3c9f2; font-weight: 700">Add photos</span>
+          </div>
+        </div>
+        <div style="flex: 0 1 220px; min-width: 200px; padding: 28px 22px; background: #1b1340; color: #ffffff; border-left: 3px dashed rgba(255,255,255,.28); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px">
+          <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #c9c0ee">Party starts in</span>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{clock}}" as="c" hint-placeholder-count="4">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+                <span class="tb-flip" style="min-width: 58px; padding: 8px 0; text-align: center; border-radius: 12px; background: #2d2260; font-family: 'DM Mono', monospace; font-size: 26px; font-weight: 500; color: {{c.color}}">{{c.value}}</span>
+                <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .14em; color: #c9c0ee">{{c.label}}</span>
+              </div>
+            </sc-for>
+          </div>
+          <button type="button" onClick="{{copy}}" style="margin-top: 6px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #ffb547; color: #1b1340; font-family: 'Figtree', sans-serif; font-weight: 750; font-size: 14px; cursor: pointer">{{copyLabel}}</button>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #6b6290">Pick a theme above — the ticket is exactly what families open from your link.</p>
+    </div>
+  </section>
+
+  <section id="how" style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 96px">
+    <h2 style="margin: 0 0 12px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 86%; font-size: clamp(36px, 4.6vw, 58px); line-height: .98; letter-spacing: -0.03em">Three steps, then you just enjoy the cake.</h2>
+    <p style="margin: 0 0 40px; max-width: 620px; font-size: 18px; color: #4a4170">No app for guests to install. Families open the link, reply in a tap and add photos on the day.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+        <div class="tb-tile" style="position: relative; padding: 30px 28px 28px; border-radius: 26px; background: #ffffff; border: 1px solid #e4dcff; box-shadow: 0 18px 40px -28px rgba(27,19,64,.35)">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 2px dashed #e4dcff">
+            <span style="font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: .12em; color: #6b6290">STEP {{s.n}}</span>
+            <span style="width: 12px; height: 12px; border-radius: 50%; background: {{s.dot}}"></span>
+          </div>
+          <h3 style="margin: 0 0 10px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 750; font-size: 26px; letter-spacing: -0.02em">{{s.title}}</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4a4170">{{s.body}}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="features" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 96px">
+    <h2 style="margin: 0 0 40px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 86%; font-size: clamp(36px, 4.6vw, 58px); line-height: .98; letter-spacing: -0.03em">Everything the party day needs.</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+      <sc-for list="{{features}}" as="f" hint-placeholder-count="6">
+        <div class="tb-tile" style="padding: 26px; border-radius: 24px; background: {{f.bg}}; min-height: 170px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px">
+          <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #4a4170">{{f.tag}}</span>
+          <div>
+            <h3 style="margin: 0 0 6px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 750; font-size: 24px; letter-spacing: -0.02em">{{f.title}}</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a4170">{{f.body}}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="privacy" style="margin: 0 16px; border-radius: 40px; background: #1b1340; color: #ffffff">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+      <div style="flex: 1 1 380px; min-width: 0">
+        <h2 style="margin: 0 0 16px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 86%; font-size: clamp(36px, 4.6vw, 58px); line-height: .98; letter-spacing: -0.03em; color: #ffffff">Private by default. Because it is a child's party.</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #d9d2f5">The page is hidden from search engines, the child is shown by initials, and the guest list never appears publicly.</p>
+      </div>
+      <ul style="flex: 1 1 380px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+        <li style="display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 18px; background: rgba(255,255,255,.08); font-size: 17px; font-weight: 600"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ffb547"></span>Link-only page, never indexed</li>
+        <li style="display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 18px; background: rgba(255,255,255,.08); font-size: 17px; font-weight: 600"><span style="width: 10px; height: 10px; border-radius: 50%; background: #1fbfb8"></span>Child shown as "M." unless you choose otherwise</li>
+        <li style="display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 18px; background: rgba(255,255,255,.08); font-size: 17px; font-weight: 600"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ff4d8d"></span>Every guest photo waits for your approval</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="start" style="max-width: 1240px; margin: 0 auto; padding: 96px 24px; text-align: center">
+    <h2 style="margin: 0 auto 18px; max-width: 760px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 82%; font-size: clamp(40px, 5.4vw, 72px); line-height: .95; letter-spacing: -0.04em">Print the ticket. Hang the balloons.</h2>
+    <p style="margin: 0 auto 30px; max-width: 520px; font-size: 18px; color: #4a4170">Your first party page takes about two minutes to set up.</p>
+    <a href="#top" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 32px; border-radius: 999px; background: #ff4d8d; color: #ffffff; text-decoration: none; font-weight: 750; font-size: 18px; box-shadow: 0 16px 30px -12px rgba(255,77,141,.7)">Create your party page</a>
+  </section>
+
+  <footer style="background: #120c2e; color: #c9c0ee">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 36px 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px">
+      <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; color: #ffffff; font-size: 18px">Digi.party</span>
+      <span>Made in Rīga for birthday parents.</span>
+    </div>
+  </footer>
+</div>
+</template>
+<script>
+// Minimal renderer for the mockups: {{holes}}, sc-for, sc-if, onClick/onInput, DOM patching.
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(patch) {
+    const next = typeof patch === 'function' ? patch(this.state) : patch;
+    this.state = Object.assign({}, this.state, next);
+    if (this.__mounted) this.__render();
+  }
+}
+
+(function () {
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const lookup = (scope, path) => {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    return path.split('.').reduce((v, k) => (v == null ? undefined : v[k]), scope);
+  };
+  const single = (str) => { const m = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/.exec(str); return m && m[1]; };
+  const fill = (str, scope) => str.replace(HOLE, (_, p) => { const v = lookup(scope, p); return v == null ? '' : String(v); });
+
+  function build(src, scope, out) {
+    src.childNodes.forEach((node) => {
+      if (node.nodeType === 3) { out.appendChild(document.createTextNode(fill(node.data, scope))); return; }
+      if (node.nodeType !== 1) return;
+      const tag = node.tagName.toLowerCase();
+      if (tag === 'sc-for') {
+        const list = lookup(scope, single(node.getAttribute('list')) || '') || [];
+        const as = node.getAttribute('as') || 'item';
+        list.forEach((item, index) => build(node, Object.assign(Object.create(scope), { [as]: item, index }), out));
+        return;
+      }
+      if (tag === 'sc-if') {
+        if (lookup(scope, single(node.getAttribute('value')) || '')) build(node, scope, out);
+        return;
+      }
+      const el = node.namespaceURI === 'http://www.w3.org/2000/svg'
+        ? document.createElementNS(node.namespaceURI, node.tagName)
+        : document.createElement(tag);
+      el.__dc = {};
+      for (const attr of node.attributes) {
+        const name = attr.name;
+        if (name.startsWith('hint-')) continue;
+        if (/^on[a-z]+$/.test(name)) {
+          const fn = lookup(scope, single(attr.value) || '');
+          if (typeof fn === 'function') el.__dc[name.slice(2)] = fn;
+          continue;
+        }
+        el.setAttribute(name, fill(attr.value, scope));
+      }
+      build(node.content || node, scope, el);
+      out.appendChild(el);
+    });
+    return out;
+  }
+
+  function restartFlip(el) {
+    if (el && el.classList && el.classList.contains('tb-flip')) {
+      el.classList.remove('tb-flip'); void el.offsetWidth; el.classList.add('tb-flip');
+    }
+  }
+
+  function patch(live, next) {
+    const a = Array.from(live.childNodes);
+    const b = Array.from(next.childNodes);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const l = a[i], n = b[i];
+      if (!n) { live.removeChild(l); continue; }
+      if (!l) { live.appendChild(n); continue; }
+      if (l.nodeType !== n.nodeType || l.nodeName !== n.nodeName) { live.replaceChild(n, l); continue; }
+      if (l.nodeType === 3) {
+        if (l.data !== n.data) { l.data = n.data; restartFlip(live); }
+        continue;
+      }
+      if (l.nodeType !== 1) continue;
+      for (const attr of Array.from(l.attributes)) if (!n.hasAttribute(attr.name)) l.removeAttribute(attr.name);
+      for (const attr of Array.from(n.attributes)) if (l.getAttribute(attr.name) !== attr.value) l.setAttribute(attr.name, attr.value);
+      if ('value' in n && (l.tagName === 'INPUT' || l.tagName === 'TEXTAREA') && l.value !== n.getAttribute('value') && n.hasAttribute('value')) l.value = n.getAttribute('value');
+      l.__dc = n.__dc;
+      patch(l, n);
+    }
+  }
+
+  window.mountDC = function (Component, root, template) {
+    const c = new Component({});
+    c.__render = () => {
+      const frag = build(template.content, c.renderVals(), document.createDocumentFragment());
+      patch(root, frag);
+    };
+    c.__mounted = true;
+    c.__render();
+    ['click', 'input', 'change'].forEach((type) => root.addEventListener(type, (e) => {
+      for (let el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        const fn = el.__dc && el.__dc[type];
+        if (fn) { if (type === 'click' && el.tagName === 'A') e.preventDefault(); fn(e); return; }
+      }
+    }));
+    if (c.componentDidMount) c.componentDidMount();
+  };
+})();
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: 0, now: Date.now(), copied: false };
+    this.target = Date.now() + ((12 * 24 + 4) * 3600 + 35 * 60) * 1000;
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ now: Date.now() }), 1000);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  renderVals() {
+    const themes = [
+      { label: 'Unicorn', title: 'Marta turns 7', sub: 'Unicorn garden party', place: 'Home, back garden', wash: '#ffe3ef', accent: '#e8336f', ink: '#c41f5c' },
+      { label: 'Dino dig', title: 'Elza turns 5', sub: 'Dinosaur dig in the park', place: 'Mežaparks, big oak', wash: '#d9f6f3', accent: '#0f8c86', ink: '#0b6f6a' },
+      { label: 'Football', title: 'Roberts turns 9', sub: 'Football cup with the class', place: 'Skonto hall, pitch 2', wash: '#ffefd2', accent: '#c46a00', ink: '#8a4a00' },
+      { label: 'Science lab', title: 'Markuss turns 8', sub: 'Mad science laboratory', place: 'Kids lab, Tērbatas iela', wash: '#ebe5ff', accent: '#6d4aff', ink: '#4b2fd6' }
+    ];
+    const current = themes[this.state.theme];
+    const left = Math.max(0, this.target - this.state.now);
+    const pad = (n) => String(n).padStart(2, '0');
+    const d = Math.floor(left / 86400000);
+    const h = Math.floor(left / 3600000) % 24;
+    const m = Math.floor(left / 60000) % 60;
+    const s = Math.floor(left / 1000) % 60;
+    const date = new Date(this.target);
+    return {
+      theme: current,
+      dateLabel: date.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + ' · 15:00',
+      themes: themes.map((t, i) => ({
+        label: t.label,
+        pressed: i === this.state.theme ? 'true' : 'false',
+        pick: () => this.setState({ theme: i }),
+        chipStyle: i === this.state.theme
+          ? 'min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #1b1340; background: #1b1340; color: #ffffff; font-family: Figtree, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer'
+          : 'min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #d3c9f2; background: #ffffff; color: #1b1340; font-family: Figtree, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer'
+      })),
+      clock: [
+        { label: 'DAYS', value: pad(d), color: '#ffb547' },
+        { label: 'HRS', value: pad(h), color: '#ffffff' },
+        { label: 'MIN', value: pad(m), color: '#ffffff' },
+        { label: 'SEC', value: pad(s), color: '#ffffff' }
+      ],
+      copy: () => this.setState({ copied: true }),
+      copyLabel: this.state.copied ? 'Invite link copied' : 'Copy invite link',
+      steps: [
+        { n: '1', dot: '#ff4d8d', title: 'Create the party', body: 'Name, date, place and a theme. Your private party page is ready right away.' },
+        { n: '2', dot: '#ffb547', title: 'Share one link', body: 'Send the link in the class chat or print the QR code on the invitation.' },
+        { n: '3', dot: '#1fbfb8', title: 'Watch replies arrive', body: 'See who is coming, allergies and plus-ones, then collect photos after the party.' }
+      ],
+      features: [
+        { tag: 'Guests', title: 'RSVP in one tap', body: 'Yes, maybe or no — with allergies and siblings.', bg: '#ffe3ef' },
+        { tag: 'Party day', title: 'Run-of-show', body: 'Games, cake and pick-up times in one timeline.', bg: '#fff0d6' },
+        { tag: 'Memories', title: 'QR photo album', body: 'Guests upload; you approve what others see.', bg: '#dff7f5' },
+        { tag: 'Gifts', title: 'Gift wishlist', body: 'Families claim a gift so nobody brings the same one.', bg: '#ece6ff' },
+        { tag: 'Party day', title: 'Door check-in', body: 'Tick children off as they arrive and leave.', bg: '#ffffff' },
+        { tag: 'After', title: 'Thank-you note', body: 'One message to every family, with the best photos.', bg: '#ffffff' }
+      ]
+    };
+  }
+}
+
+mountDC(Component, document.getElementById('app'), document.getElementById('tpl'));
+</script>
+</body>
+</html>

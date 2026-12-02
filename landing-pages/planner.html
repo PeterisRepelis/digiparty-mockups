@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi.party · Minute Planner</title>
+<style>:root{color-scheme:light}html,body{background:#f6f3ff}</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=DM+Mono:wght@400;500&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4b2fd6}a:hover{color:#1b1340}
+.pl-dots{background-color:#f6f3ff;background-image:radial-gradient(#d9cffb 1.2px,transparent 1.4px);background-size:22px 22px}
+.pl-step{animation:plin .4s cubic-bezier(.22,1,.36,1)}
+@keyframes plin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.pl-bar{transition:width .5s cubic-bezier(.22,1,.36,1)}
+.pl-preview{transition:background .4s ease,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.pl-input:focus{outline:3px solid #6d4aff;outline-offset:2px}
+input[type=range]{accent-color:#ff4d8d}
+@media (prefers-reduced-motion:reduce){.pl-step{animation:none}.pl-bar,.pl-preview{transition:none}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div class="pl-dots" style="min-height: 100vh; color: #1b1340; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
+
+  <header style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+    <a href="#top" style="text-decoration: none; color: #1b1340; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; font-stretch: 85%; letter-spacing: -0.03em">Digi<span style="color: #ff4d8d">.</span>party</a>
+    <nav style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center" aria-label="Main">
+      <a href="#privacy" style="padding: 10px 14px; text-decoration: none; color: #4a4170; font-weight: 650">Privacy</a>
+      <a href="#top" style="padding: 12px 20px; border-radius: 999px; text-decoration: none; background: #1b1340; color: #ffffff; font-weight: 700">Sign in</a>
+    </nav>
+  </header>
+
+  <section id="top" style="max-width: 1240px; margin: 0 auto; padding: 30px 24px 90px">
+    <div style="text-align: center; margin-bottom: 44px">
+      <h1 style="margin: 0 auto; max-width: 900px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 78%; font-size: clamp(50px, 7vw, 100px); line-height: .88; letter-spacing: -0.045em">Plan the party<br>before the kettle boils.</h1>
+      <p style="margin: 22px auto 0; max-width: 560px; font-size: 19px; color: #4a4170">Four questions. Try them right here — the invitation builds itself as you type.</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+      <div style="flex: 1 1 460px; min-width: 0; padding: 30px; border-radius: 32px; background: #ffffff; border: 1px solid #e4dcff; box-shadow: 0 40px 80px -50px rgba(27,19,64,.5); display: flex; flex-direction: column; gap: 22px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+          <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #6b6290">STEP {{stepNo}} OF 4</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #c41f5c">{{stepName}}</span>
+        </div>
+        <div style="height: 8px; border-radius: 8px; background: #ece6ff; overflow: hidden">
+          <div class="pl-bar" style="height: 100%; border-radius: 8px; background: #ff4d8d; width: {{progress}}"></div>
+        </div>
+
+        <sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+          <div class="pl-step" style="display: flex; flex-direction: column; gap: 16px">
+            <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.03em">Who is the party for?</h2>
+            <label for="pl-name" style="font-weight: 700">Child's first name</label>
+            <input id="pl-name" class="pl-input" type="text" value="{{name}}" onInput="{{setName}}" placeholder="e.g. Marta" style="min-height: 54px; padding: 0 18px; border: 1.5px solid #d3c9f2; border-radius: 16px; font-family: Figtree, sans-serif; font-size: 18px; color: #1b1340">
+            <span style="font-weight: 700">Turning</span>
+            <div style="display: flex; align-items: center; gap: 14px">
+              <button type="button" onClick="{{ageDown}}" aria-label="Younger" style="width: 52px; height: 52px; border: 1.5px solid #d3c9f2; border-radius: 50%; background: #ffffff; font-size: 24px; cursor: pointer; color: #1b1340">−</button>
+              <span style="min-width: 60px; text-align: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px">{{age}}</span>
+              <button type="button" onClick="{{ageUp}}" aria-label="Older" style="width: 52px; height: 52px; border: 1.5px solid #d3c9f2; border-radius: 50%; background: #ffffff; font-size: 24px; cursor: pointer; color: #1b1340">+</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+          <div class="pl-step" style="display: flex; flex-direction: column; gap: 16px">
+            <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.03em">Pick a theme</h2>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+              <sc-for list="{{themes}}" as="t" hint-placeholder-count="4">
+                <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="{{t.style}}">
+                  <span style="width: 26px; height: 26px; border-radius: 50%; background: {{t.swatch}}"></span>
+                  {{t.label}}
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+          <div class="pl-step" style="display: flex; flex-direction: column; gap: 16px">
+            <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.03em">How many children?</h2>
+            <label for="pl-guests" style="font-weight: 700">About {{guests}} guests</label>
+            <input id="pl-guests" type="range" min="4" max="40" value="{{guests}}" onInput="{{setGuests}}" style="width: 100%; height: 32px">
+            <p style="margin: 0; padding: 14px 16px; border-radius: 16px; background: #fff0d6; color: #8a4a00; font-weight: 650">{{guestTip}}</p>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+          <div class="pl-step" style="display: flex; flex-direction: column; gap: 14px">
+            <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.03em">Who can see the page?</h2>
+            <sc-for list="{{privacy}}" as="p" hint-placeholder-count="2">
+              <button type="button" onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="{{p.style}}">
+                <span style="display: block; font-weight: 800; font-size: 17px">{{p.title}}</span>
+                <span style="display: block; margin-top: 4px; font-weight: 500; font-size: 15px; color: #4a4170">{{p.body}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <div style="display: flex; justify-content: space-between; gap: 10px; margin-top: auto; flex-wrap: wrap">
+          <button type="button" onClick="{{back}}" disabled="{{isFirst}}" style="min-height: 50px; padding: 0 22px; border: 1.5px solid #d3c9f2; border-radius: 999px; background: #ffffff; font-family: Figtree, sans-serif; font-weight: 700; font-size: 16px; cursor: pointer; color: #1b1340">Back</button>
+          <button type="button" onClick="{{forward}}" style="min-height: 50px; padding: 0 26px; border: 0; border-radius: 999px; background: #ff4d8d; color: #ffffff; font-family: Figtree, sans-serif; font-weight: 750; font-size: 16px; cursor: pointer; box-shadow: 0 14px 28px -12px rgba(255,77,141,.7)">{{forwardLabel}}</button>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #6b6290">LIVE PREVIEW — WHAT FAMILIES OPEN</span>
+        <div class="pl-preview" style="flex: 1 1 auto; position: relative; padding: 34px; border-radius: 32px; background: {{theme.wash}}; display: flex; flex-direction: column; gap: 14px; overflow: hidden; min-height: 420px">
+          <span style="position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 50%; background: {{theme.swatch}}; opacity: .22"></span>
+          <span style="position: absolute; right: 60px; bottom: 40px; width: 70px; height: 70px; border-radius: 50%; background: {{theme.swatch}}; opacity: .18"></span>
+          <span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #ffffff; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .1em; color: {{theme.ink}}">YOU ARE INVITED</span>
+          <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 80%; font-size: clamp(40px, 5vw, 64px); line-height: .92; letter-spacing: -0.04em">{{headline}}</h3>
+          <p style="margin: 0; font-size: 19px; font-weight: 650; color: #4a4170">{{theme.label}} party · about {{guests}} friends</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto">
+            <span style="padding: 12px 20px; border-radius: 999px; background: {{theme.button}}; color: #ffffff; font-weight: 750">RSVP</span>
+            <span style="padding: 12px 20px; border-radius: 999px; background: #ffffff; font-weight: 700">Add to calendar</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.8); font-size: 14px; font-weight: 650">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b1340" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+            {{privacyLine}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" style="background: #1b1340; color: #ffffff">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 90px 24px">
+      <h2 style="margin: 0 0 14px; max-width: 760px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 86%; font-size: clamp(36px, 4.6vw, 58px); line-height: .98; letter-spacing: -0.03em; color: #ffffff">Three people look at the same party.</h2>
+      <p style="margin: 0 0 36px; max-width: 560px; font-size: 18px; color: #d9d2f5">Each one sees only what they should. Switch between them.</p>
+      <div role="group" aria-label="Choose who is looking" style="display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(255,255,255,.08); margin-bottom: 28px">
+        <sc-for list="{{viewers}}" as="v" hint-placeholder-count="3">
+          <button type="button" onClick="{{v.pick}}" aria-pressed="{{v.pressed}}" style="{{v.style}}">{{v.label}}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px">
+        <div style="flex: 1 1 380px; min-width: 0; padding: 30px; border-radius: 28px; background: #ffffff; color: #1b1340">
+          <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; color: #6b6290">{{viewer.where}}</span>
+          <p style="margin: 12px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">{{viewer.sees}}</p>
+          <p style="margin: 10px 0 0; font-size: 16px; color: #4a4170">{{viewer.detail}}</p>
+        </div>
+        <ul style="flex: 1 1 380px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{viewer.rows}}" as="r" hint-placeholder-count="4">
+            <li style="display: flex; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 18px; background: rgba(255,255,255,.08); font-size: 16px">
+              <span style="color: #d9d2f5">{{r.label}}</span>
+              <span style="font-weight: 750; color: {{r.color}}">{{r.value}}</span>
+            </li>
+          </sc-for>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+</template>
+<script>
+// Minimal renderer for the mockups: {{holes}}, sc-for, sc-if, onClick/onInput, DOM patching.
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(patch) {
+    const next = typeof patch === 'function' ? patch(this.state) : patch;
+    this.state = Object.assign({}, this.state, next);
+    if (this.__mounted) this.__render();
+  }
+}
+
+(function () {
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const lookup = (scope, path) => {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    return path.split('.').reduce((v, k) => (v == null ? undefined : v[k]), scope);
+  };
+  const single = (str) => { const m = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/.exec(str); return m && m[1]; };
+  const fill = (str, scope) => str.replace(HOLE, (_, p) => { const v = lookup(scope, p); return v == null ? '' : String(v); });
+
+  function build(src, scope, out) {
+    src.childNodes.forEach((node) => {
+      if (node.nodeType === 3) { out.appendChild(document.createTextNode(fill(node.data, scope))); return; }
+      if (node.nodeType !== 1) return;
+      const tag = node.tagName.toLowerCase();
+      if (tag === 'sc-for') {
+        const list = lookup(scope, single(node.getAttribute('list')) || '') || [];
+        const as = node.getAttribute('as') || 'item';
+        list.forEach((item, index) => build(node, Object.assign(Object.create(scope), { [as]: item, index }), out));
+        return;
+      }
+      if (tag === 'sc-if') {
+        if (lookup(scope, single(node.getAttribute('value')) || '')) build(node, scope, out);
+        return;
+      }
+      const el = node.namespaceURI === 'http://www.w3.org/2000/svg'
+        ? document.createElementNS(node.namespaceURI, node.tagName)
+        : document.createElement(tag);
+      el.__dc = {};
+      for (const attr of node.attributes) {
+        const name = attr.name;
+        if (name.startsWith('hint-')) continue;
+        if (/^on[a-z]+$/.test(name)) {
+          const fn = lookup(scope, single(attr.value) || '');
+          if (typeof fn === 'function') el.__dc[name.slice(2)] = fn;
+          continue;
+        }
+        el.setAttribute(name, fill(attr.value, scope));
+      }
+      build(node.content || node, scope, el);
+      out.appendChild(el);
+    });
+    return out;
+  }
+
+  function restartFlip(el) {
+    if (el && el.classList && el.classList.contains('tb-flip')) {
+      el.classList.remove('tb-flip'); void el.offsetWidth; el.classList.add('tb-flip');
+    }
+  }
+
+  function patch(live, next) {
+    const a = Array.from(live.childNodes);
+    const b = Array.from(next.childNodes);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const l = a[i], n = b[i];
+      if (!n) { live.removeChild(l); continue; }
+      if (!l) { live.appendChild(n); continue; }
+      if (l.nodeType !== n.nodeType || l.nodeName !== n.nodeName) { live.replaceChild(n, l); continue; }
+      if (l.nodeType === 3) {
+        if (l.data !== n.data) { l.data = n.data; restartFlip(live); }
+        continue;
+      }
+      if (l.nodeType !== 1) continue;
+      for (const attr of Array.from(l.attributes)) if (!n.hasAttribute(attr.name)) l.removeAttribute(attr.name);
+      for (const attr of Array.from(n.attributes)) if (l.getAttribute(attr.name) !== attr.value) l.setAttribute(attr.name, attr.value);
+      if ('value' in n && (l.tagName === 'INPUT' || l.tagName === 'TEXTAREA') && l.value !== n.getAttribute('value') && n.hasAttribute('value')) l.value = n.getAttribute('value');
+      l.__dc = n.__dc;
+      patch(l, n);
+    }
+  }
+
+  window.mountDC = function (Component, root, template) {
+    const c = new Component({});
+    c.__render = () => {
+      const frag = build(template.content, c.renderVals(), document.createDocumentFragment());
+      patch(root, frag);
+    };
+    c.__mounted = true;
+    c.__render();
+    ['click', 'input', 'change'].forEach((type) => root.addEventListener(type, (e) => {
+      for (let el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        const fn = el.__dc && el.__dc[type];
+        if (fn) { if (type === 'click' && el.tagName === 'A') e.preventDefault(); fn(e); return; }
+      }
+    }));
+    if (c.componentDidMount) c.componentDidMount();
+  };
+})();
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 1, name: 'Marta', age: 7, theme: 0, guests: 16, privacy: 'link', viewer: 1, done: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const themes = [
+      { label: 'Unicorn', swatch: '#ff4d8d', wash: '#ffe3ef', ink: '#c41f5c', button: '#e8336f' },
+      { label: 'Dinosaur', swatch: '#1fbfb8', wash: '#d9f6f3', ink: '#0b6f6a', button: '#0f8c86' },
+      { label: 'Football', swatch: '#ffb547', wash: '#ffefd2', ink: '#8a4a00', button: '#c46a00' },
+      { label: 'Space', swatch: '#6d4aff', wash: '#ebe5ff', ink: '#4b2fd6', button: '#6d4aff' }
+    ];
+    const t = themes[s.theme];
+    const name = s.name.trim() || 'Your child';
+    const initial = (s.name.trim()[0] || 'M').toUpperCase() + '.';
+    const shown = s.privacy === 'link' ? initial : name;
+    const card = (on) => on
+      ? 'display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 16px; border: 2px solid #1b1340; border-radius: 18px; background: #f6f3ff; font-family: Figtree, sans-serif; font-weight: 750; font-size: 16px; color: #1b1340; cursor: pointer; text-align: left'
+      : 'display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 16px; border: 1.5px solid #e4dcff; border-radius: 18px; background: #ffffff; font-family: Figtree, sans-serif; font-weight: 700; font-size: 16px; color: #1b1340; cursor: pointer; text-align: left';
+    const pcard = (on) => on
+      ? 'padding: 18px 20px; border: 2px solid #1b1340; border-radius: 20px; background: #f6f3ff; font-family: Figtree, sans-serif; color: #1b1340; cursor: pointer; text-align: left'
+      : 'padding: 18px 20px; border: 1.5px solid #e4dcff; border-radius: 20px; background: #ffffff; font-family: Figtree, sans-serif; color: #1b1340; cursor: pointer; text-align: left';
+    const pill = (on) => on
+      ? 'min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #ffb547; color: #1b1340; font-family: Figtree, sans-serif; font-weight: 750; font-size: 15px; cursor: pointer'
+      : 'min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: #ffffff; font-family: Figtree, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer';
+    const viewers = [
+      { label: 'A stranger online', where: 'SEARCH ENGINE', sees: 'Nothing at all', detail: 'The page is marked noindex, so it never shows up in search results.',
+        rows: [{ label: 'Party page', value: 'Not found', color: '#ffb547' }, { label: 'Child name', value: 'Hidden', color: '#ffb547' }, { label: 'Guest list', value: 'Hidden', color: '#ffb547' }, { label: 'Photos', value: 'Hidden', color: '#ffb547' }] },
+      { label: 'A guest family', where: 'GUEST WITH THE LINK', sees: shown + ' turns ' + s.age, detail: 'Families see the date, place and programme, and only photos you approved.',
+        rows: [{ label: 'Party page', value: 'Visible', color: '#7ce0d9' }, { label: 'Child name', value: shown, color: '#7ce0d9' }, { label: 'Guest list', value: 'Hidden', color: '#ffb547' }, { label: 'Photos', value: 'Approved only', color: '#7ce0d9' }] },
+      { label: 'You, the parent', where: 'YOUR COCKPIT', sees: name + ' turns ' + s.age, detail: 'You see every reply, allergy and photo, including the ones waiting for review.',
+        rows: [{ label: 'Party page', value: 'Edit', color: '#7ce0d9' }, { label: 'Child name', value: name, color: '#7ce0d9' }, { label: 'Guest list', value: 'Full list', color: '#7ce0d9' }, { label: 'Photos', value: 'All + review queue', color: '#7ce0d9' }] }
+    ];
+    const names = ['', 'WHO', 'THEME', 'GUESTS', 'PRIVACY'];
+    return {
+      stepNo: s.step,
+      stepName: names[s.step],
+      progress: (s.step * 25) + '%',
+      s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4,
+      isFirst: s.step === 1,
+      back: () => this.setState({ step: Math.max(1, s.step - 1) }),
+      forward: () => this.setState({ step: Math.min(4, s.step + 1), done: s.step === 4 }),
+      forwardLabel: s.step === 4 ? (s.done ? 'Party page created' : 'Create the party page') : 'Continue',
+      name: s.name,
+      setName: (e) => this.setState({ name: e.target.value.slice(0, 24) }),
+      age: s.age,
+      ageDown: () => this.setState({ age: Math.max(1, s.age - 1) }),
+      ageUp: () => this.setState({ age: Math.min(16, s.age + 1) }),
+      themes: themes.map((x, i) => ({ label: x.label, swatch: x.swatch, pressed: i === s.theme ? 'true' : 'false', style: card(i === s.theme), pick: () => this.setState({ theme: i }) })),
+      guests: s.guests,
+      setGuests: (e) => this.setState({ guests: Number(e.target.value) }),
+      guestTip: s.guests > 24 ? 'A class-sized party — the door check-in list will help.' : (s.guests > 12 ? 'A good size for a home or studio party.' : 'A cosy party — perfect for the back garden.'),
+      privacy: [
+        { title: 'Link only (recommended)', body: 'Hidden from search. Your child is shown as ' + initial, pressed: s.privacy === 'link' ? 'true' : 'false', style: pcard(s.privacy === 'link'), pick: () => this.setState({ privacy: 'link' }) },
+        { title: 'Show first name', body: 'Still hidden from search, guests see "' + name + '"', pressed: s.privacy === 'name' ? 'true' : 'false', style: pcard(s.privacy === 'name'), pick: () => this.setState({ privacy: 'name' }) }
+      ],
+      theme: t,
+      headline: shown + ' turns ' + s.age,
+      privacyLine: s.privacy === 'link' ? 'Link only · hidden from search · initials' : 'Link only · hidden from search · first name',
+      viewers: viewers.map((v, i) => ({ label: v.label, pressed: i === s.viewer ? 'true' : 'false', style: pill(i === s.viewer), pick: () => this.setState({ viewer: i }) })),
+      viewer: viewers[s.viewer]
+    };
+  }
+}
+
+mountDC(Component, document.getElementById('app'), document.getElementById('tpl'));
+</script>
+</body>
+</html>

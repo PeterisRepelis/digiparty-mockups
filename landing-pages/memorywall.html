@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi.party · Memory Wall</title>
+<style>:root{color-scheme:dark}html,body{background:#140e33}</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;family=DM+Mono:wght@400;500&amp;family=Figtree:wght@400..800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#ffb547}a:hover{color:#ffffff}
+.mw-tile{transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.mw-tile:hover{transform:scale(1.025) rotate(-.6deg)}
+.mw-qr{animation:mwfloat 6s ease-in-out infinite}
+@keyframes mwfloat{0%,100%{transform:rotate(4deg) translateY(0)}50%{transform:rotate(2deg) translateY(-10px)}}
+.mw-scan{animation:mwscan 2.4s ease-in-out infinite}
+@keyframes mwscan{0%,100%{top:14%}50%{top:80%}}
+@media (prefers-reduced-motion:reduce){.mw-tile{transition:none}.mw-qr,.mw-scan{animation:none}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="min-height: 100vh; background: #140e33; color: #ffffff; font-family: 'Figtree', system-ui, sans-serif; overflow: hidden">
+
+  <header style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+    <a href="#top" style="text-decoration: none; color: #ffffff; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px; font-stretch: 85%; letter-spacing: -0.03em">Digi<span style="color: #ff4d8d">.</span>party</a>
+    <nav style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center" aria-label="Main">
+      <a href="#wall" style="padding: 10px 14px; text-decoration: none; color: #d9d2f5; font-weight: 650">Memory wall</a>
+      <a href="#pricing" style="padding: 10px 14px; text-decoration: none; color: #d9d2f5; font-weight: 650">Pricing</a>
+      <a href="#pricing" style="padding: 12px 20px; border-radius: 999px; text-decoration: none; background: #ffffff; color: #1b1340; font-weight: 700">Start free</a>
+    </nav>
+  </header>
+
+  <section id="top" style="max-width: 1240px; margin: 0 auto; padding: 50px 24px 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+    <div style="flex: 1 1 520px; min-width: 0">
+      <p style="margin: 0 0 18px; font-family: 'DM Mono', monospace; font-size: 13px; letter-spacing: .16em; color: #ffb547">SCAN · SNAP · YOU DECIDE</p>
+      <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 78%; font-size: clamp(54px, 8vw, 116px); line-height: .86; letter-spacing: -0.045em; color: #ffffff">Every parent's photos.<br><span style="color: #ff4d8d">One album.</span><br>Your rules.</h1>
+      <p style="margin: 28px 0 0; max-width: 520px; font-size: 19px; line-height: 1.55; color: #d9d2f5">Put the QR code on the cake table. Parents scan it and upload photos and videos straight from their phone — every one waits for your approval before anyone else sees it.</p>
+    </div>
+    <div style="flex: 0 1 320px; min-width: 260px; display: flex; justify-content: center">
+      <div class="mw-qr" style="width: 260px; padding: 22px; border-radius: 28px; background: #ffffff; color: #1b1340; box-shadow: 0 40px 80px -30px rgba(255,77,141,.45)">
+        <div style="position: relative; aspect-ratio: 1; border-radius: 16px; background: #f6f3ff; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding: 14px; overflow: hidden">
+          <sc-for list="{{qr}}" as="q" hint-placeholder-count="49">
+            <span style="border-radius: 3px; background: {{q}}"></span>
+          </sc-for>
+          <span class="mw-scan" style="position: absolute; left: 8px; right: 8px; height: 3px; border-radius: 3px; background: #ff4d8d; box-shadow: 0 0 18px 4px rgba(255,77,141,.6)"></span>
+        </div>
+        <p style="margin: 16px 0 2px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">Marta's memories</p>
+        <p style="margin: 0; font-size: 14px; color: #4a4170">Scan to add your photos</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="wall" style="max-width: 1240px; margin: 0 auto; padding: 10px 24px 96px">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 26px">
+      <div>
+        <h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 86%; font-size: clamp(34px, 4.4vw, 54px); line-height: 1; letter-spacing: -0.03em; color: #ffffff">Try the review queue</h2>
+        <p style="margin: 0; font-size: 17px; color: #d9d2f5">Approve or hide uploads. Guests only ever see the approved ones.</p>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <span style="padding: 10px 16px; border-radius: 16px; background: rgba(124,224,217,.14); color: #7ce0d9; font-weight: 700">{{approvedCount}} shared with guests</span>
+        <span style="padding: 10px 16px; border-radius: 16px; background: rgba(255,181,71,.14); color: #ffb547; font-weight: 700">{{pendingCount}} waiting for you</span>
+      </div>
+    </div>
+
+    <div role="group" aria-label="Filter uploads" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+        <button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="{{f.style}}">{{f.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="columns: 4 230px; column-gap: 16px">
+      <sc-for list="{{tiles}}" as="t" hint-placeholder-count="8">
+        <figure class="mw-tile" style="break-inside: avoid; margin: 0 0 16px; border-radius: 22px; overflow: hidden; background: #221a4d; opacity: {{t.opacity}}">
+          <div style="position: relative; height: {{t.h}}; background: {{t.color}}; display: flex; align-items: center; justify-content: center">
+            <sc-if value="{{t.video}}" hint-placeholder-val="{{ false }}">
+              <span style="width: 56px; height: 56px; border-radius: 50%; background: rgba(20,14,51,.55); display: inline-flex; align-items: center; justify-content: center">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+              </span>
+            </sc-if>
+            <sc-if value="{{t.challenge}}" hint-placeholder-val="{{ false }}">
+              <span style="position: absolute; left: 12px; top: 12px; padding: 6px 10px; border-radius: 999px; background: #ffffff; color: #1b1340; font-size: 12px; font-weight: 750">{{t.challenge}}</span>
+            </sc-if>
+            <span style="position: absolute; right: 12px; top: 12px; padding: 6px 10px; border-radius: 999px; background: {{t.badgeBg}}; color: #1b1340; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .08em">{{t.badge}}</span>
+          </div>
+          <figcaption style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-weight: 700; color: #ffffff">{{t.caption}}</span>
+            <span style="font-size: 13px; color: #c9c0ee">by {{t.by}}</span>
+            <sc-if value="{{t.pending}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; gap: 8px">
+                <button type="button" onClick="{{t.approve}}" style="flex: 1 1 0; min-height: 44px; border: 0; border-radius: 12px; background: #7ce0d9; color: #10302e; font-family: Figtree, sans-serif; font-weight: 750; cursor: pointer">Approve</button>
+                <button type="button" onClick="{{t.hide}}" style="flex: 1 1 0; min-height: 44px; border: 1.5px solid rgba(255,255,255,.25); border-radius: 12px; background: transparent; color: #ffffff; font-family: Figtree, sans-serif; font-weight: 700; cursor: pointer">Hide</button>
+              </div>
+            </sc-if>
+          </figcaption>
+        </figure>
+      </sc-for>
+    </div>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+      <p style="margin: 0; padding: 30px; border-radius: 22px; background: #221a4d; color: #d9d2f5; text-align: center">Nothing here yet. Try another filter.</p>
+    </sc-if>
+  </section>
+
+  <section id="pricing" style="background: #f6f3ff; color: #1b1340">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 90px 24px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 34px">
+        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 86%; font-size: clamp(36px, 4.6vw, 58px); line-height: .98; letter-spacing: -0.03em">Start free. Upgrade for the big day.</h2>
+        <div role="group" aria-label="Billing" style="display: inline-flex; padding: 6px; border-radius: 999px; background: #ffffff; border: 1px solid #e4dcff">
+          <button type="button" onClick="{{perParty}}" aria-pressed="{{partyPressed}}" style="{{partyTab}}">One party</button>
+          <button type="button" onClick="{{perYear}}" aria-pressed="{{yearPressed}}" style="{{yearTab}}">Family year</button>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
+        <sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
+          <div style="{{p.style}}">
+            <span style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .14em; color: {{p.tagColor}}">{{p.tag}}</span>
+            <h3 style="margin: 10px 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px">{{p.name}}</h3>
+            <p style="margin: 0 0 18px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-stretch: 80%; font-size: 46px; letter-spacing: -0.03em">{{p.price}}</p>
+            <ul style="list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-direction: column; gap: 8px">
+              <sc-for list="{{p.items}}" as="it" hint-placeholder-count="3">
+                <li style="display: flex; gap: 10px; align-items: center; font-size: 15px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #ff4d8d"></span>{{it}}</li>
+              </sc-for>
+            </ul>
+            <a href="#top" style="{{p.cta}}">{{p.action}}</a>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+</div>
+</template>
+<script>
+// Minimal renderer for the mockups: {{holes}}, sc-for, sc-if, onClick/onInput, DOM patching.
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(patch) {
+    const next = typeof patch === 'function' ? patch(this.state) : patch;
+    this.state = Object.assign({}, this.state, next);
+    if (this.__mounted) this.__render();
+  }
+}
+
+(function () {
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const lookup = (scope, path) => {
+    path = path.trim();
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    return path.split('.').reduce((v, k) => (v == null ? undefined : v[k]), scope);
+  };
+  const single = (str) => { const m = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/.exec(str); return m && m[1]; };
+  const fill = (str, scope) => str.replace(HOLE, (_, p) => { const v = lookup(scope, p); return v == null ? '' : String(v); });
+
+  function build(src, scope, out) {
+    src.childNodes.forEach((node) => {
+      if (node.nodeType === 3) { out.appendChild(document.createTextNode(fill(node.data, scope))); return; }
+      if (node.nodeType !== 1) return;
+      const tag = node.tagName.toLowerCase();
+      if (tag === 'sc-for') {
+        const list = lookup(scope, single(node.getAttribute('list')) || '') || [];
+        const as = node.getAttribute('as') || 'item';
+        list.forEach((item, index) => build(node, Object.assign(Object.create(scope), { [as]: item, index }), out));
+        return;
+      }
+      if (tag === 'sc-if') {
+        if (lookup(scope, single(node.getAttribute('value')) || '')) build(node, scope, out);
+        return;
+      }
+      const el = node.namespaceURI === 'http://www.w3.org/2000/svg'
+        ? document.createElementNS(node.namespaceURI, node.tagName)
+        : document.createElement(tag);
+      el.__dc = {};
+      for (const attr of node.attributes) {
+        const name = attr.name;
+        if (name.startsWith('hint-')) continue;
+        if (/^on[a-z]+$/.test(name)) {
+          const fn = lookup(scope, single(attr.value) || '');
+          if (typeof fn === 'function') el.__dc[name.slice(2)] = fn;
+          continue;
+        }
+        el.setAttribute(name, fill(attr.value, scope));
+      }
+      build(node.content || node, scope, el);
+      out.appendChild(el);
+    });
+    return out;
+  }
+
+  function restartFlip(el) {
+    if (el && el.classList && el.classList.contains('tb-flip')) {
+      el.classList.remove('tb-flip'); void el.offsetWidth; el.classList.add('tb-flip');
+    }
+  }
+
+  function patch(live, next) {
+    const a = Array.from(live.childNodes);
+    const b = Array.from(next.childNodes);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const l = a[i], n = b[i];
+      if (!n) { live.removeChild(l); continue; }
+      if (!l) { live.appendChild(n); continue; }
+      if (l.nodeType !== n.nodeType || l.nodeName !== n.nodeName) { live.replaceChild(n, l); continue; }
+      if (l.nodeType === 3) {
+        if (l.data !== n.data) { l.data = n.data; restartFlip(live); }
+        continue;
+      }
+      if (l.nodeType !== 1) continue;
+      for (const attr of Array.from(l.attributes)) if (!n.hasAttribute(attr.name)) l.removeAttribute(attr.name);
+      for (const attr of Array.from(n.attributes)) if (l.getAttribute(attr.name) !== attr.value) l.setAttribute(attr.name, attr.value);
+      if ('value' in n && (l.tagName === 'INPUT' || l.tagName === 'TEXTAREA') && l.value !== n.getAttribute('value') && n.hasAttribute('value')) l.value = n.getAttribute('value');
+      l.__dc = n.__dc;
+      patch(l, n);
+    }
+  }
+
+  window.mountDC = function (Component, root, template) {
+    const c = new Component({});
+    c.__render = () => {
+      const frag = build(template.content, c.renderVals(), document.createDocumentFragment());
+      patch(root, frag);
+    };
+    c.__mounted = true;
+    c.__render();
+    ['click', 'input', 'change'].forEach((type) => root.addEventListener(type, (e) => {
+      for (let el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        const fn = el.__dc && el.__dc[type];
+        if (fn) { if (type === 'click' && el.tagName === 'A') e.preventDefault(); fn(e); return; }
+      }
+    }));
+    if (c.componentDidMount) c.componentDidMount();
+  };
+})();
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      filter: 'all',
+      billing: 'party',
+      status: { 1: 'approved', 2: 'pending', 3: 'approved', 4: 'pending', 5: 'approved', 6: 'pending', 7: 'approved', 8: 'pending' }
+    };
+  }
+  setStatus(id, value) {
+    this.setState({ status: Object.assign({}, this.state.status, { [id]: value }) });
+  }
+  renderVals() {
+    const s = this.state;
+    const uploads = [
+      { id: 1, caption: 'Blowing out seven candles', by: 'Anna (Ozoliņi)', color: '#ff4d8d', h: '260px', video: false, challenge: 'Best birthday face' },
+      { id: 2, caption: 'Unicorn piñata, round two', by: 'Jānis (Kalniņi)', color: '#ffb547', h: '180px', video: true, challenge: '' },
+      { id: 3, caption: 'Face paint queue', by: 'Līga (Bērziņi)', color: '#1fbfb8', h: '210px', video: false, challenge: '' },
+      { id: 4, caption: 'Treasure hunt finish', by: 'Edgars (Liepas)', color: '#6d4aff', h: '280px', video: false, challenge: 'Team photo' },
+      { id: 5, caption: 'The cake reveal', by: 'Mum', color: '#ff7aa8', h: '200px', video: true, challenge: '' },
+      { id: 6, caption: 'Bubble machine chaos', by: 'Ilze (Kalniņi)', color: '#7ce0d9', h: '240px', video: false, challenge: 'Silliest moment' },
+      { id: 7, caption: 'Group hug at pick-up', by: 'Anna (Ozoliņi)', color: '#ffc978', h: '190px', video: false, challenge: '' },
+      { id: 8, caption: 'Dance-off to "Happy"', by: 'Kārlis (Liepas)', color: '#9b82ff', h: '230px', video: true, challenge: '' }
+    ];
+    const filterFn = {
+      all: () => true,
+      photos: (u) => !u.video,
+      videos: (u) => u.video,
+      challenges: (u) => !!u.challenge,
+      review: (u) => s.status[u.id] === 'pending'
+    };
+    const visible = uploads.filter(filterFn[s.filter]);
+    const count = (v) => uploads.filter((u) => s.status[u.id] === v).length;
+    const chip = (on) => on
+      ? 'min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #ffffff; color: #1b1340; font-family: Figtree, sans-serif; font-weight: 750; font-size: 15px; cursor: pointer'
+      : 'min-height: 44px; padding: 0 18px; border: 1.5px solid rgba(255,255,255,.22); border-radius: 999px; background: transparent; color: #ffffff; font-family: Figtree, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer';
+    const tab = (on) => on
+      ? 'min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #1b1340; color: #ffffff; font-family: Figtree, sans-serif; font-weight: 750; font-size: 15px; cursor: pointer'
+      : 'min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: #4a4170; font-family: Figtree, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer';
+    const year = s.billing === 'year';
+    const qrPattern = '1111101100101110000011010111011101011101100101110100110101000111110101';
+    return {
+      qr: qrPattern.slice(0, 49).split('').map((b) => (b === '1' ? '#1b1340' : 'transparent')),
+      approvedCount: count('approved'),
+      pendingCount: count('pending'),
+      filters: [['all', 'All'], ['photos', 'Photos'], ['videos', 'Videos'], ['challenges', 'Photo challenges'], ['review', 'Waiting for review']].map(([key, label]) => ({
+        label, pressed: s.filter === key ? 'true' : 'false', style: chip(s.filter === key), pick: () => this.setState({ filter: key })
+      })),
+      tiles: visible.map((u) => {
+        const st = s.status[u.id];
+        return {
+          caption: u.caption, by: u.by, color: u.color, h: u.h, video: u.video, challenge: u.challenge,
+          pending: st === 'pending',
+          opacity: st === 'hidden' ? '.35' : '1',
+          badge: st === 'approved' ? 'SHARED' : (st === 'pending' ? 'REVIEW' : 'HIDDEN'),
+          badgeBg: st === 'approved' ? '#7ce0d9' : (st === 'pending' ? '#ffb547' : '#c9c0ee'),
+          approve: () => this.setStatus(u.id, 'approved'),
+          hide: () => this.setStatus(u.id, 'hidden')
+        };
+      }),
+      empty: visible.length === 0,
+      partyTab: tab(!year), yearTab: tab(year),
+      partyPressed: year ? 'false' : 'true', yearPressed: year ? 'true' : 'false',
+      perParty: () => this.setState({ billing: 'party' }),
+      perYear: () => this.setState({ billing: 'year' }),
+      plans: [
+        { tag: 'TO TRY IT', name: 'Free', price: '0 €', items: ['One party page', 'RSVP from one link', 'Up to 50 photos'], action: 'Start free', featured: false },
+        { tag: 'MOST PARENTS', name: 'Party', price: year ? '[YEAR PRICE]' : '[PARTY PRICE]', items: ['Unlimited photos and videos', 'Photo challenges and QR cards', 'Album download and thank-you note'], action: 'Choose Party', featured: true },
+        { tag: 'BIG FAMILIES', name: 'Family', price: year ? '[FAMILY YEAR PRICE]' : '[FAMILY PRICE]', items: ['Every child’s parties in one household', 'Co-host for your partner', 'Everything in Party'], action: 'Choose Family', featured: false }
+      ].map((p) => ({
+        ...p,
+        tagColor: p.featured ? '#ffb547' : '#c41f5c',
+        style: p.featured
+          ? 'padding: 30px; border-radius: 28px; background: #1b1340; color: #ffffff; box-shadow: 0 40px 70px -40px rgba(27,19,64,.7)'
+          : 'padding: 30px; border-radius: 28px; background: #ffffff; color: #1b1340; border: 1px solid #e4dcff',
+        cta: p.featured
+          ? 'display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: #ff4d8d; color: #ffffff; text-decoration: none; font-weight: 750'
+          : 'display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; background: #f6f3ff; color: #1b1340; text-decoration: none; font-weight: 750; border: 1.5px solid #d3c9f2'
+      }))
+    };
+  }
+}
+
+mountDC(Component, document.getElementById('app'), document.getElementById('tpl'));
+</script>
+</body>
+</html>

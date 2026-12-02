@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ballītes stāsti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#100a2b;--bg2:#1b1245;--card:#21185a;--txt:#f5f1ff;--mute:#a79fd0;--pink:#ff4d8d;--sun:#ffb547;--pool:#1fbfb8;--grape:#7b5cff;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt)}html{overflow-x:clip}body{overflow-x:clip}
+body{font-family:"Figtree",system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-family:"Unbounded",sans-serif;margin:0;line-height:1.02;letter-spacing:-.03em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 26px}
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(40vmax 30vmax at 15% 20%,rgba(255,77,141,.28),transparent 60%),
+  radial-gradient(40vmax 30vmax at 85% 30%,rgba(31,191,184,.22),transparent 60%),
+  radial-gradient(50vmax 40vmax at 50% 100%,rgba(123,92,255,.35),transparent 60%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(3vmax,-2vmax) rotate(6deg)}}
+header{display:flex;align-items:center;gap:22px;height:76px}
+.logo{font:800 20px "Unbounded";display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.logo i{width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--pink),var(--sun),var(--pool),var(--grape),var(--pink));animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+header nav{margin-left:auto;display:flex;gap:24px;font-weight:600;font-size:15px}
+header nav a{color:var(--mute);text-decoration:none}header nav a:hover{color:var(--txt)}
+.btn{border:none;border-radius:99px;padding:13px 22px;font-weight:800;background:var(--txt);color:var(--bg);display:inline-flex;gap:8px;align-items:center;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.96)}
+.btn.pink{background:linear-gradient(120deg,var(--pink),var(--sun));color:#1b0b25}
+.btn.line{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 2px var(--line)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center;padding:30px 0 60px}
+.hero h1{font-size:clamp(40px,6.2vw,92px);font-weight:800}
+.hero h1 .grad{background:linear-gradient(100deg,var(--pink),var(--sun) 50%,var(--pool));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);font-size:20px;max-width:32ch;margin:22px 0 28px}
+.roles{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.roles button{border:none;background:rgba(255,255,255,.06);padding:9px 14px;border-radius:99px;font-weight:700;font-size:14px;color:var(--mute);transition:background .2s,color .2s}
+.roles button[aria-pressed=true]{background:var(--txt);color:var(--bg)}
+
+.stage{position:relative;height:720px;perspective:1400px;touch-action:pan-y}
+.ring{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.1,.4,1)}
+.phone{position:absolute;left:50%;top:50%;width:320px;height:660px;margin:-330px 0 0 -160px;border-radius:50px;background:#05030f;padding:11px;box-shadow:0 50px 90px -30px rgba(0,0,0,.8),inset 0 0 0 2px #2c2654;transition:filter .6s,opacity .6s;backface-visibility:hidden}
+.phone.side{filter:brightness(.45) saturate(.7)}
+.phone .scr{height:100%;border-radius:40px;overflow:hidden;position:relative;background:#000}
+.isl{position:absolute;top:10px;left:50%;width:96px;height:28px;margin-left:-48px;border-radius:20px;background:#000;z-index:20}
+
+/* story */
+.story{position:absolute;inset:0;user-select:none;touch-action:none}
+.slide{position:absolute;inset:0;padding:64px 22px 110px;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .35s;background:var(--sbg)}
+.slide.on{opacity:1}
+.slide:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 55%,rgba(0,0,0,.55))}
+.slide>*{position:relative}
+.slide .lbl{font:700 12px "Figtree";letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.slide h3{font-size:30px;margin:8px 0 8px;font-weight:800}
+.slide p{margin:0;font-size:15px;opacity:.9}
+.bars{position:absolute;top:44px;left:14px;right:14px;display:flex;gap:4px;z-index:15}
+.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.who{position:absolute;top:56px;left:16px;right:16px;display:flex;align-items:center;gap:10px;z-index:15;font-weight:700;font-size:14px}
+.who .av{width:32px;height:32px;border-radius:50%;background:conic-gradient(var(--pink),var(--sun),var(--pool),var(--pink));padding:2px}
+.who .av span{display:grid;place-items:center;height:100%;border-radius:50%;background:#1b1245;font:800 12px "Unbounded"}
+.who small{opacity:.7;font-weight:500}
+.who .paused{margin-left:auto;font-size:12px;background:rgba(0,0,0,.4);padding:3px 8px;border-radius:99px;opacity:0;transition:opacity .2s}
+.story.hold .who .paused{opacity:1}
+.art{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.art .b{position:absolute;border-radius:50% 50% 48% 52%/60% 60% 40% 40%;animation:float 6s ease-in-out infinite alternate}
+.art .b:after{content:"";position:absolute;left:50%;bottom:-36px;width:1px;height:36px;background:rgba(255,255,255,.5)}
+@keyframes float{to{transform:translateY(-18px) rotate(4deg)}}
+.cd{display:flex;gap:6px;margin-top:14px}
+.cd div{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border-radius:12px;padding:8px 10px;text-align:center;min-width:56px}
+.cd b{font:800 22px "Unbounded";display:block}.cd small{font-size:11px;opacity:.8}
+.tl{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.tl div{display:flex;gap:10px;background:rgba(0,0,0,.25);border-radius:12px;padding:8px 12px;font-size:14px}
+.tl b{font-family:"Unbounded";font-size:13px;width:46px}
+.gifts{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.gifts button{display:flex;justify-content:space-between;align-items:center;border:none;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;font-weight:700;font-size:14px;position:relative;z-index:16}
+.gifts button em{font-style:normal;font-size:12px;padding:3px 9px;border-radius:99px;background:#fff;color:#111}
+.gifts button[aria-pressed=true] em{background:var(--pool);color:#002}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px}
+.mosaic i{aspect-ratio:1;border-radius:10px;background:var(--c)}
+.zones{position:absolute;inset:80px 0 100px;display:grid;grid-template-columns:1fr 2fr;z-index:14}
+.zones button{border:none;background:transparent;opacity:0}
+.reply{position:absolute;left:12px;right:12px;bottom:16px;z-index:16;display:flex;gap:8px;align-items:center}
+.reply .inp{flex:1;border:1.5px solid rgba(255,255,255,.55);border-radius:99px;padding:10px 14px;font-size:14px;color:rgba(255,255,255,.85);background:transparent;text-align:left}
+.reply .rx{border:none;background:none;font-size:22px;padding:4px;line-height:1}
+.swipe{position:absolute;left:0;right:0;bottom:66px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;z-index:16;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:30;background:#fff;color:#151030;border-radius:26px 26px 0 0;padding:12px 20px 24px;transform:translateY(105%);transition:transform .45s cubic-bezier(.3,1.25,.4,1);touch-action:none}
+.sheet.on{transform:translateY(0)}
+.sheet .grab{width:40px;height:5px;border-radius:5px;background:#ddd;margin:0 auto 14px}
+.sheet h4{font:800 18px "Unbounded";margin:0 0 12px}
+.sheet .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sheet .opts button{border:2px solid #ece9f7;background:#fff;color:#151030;border-radius:14px;padding:12px 4px;font-weight:800;font-size:14px}
+.sheet .opts button[aria-pressed=true]{border-color:var(--grape);background:#f0ecff}
+.sheet .row{display:flex;justify-content:space-between;align-items:center;margin:14px 0 4px;font-weight:700;font-size:15px}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:34px;height:34px;border-radius:50%;border:none;background:#f0ecff;color:#151030;font-weight:800;font-size:18px}
+.allg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.allg button{border:1.5px solid #ece9f7;background:#fff;color:#151030;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
+.allg button[aria-pressed=true]{background:#151030;color:#fff;border-color:#151030}
+.sheet .send{width:100%;margin-top:16px;justify-content:center;background:#151030;color:#fff}
+.heart{position:absolute;z-index:40;pointer-events:none;font-size:26px}
+
+/* host dashboard in side phones */
+.host{position:absolute;inset:0;padding:54px 16px 16px;background:linear-gradient(180deg,#1b1245,#100a2b);overflow:hidden}
+.host h5{font:800 16px "Unbounded";margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpis div{background:rgba(255,255,255,.07);border-radius:14px;padding:10px}
+.kpis b{font:800 26px "Unbounded";display:block}
+.kpis small{color:var(--mute);font-size:12px}
+.feed{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.feed div{background:rgba(255,255,255,.06);border-radius:12px;padding:8px 10px;font-size:13px;animation:fin .4s}
+@keyframes fin{from{opacity:0;transform:translateY(-8px)}}
+.feed b{color:var(--sun)}
+.wall{position:absolute;inset:0;padding:54px 10px 10px;background:#0b0820;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:90px;gap:6px;overflow:hidden}
+.wall i{border-radius:12px;background:var(--c)}
+.wall i.t{grid-row:span 2}
+
+.arrows{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:5}
+.arrows button{width:46px;height:46px;border-radius:50%;border:none;background:rgba(255,255,255,.1);font-size:18px}
+
+/* sections */
+section{padding:90px 0}
+.k{font:700 13px "Figtree";letter-spacing:.16em;text-transform:uppercase;color:var(--sun)}
+h2{font-size:clamp(32px,4.4vw,60px);font-weight:800;margin:12px 0 16px;max-width:17ch}
+.lead{color:var(--mute);font-size:19px;max-width:52ch}
+
+.priv{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.compare{position:relative;border-radius:28px;overflow:hidden;height:380px;background:var(--card);user-select:none;touch-action:none}
+.compare .pane{position:absolute;inset:0;padding:30px}
+.compare .pane.b{clip-path:inset(0 0 0 var(--x,50%));background:linear-gradient(135deg,#2a1d6e,#1b1245)}
+.pane .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.1)}
+.pane .pt{font:800 28px "Unbounded";margin:18px 0 8px}
+.pane ul{list-style:none;margin:18px 0 0;padding:0}
+.pane li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;gap:10px}
+.pane li span{color:var(--mute)}
+.pane .blur{filter:blur(6px)}
+.handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:0;z-index:5}
+.handle:before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff}
+.handle button{position:absolute;top:50%;left:-24px;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:none;background:#fff;color:var(--bg);font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.4);touch-action:none}
+
+.approve{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.queue{position:relative;height:420px}
+.ph{position:absolute;left:50%;top:10px;width:280px;height:340px;margin-left:-140px;border-radius:24px;background:var(--c);box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transition:transform .45s cubic-bezier(.3,1.2,.4,1),opacity .45s;display:flex;align-items:flex-end;padding:16px;font-weight:700;overflow:hidden}
+.ph:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),transparent 40%),radial-gradient(circle at 70% 75%,rgba(0,0,0,.25),transparent 45%)}
+.ph span{position:relative;background:rgba(0,0,0,.35);padding:5px 10px;border-radius:99px;font-size:13px}
+.ph.out-l{transform:translateX(-140%) rotate(-18deg);opacity:0}
+.ph.out-r{transform:translateX(140%) rotate(18deg);opacity:0}
+.qbtns{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:14px}
+.qbtns button{width:60px;height:60px;border-radius:50%;border:none;font-size:22px;font-weight:900}
+.qbtns .no{background:rgba(255,255,255,.1)}
+.qbtns .yes{background:var(--pool);color:#002}
+.counts{display:flex;gap:30px;margin-top:26px}
+.counts b{font:800 46px "Unbounded";display:block}
+.counts small{color:var(--mute)}
+
+.countdown{text-align:center;background:linear-gradient(135deg,rgba(255,77,141,.18),rgba(31,191,184,.14));border-radius:36px;padding:56px 24px;border:1px solid var(--line)}
+.flip{display:flex;justify-content:center;gap:12px;margin:30px 0}
+.flip div{background:#0b0820;border-radius:18px;padding:18px 0 12px;width:110px;box-shadow:inset 0 -2px 0 rgba(255,255,255,.06)}
+.flip b{font:800 54px/1 "Unbounded";display:block;transition:transform .3s}
+.flip small{color:var(--mute);font-size:13px}
+.flip b.tick{animation:tk .35s}
+@keyframes tk{40%{transform:translateY(-6px) scale(1.06)}}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;top:18px;z-index:90;transform:translate(-50%,-160%);background:#fff;color:#151030;border-radius:18px;padding:12px 18px;font-weight:700;box-shadow:0 20px 40px rgba(0,0,0,.4);transition:transform .4s cubic-bezier(.3,1.4,.5,1);max-width:92vw}
+.toast.on{transform:translate(-50%,0)}.toast:not(.on){opacity:0}
+
+@media (max-width:1000px){
+  .hero,.priv,.approve{grid-template-columns:1fr}
+  header nav{display:none}
+  header .btn{margin-left:auto}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .stage{height:600px;overflow:hidden;margin:0 -16px}
+  .phone{width:270px;height:560px;margin:-280px 0 0 -135px;border-radius:44px;padding:9px}
+  .phone .scr{border-radius:35px}
+  .slide h3{font-size:24px}
+  .flip div{width:72px}.flip b{font-size:34px}
+  .compare{height:420px}.compare .pane{padding:22px}
+  .pane .pt{font-size:22px}
+  .ph{width:240px;height:300px;margin-left:-120px}
+  section{padding:64px 0}
+  .hero p{font-size:18px}
+  header .btn{padding:10px 14px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><i></i>Digi.party</a>
+  <nav aria-label="Galvenā"><a href="#privats">Privātums</a><a href="#foto">Foto</a><a href="#atskaite">Atskaite</a></nav>
+  <a class="btn pink" href="#atskaite">Sākt plānot</a>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Ielūgums, ko viesi <span class="grad">izskata kā stāstu.</span></h1>
+    <p>Kā Instagram stāsts, tikai privāts. Viesi uzsit pa ekrānu, pavelk uz augšu un atbild. Tu to redzi uzreiz.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pink" href="#atskaite">Izveidot savu stāstu</a><button class="btn line" type="button" id="restart">Skatīties no sākuma</button></div>
+    <div class="roles" role="group" aria-label="Kura telefons"><button type="button" aria-pressed="true" data-r="0">Viesa telefons</button><button type="button" aria-pressed="false" data-r="1">Saimnieka telefons</button><button type="button" aria-pressed="false" data-r="2">Foto siena</button></div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="ring" id="ring">
+      <!-- guest -->
+      <div class="phone" data-i="0">
+        <div class="scr">
+          <div class="isl"></div>
+          <div class="story" id="story">
+            <div class="bars" id="bars"></div>
+            <div class="who"><div class="av"><span>M</span></div><div>Martas ballīte <small id="ago">· tagad</small></div><span class="paused">pauze</span></div>
+
+            <div class="slide" style="--sbg:linear-gradient(160deg,#ff4d8d,#7b5cff)">
+              <div class="art"><i class="b" style="width:70px;height:86px;left:12%;top:30%;background:#ffb547"></i><i class="b" style="width:58px;height:72px;left:66%;top:34%;background:#1fbfb8;animation-delay:-2s"></i><i class="b" style="width:46px;height:58px;left:42%;top:22%;background:#fff;animation-delay:-4s"></i></div>
+              <div class="lbl">Tu esi ielūgts</div><h3>Martai paliek 7!</h3><p>Sestdien, 18. jūlijā, 15:00 · Radošā studija, Rīga</p>
+              <div class="cd" id="cdMini"></div>
+            </div>
+            <div class="slide" style="--sbg:linear-gradient(160deg,#1fbfb8,#1b1245)">
+              <div class="lbl">Programma</div><h3>Ko darīsim</h3>
+              <div class="tl"><div><b>15:00</b>Sagaidīšana un vārdu uzlīmes</div><div><b>15:30</b>Kosmosa misija</div><div><b>16:15</b>Torte un svecītes</div><div><b>17:30</b>Vecāki brauc pakaļ</div></div>
+            </div>
+            <div class="slide" style="--sbg:linear-gradient(160deg,#ffb547,#ff4d8d)">
+              <div class="lbl">Dāvanu saraksts</div><h3>Paņem vienu, lai nesanāk divas vienādas</h3>
+              <div class="gifts" id="gifts">
+                <button type="button" aria-pressed="false">Planetārija projektors <em>Ņemšu</em></button>
+                <button type="button" aria-pressed="true" disabled style="opacity:.6">Raķešu Lego <em>Paņemts</em></button>
+                <button type="button" aria-pressed="false">Zvaigžņu atlants <em>Ņemšu</em></button>
+              </div>
+            </div>
+            <div class="slide" style="--sbg:linear-gradient(160deg,#7b5cff,#100a2b)">
+              <div class="lbl">Ballītes dienā</div><h3>Noskenē QR un pievieno foto</h3><p>Marta un vecāki apstiprina, ko redz citi.</p>
+              <div class="mosaic"><i style="--c:#ff4d8d"></i><i style="--c:#ffb547"></i><i style="--c:#1fbfb8"></i><i style="--c:#fff3"></i><i style="--c:#7b5cff"></i><i style="--c:#ff8fb6"></i></div>
+            </div>
+            <div class="slide" style="--sbg:linear-gradient(160deg,#151030,#ff4d8d)">
+              <div class="lbl">Atbildi</div><h3>Vai nāksiet?</h3><p>Pavelc uz augšu vai uzspied „Atbildēt”.</p>
+            </div>
+
+            <div class="zones"><button type="button" id="zPrev" aria-label="Iepriekšējais stāsts"></button><button type="button" id="zNext" aria-label="Nākamais stāsts"></button></div>
+            <div class="swipe" id="swipeHint">↑ PAVELC, LAI ATBILDĒTU</div>
+            <div class="reply"><button class="inp" type="button" id="openSheet">Atbildēt Martai…</button><button class="rx" type="button" id="heartBtn" aria-label="Sūtīt sirsniņu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" fill="#ff4d8d"/></svg></button><button class="rx" type="button" id="partyBtn" aria-label="Sūtīt zvaigznīti"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.6L21 9.5l-5 4.6 1.4 7L12 17.6 6.6 21 8 14.1 3 9.5l6.4-.9z" fill="#ffb547"/></svg></button></div>
+          </div>
+          <div class="sheet" id="sheet" role="dialog" aria-label="RSVP">
+            <div class="grab"></div>
+            <h4>Atbilde Martai</h4>
+            <div class="opts" id="opts"><button type="button" aria-pressed="true" data-v="Nāksim">Nāksim</button><button type="button" aria-pressed="false" data-v="Varbūt">Varbūt</button><button type="button" aria-pressed="false" data-v="Nevarēsim">Nevarēsim</button></div>
+            <div class="row">Bērni <div class="step"><button type="button" id="kMinus" aria-label="Mazāk">−</button><b id="kN">1</b><button type="button" id="kPlus" aria-label="Vairāk">+</button></div></div>
+            <div style="font-weight:700;font-size:15px;margin-top:10px">Alerģijas</div>
+            <div class="allg" id="allg"><button type="button" aria-pressed="false">rieksti</button><button type="button" aria-pressed="false">laktoze</button><button type="button" aria-pressed="false">glutēns</button><button type="button" aria-pressed="false">nav</button></div>
+            <button class="btn send" type="button" id="send">Nosūtīt</button>
+          </div>
+        </div>
+      </div>
+      <!-- host -->
+      <div class="phone side" data-i="1" aria-hidden="true">
+        <div class="scr"><div class="isl"></div>
+          <div class="host"><h5>Martas ballīte</h5>
+            <div class="kpis"><div><b id="hYes">8</b><small>nāks</small></div><div><b id="hWait">3</b><small>gaidām</small></div><div><b id="hGift">1/3</b><small>dāvanas</small></div><div><b id="hAlg">1</b><small>alerģijas</small></div></div>
+            <div class="feed" id="feed"><div><b>Bērziņi</b> skatījās ielūgumu</div><div><b>Kalniņi</b>: nāks, 1 bērns</div></div>
+          </div>
+        </div>
+      </div>
+      <!-- wall -->
+      <div class="phone side" data-i="2" aria-hidden="true">
+        <div class="scr"><div class="isl"></div>
+          <div class="wall" id="wallMini"></div>
+        </div>
+      </div>
+    </div>
+    <div class="arrows"><button type="button" id="rPrev" aria-label="Iepriekšējais telefons">←</button><button type="button" id="rNext" aria-label="Nākamais telefons">→</button></div>
+  </div>
+</div>
+
+<section id="privats">
+  <div class="priv">
+    <div>
+      <div class="k">Privātums</div>
+      <h2>Ģimenes redz visu. Svešinieki gandrīz neko.</h2>
+      <p class="lead">Pavelc slīdni un salīdzini, ko redz cilvēks, kuram saite nav nosūtīta, un ko redz uzaicināta ģimene.</p>
+    </div>
+    <div class="compare" id="compare">
+      <div class="pane a">
+        <span class="tag">Svešinieks</span>
+        <div class="pt">M. ballīte</div>
+        <ul><li><span>Gaviļniece</span><b>M.</b></li><li><span>Adrese</span><b class="blur">Tērbatas iela 12</b></li><li><span>Viesi</span><b class="blur">Elza, Roberts +9</b></li><li><span>Foto</span><b>paslēpti</b></li></ul>
+      </div>
+      <div class="pane b">
+        <span class="tag" style="background:var(--pink);color:#1b0b25">Uzaicināta ģimene</span>
+        <div class="pt">Martas 7. dz. diena</div>
+        <ul><li><span>Gaviļniece</span><b>Marta Ozoliņa</b></li><li><span>Adrese</span><b>Tērbatas iela 12, Rīga</b></li><li><span>Viesi</span><b>Elza, Roberts, Markuss +9</b></li><li><span>Foto</span><b>24 apstiprināti</b></li></ul>
+      </div>
+      <div class="handle" id="handle"><button type="button" aria-label="Salīdzināšanas slīdnis" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="hBtn">⇆</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="foto">
+  <div class="approve">
+    <div class="queue" id="queue"></div>
+    <div>
+      <div class="k">Foto no viesiem</div>
+      <h2>Tu izlem, kas nonāk uz sienas.</h2>
+      <p class="lead">Viesi augšupielādē bildes caur QR kodu. Tu apstiprini vai paslēp ar vienu pieskārienu. Var arī ar tastatūru: <b>A</b> apstiprina, <b>X</b> paslēpj.</p>
+      <div class="counts"><div><b id="cOk">0</b><small>uz sienas</small></div><div><b id="cNo">0</b><small>paslēptas</small></div><div><b id="cLeft">0</b><small>gaida</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="atskaite">
+  <div class="countdown">
+    <div class="k">Līdz Martas ballītei</div>
+    <div class="flip" id="flip"><div><b>0</b><small>dienas</small></div><div><b>0</b><small>stundas</small></div><div><b>0</b><small>minūtes</small></div><div><b>0</b><small>sekundes</small></div></div>
+    <h2 style="margin:0 auto 14px;max-width:20ch">Tavs ballītes stāsts gatavs 10 minūtēs.</h2>
+    <p class="lead" style="margin:0 auto 24px">Pirmā ballīte bez maksas, pēc tam [CENA]. Bez lietotnes, bez kontiem bērniem.</p>
+    <button class="btn pink" type="button" id="ctaGo" style="font-size:18px;padding:16px 28px">Sākt plānot</button>
+  </div>
+</section>
+
+<footer><span>© 2026 R4S SIA · Digi.party</span><span>Privāta saite, nav atrodama meklētājos.</span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2300)};
+const feed=t=>{const f=$('#feed');f.insertAdjacentHTML('afterbegin',`<div>${t}</div>`);while(f.children.length>6)f.lastChild.remove()};
+
+/* STORY */
+const slides=$$('.slide'),bars=$('#bars'),story=$('#story');const DUR=5200;
+slides.forEach(()=>bars.insertAdjacentHTML('beforeend','<i><b></b></i>'));
+const fills=$$('#bars b');let idx=0,t=0,last=null,held=false,sheetOpen=false,raf;
+function show(i){idx=(i+slides.length)%slides.length;t=0;slides.forEach((s,n)=>s.classList.toggle('on',n===idx));fills.forEach((f,n)=>f.style.width=n<idx?'100%':'0%');$('#swipeHint').style.opacity=idx===slides.length-1?1:.6}
+function loop(ts){if(last===null)last=ts;const dt=ts-last;last=ts;if(!held&&!sheetOpen&&!reduce&&inView){t+=dt;if(t>=DUR){show(idx+1);}fills[idx].style.width=Math.min(100,t/DUR*100)+'%'}raf=requestAnimationFrame(loop)}
+let inView=true;new IntersectionObserver(e=>inView=e[0].isIntersecting).observe($('#stage'));
+show(0);raf=requestAnimationFrame(loop);
+$('#zPrev').onclick=()=>show(idx-1);$('#zNext').onclick=()=>show(idx+1);
+$('#restart').onclick=()=>{setRole(0);show(0)};
+// hold to pause + swipe up
+let sy=null,moved=false;
+story.addEventListener('pointerdown',e=>{if(e.target.closest('.reply,.gifts'))return;sy=e.clientY;moved=false;held=true;story.classList.add('hold')});
+story.addEventListener('pointermove',e=>{if(sy!==null&&sy-e.clientY>50&&!moved){moved=true;openSheet()}});
+const rel=()=>{sy=null;held=false;story.classList.remove('hold')};story.addEventListener('pointerup',rel);story.addEventListener('pointercancel',rel);story.addEventListener('pointerleave',rel);
+// gifts
+$$('#gifts button:not([disabled])').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('em').textContent=on?'Tu ņem ✓':'Ņemšu';
+  $('#hGift').textContent=(1+$$('#gifts button[aria-pressed=true]:not([disabled])').length)+'/3';if(on){feed('<b>Liepiņi</b> rezervēja: '+b.firstChild.textContent.trim());toast('Rezervēts. Pārējie redz, ka tas paņemts.')}}));
+// reactions
+function burst(ch,el,col){if(reduce)return;const host=el.closest('.scr')||document.body,r=el.getBoundingClientRect(),scr=host===document.body?{left:0,top:0}:host.getBoundingClientRect();for(let i=0;i<8;i++){const h=document.createElement('span');h.className='heart';if(host===document.body)h.style.position='fixed';h.textContent=ch;h.style.color=col||'#ff4d8d';h.style.left=(r.left-scr.left+r.width/2-12)+'px';h.style.top=(r.top-scr.top-10)+'px';host.appendChild(h);
+  const dx=(Math.random()-.5)*120,dy=-160-Math.random()*200,rot=(Math.random()-.5)*60;h.animate([{transform:'translate(0,0) scale(.6)',opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${rot}deg) scale(1.2)`,opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>h.remove()}}
+$('#heartBtn').onclick=e=>{burst('♥',e.currentTarget,'#ff4d8d');feed('<b>Liepiņi</b> nosūtīja <span style="color:#ff4d8d">♥</span>');};
+$('#partyBtn').onclick=e=>{burst('★',e.currentTarget,'#ffb547');feed('<b>Liepiņi</b> nosūtīja <span style="color:#ffb547">★</span>');};
+// sheet
+function openSheet(){sheetOpen=true;$('#sheet').classList.add('on');setTimeout(()=>$('#opts button[aria-pressed=true]').focus(),300)}
+function closeSheet(){sheetOpen=false;$('#sheet').classList.remove('on')}
+$('#openSheet').onclick=openSheet;
+$$('#opts button').forEach(b=>b.onclick=()=>$$('#opts button').forEach(x=>x.setAttribute('aria-pressed',x===b)));
+let kids=1;$('#kMinus').onclick=()=>{kids=Math.max(1,kids-1);$('#kN').textContent=kids};$('#kPlus').onclick=()=>{kids=Math.min(4,kids+1);$('#kN').textContent=kids};
+$$('#allg button').forEach(b=>b.onclick=()=>{const none=b.textContent==='nav';if(none)$$('#allg button').forEach(x=>x.setAttribute('aria-pressed',x===b));else{$$('#allg button').forEach(x=>{if(x.textContent==='nav')x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')}});
+let sheetY=null;$('#sheet').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;sheetY=e.clientY});
+$('#sheet').addEventListener('pointermove',e=>{if(sheetY!==null&&e.clientY-sheetY>60){sheetY=null;closeSheet()}});
+$('#sheet').addEventListener('pointerup',()=>sheetY=null);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetOpen)closeSheet()});
+let yes=8,wait=3,alg=1;
+$('#send').onclick=()=>{const v=$('#opts button[aria-pressed=true]').dataset.v;const al=$$('#allg button[aria-pressed=true]').map(b=>b.textContent).filter(x=>x!=='nav');
+  closeSheet();if(v==='Nāksim'){yes+=kids;burst('★',$('#partyBtn'),'#ffb547')}wait=Math.max(0,wait-1);alg+=al.length;$('#hYes').textContent=yes;$('#hWait').textContent=wait;$('#hAlg').textContent=alg;
+  feed(`<b>Liepiņi</b>: ${v.toLowerCase()}, ${kids} ${kids>1?'bērni':'bērns'}${al.length?' · '+al.join(', '):''}`);toast('Atbilde nosūtīta. Paskaties saimnieka telefonā →');};
+// mini countdown
+const party=new Date();party.setDate(party.getDate()+12);party.setHours(15,0,0,0);
+function parts(){const d=Math.max(0,party-new Date());return [Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60]}
+$('#cdMini').innerHTML=['d.','st.','min.'].map(l=>`<div><b>0</b><small>${l}</small></div>`).join('');
+const flipB=$$('#flip b'),miniB=$$('#cdMini b');
+function tick(){const p=parts();p.forEach((v,i)=>{const s=String(v).padStart(2,'0');if(flipB[i].textContent!==s){flipB[i].textContent=s;flipB[i].classList.remove('tick');void flipB[i].offsetWidth;flipB[i].classList.add('tick')}if(miniB[i])miniB[i].textContent=v})}
+tick();setInterval(tick,1000);
+
+/* RING (3 phones) */
+let role=0;const phones=$$('.phone');
+function layout(){const w=innerWidth<560?150:210;phones.forEach((p,i)=>{let o=((i-role)%3+3)%3;if(o===2)o=-1;
+  p.style.transform=`translateX(${o*w}px) translateZ(${o===0?0:-260}px) rotateY(${o*-28}deg)`;p.style.zIndex=o===0?3:1;p.classList.toggle('side',o!==0);p.setAttribute('aria-hidden',o!==0);p.inert=o!==0})}
+function setRole(r){role=(r+3)%3;layout();$$('.roles button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===role))}
+$$('.roles button').forEach(b=>b.onclick=()=>setRole(+b.dataset.r));
+$('#rPrev').onclick=()=>setRole(role-1);$('#rNext').onclick=()=>setRole(role+1);
+phones.forEach((p,i)=>p.addEventListener('click',()=>{if(i!==role)setRole(i)}));
+let dx=null;$('#stage').addEventListener('pointerdown',e=>{if(e.target.closest('.phone[data-i="0"]')&&role===0)return;dx=e.clientX});
+$('#stage').addEventListener('pointerup',e=>{if(dx===null)return;const d=e.clientX-dx;dx=null;if(Math.abs(d)>50)setRole(role+(d<0?1:-1))});
+addEventListener('resize',layout);layout();
+const COLS=['#ff4d8d','#ffb547','#1fbfb8','#7b5cff','#ff8fb6','#4ad4c6','#ffd27a','#a48bff'];
+function drawWall(n){$('#wallMini').innerHTML=Array.from({length:Math.max(6,n)},(_,i)=>`<i class="${i%3===0?'t':''}" style="--c:${COLS[i%8]}"></i>`).join('')}
+drawWall(6);
+
+/* COMPARE SLIDER */
+const cmp=$('#compare');let x=50;
+function setX(v){x=Math.max(4,Math.min(96,v));cmp.style.setProperty('--x',x+'%');$('#hBtn').setAttribute('aria-valuenow',Math.round(x))}
+let drag=false;cmp.addEventListener('pointerdown',e=>{drag=true;cmp.setPointerCapture(e.pointerId);const r=cmp.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)});
+cmp.addEventListener('pointermove',e=>{if(!drag)return;const r=cmp.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)});
+cmp.addEventListener('pointerup',()=>drag=false);cmp.addEventListener('pointercancel',()=>drag=false);
+$('#hBtn').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();setX(x-5)}if(e.key==='ArrowRight'){e.preventDefault();setX(x+5)}});
+setX(50);
+
+/* PHOTO QUEUE */
+const PH=[['Elza pūš svecītes','#ff4d8d'],['Kosmosa misija','#7b5cff'],['Roberts ar raķeti','#1fbfb8'],['Grupas bilde','#ffb547'],['Torte tuvplānā','#ff8fb6'],['Markuss un balons','#4ad4c6']];
+const q=$('#queue');let ok=0,no=0;
+PH.slice().reverse().forEach(([t,c],i)=>{const d=document.createElement('div');d.className='ph';d.style.setProperty('--c',c);const n=PH.length-1-i;d.style.transform=`translateY(${n*8}px) scale(${1-n*.04}) rotate(${(n%2?1:-1)*n*1.5}deg)`;d.innerHTML=`<span>${t} · no Bērziņiem</span>`;q.appendChild(d)});
+q.insertAdjacentHTML('beforeend','<div class="qbtns"><button class="no" type="button" id="qNo" aria-label="Paslēpt (X)">✕</button><button class="yes" type="button" id="qYes" aria-label="Apstiprināt (A)">✓</button></div>');
+function cnt(){const left=q.querySelectorAll('.ph:not(.out-l):not(.out-r)').length;$('#cOk').textContent=ok;$('#cNo').textContent=no;$('#cLeft').textContent=left;return left}
+function decide(yes){const cards=[...q.querySelectorAll('.ph:not(.out-l):not(.out-r)')];const top=cards[cards.length-1];if(!top){toast('Rinda tukša. Visas bildes izskatītas!');return}
+  top.style.transform='';top.classList.add(yes?'out-r':'out-l');yes?ok++:no++;
+  cards.slice(0,-1).reverse().forEach((c,n)=>c.style.transform=`translateY(${n*8}px) scale(${1-n*.04}) rotate(${(n%2?1:-1)*n*1.5}deg)`);
+  if(yes){drawWall(6+ok);feed('<b>Foto</b> pievienots sienai')}if(cnt()===0)toast(`Gatavs: ${ok} uz sienas, ${no} paslēptas`)}
+$('#qYes').onclick=()=>decide(true);$('#qNo').onclick=()=>decide(false);
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)||sheetOpen)return;if(e.key==='a'||e.key==='A')decide(true);if(e.key==='x'||e.key==='X')decide(false)});
+cnt();
+$('#ctaGo').onclick=e=>{burst('★',e.currentTarget.closest('.countdown').querySelector('.k'),'#ffb547');toast('Sākam! Pirmais solis: kam ir ballīte?')};
+})();
+</script>
+</body>
+</html>

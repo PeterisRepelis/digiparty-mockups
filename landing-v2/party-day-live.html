@@ -1,0 +1,1445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Party Day Live</title>
+<meta name="description" content="Digi.party: run your kid's birthday party from your phone while guest parents follow along on theirs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&family=Figtree:wght@400..800&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --ink:#1b1340; --ink-2:#251b55; --ink-3:#352a70; --ink-soft:#5c5489;
+  --balloon:#ff4d8d; --balloon-t:#ffe1ec;
+  --sherbet:#ffb547; --sherbet-t:#fff0d6;
+  --pool:#1fbfb8; --pool-t:#d7f5f3; --pool-d:#11847f;
+  --grape:#6d4aff; --grape-t:#e9e3ff;
+  --paper:#f6f3ff; --line:#e3dcf7; --card:#ffffff;
+  --muted:#6a6391;
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --body:"Figtree", system-ui, sans-serif;
+  --mono:"DM Mono", ui-monospace, monospace;
+  --sp-shell: cubic-bezier(.2,.9,.25,1.05); --sp-shell-ms: 800ms;
+  --sp-content: cubic-bezier(.2,.9,.25,1.1); --sp-content-ms: 800ms;
+  --sp-phone: cubic-bezier(.2,.9,.3,1.05); --sp-phone-ms: 900ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;overflow-x:hidden}
+img,svg{display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--grape);outline-offset:3px;border-radius:10px}
+.on-ink :focus-visible{outline-color:var(--sherbet)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);letter-spacing:.02em}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--grape);font-weight:500}
+h1,h2,h3{font-family:var(--display);font-stretch:80%;letter-spacing:-.035em;line-height:.95;margin:0;font-weight:750}
+h2{font-size:clamp(38px,5.2vw,68px)}
+.lede{font-size:19px;color:var(--ink-soft);max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:14px 22px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s var(--ease-out),box-shadow .2s,background .2s}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 8px 24px -10px rgba(27,19,64,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(27,19,64,.7)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-pink{background:var(--balloon);color:#fff}
+.btn svg{width:18px;height:18px}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:60;background:rgba(246,243,255,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(27,19,64,.06)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none;font-stretch:85%}
+.logo-mark{width:26px;height:26px;border-radius:50% 50% 50% 8px;background:conic-gradient(from 200deg,var(--balloon),var(--sherbet),var(--pool),var(--grape),var(--balloon));transform:rotate(-12deg)}
+.logo b{color:var(--balloon)}
+.nav{display:flex;gap:26px;font-size:15px;font-weight:600}
+.nav a{text-decoration:none;color:var(--ink-soft)}
+.nav a:hover{color:var(--ink)}
+.head-cta{padding:10px 18px;font-size:15px}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 40px}
+.hero-intro{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end;margin-bottom:32px}
+.hero h1{font-size:clamp(46px,7vw,98px)}
+.hero h1 em{font-style:normal;color:var(--balloon)}
+.hero h1 .u{background:linear-gradient(transparent 62%,var(--sherbet) 62%,var(--sherbet) 90%,transparent 90%)}
+.hero-side p{margin:0 0 20px;font-size:18px;color:var(--ink-soft)}
+.hero-side .row{display:flex;gap:12px;flex-wrap:wrap}
+
+.stage{position:relative;background:var(--ink);border-radius:36px;padding:44px 40px 26px;color:#fff;overflow:hidden;isolation:isolate;
+  display:grid;grid-template-columns:300px minmax(0,1fr) 300px;grid-template-areas:"host info guest" "slider slider slider";gap:28px 44px;align-items:start}
+.stage::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(600px 380px at 12% 20%,rgba(109,74,255,.45),transparent 60%),
+  radial-gradient(520px 340px at 92% 30%,rgba(31,191,184,.28),transparent 62%),
+  radial-gradient(500px 300px at 50% 105%,rgba(255,77,141,.28),transparent 60%),
+  radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/22px 22px}
+.switch{grid-area:switch;display:none}
+.phone-wrap.host{grid-area:host}
+.phone-wrap.guest{grid-area:guest}
+.phone-label{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:14px}
+.phone-label i{width:8px;height:8px;border-radius:50%;background:var(--balloon)}
+.phone-wrap.guest .phone-label i{background:var(--pool)}
+
+/* phone chassis (ported from 21st #23322) */
+.phone{position:relative;width:300px;height:612px;margin:0 auto;border-radius:46px;background:#171717;padding:10px;
+  box-shadow:0 0 0 1.5px #3a3a3a inset,0 40px 80px -30px rgba(0,0,0,.75),0 18px 40px -20px rgba(109,74,255,.5);
+  transition:transform .25s var(--ease-out);animation:phoneIn var(--sp-phone-ms) var(--sp-phone) both}
+.phone-wrap.host .phone{--tilt:perspective(1600px) rotateY(9deg) rotate(1.6deg)}
+.phone-wrap.guest .phone{--tilt:perspective(1600px) rotateY(-9deg) rotate(-1.6deg);animation-delay:.12s}
+.phone{transform:var(--tilt)}
+.phone:hover{transform:var(--tilt) translateY(-6px) rotate(.5deg)}
+@keyframes phoneIn{from{opacity:0;transform:var(--tilt) translateY(35px) scale(.94) rotate(-1.5deg)}to{opacity:1;transform:var(--tilt)}}
+.phone .btn-side{position:absolute;width:2.5px;background:#404040}
+.phone .bs1{left:-3px;top:96px;height:32px;border-radius:2px 0 0 2px}
+.phone .bs2{left:-3px;top:144px;height:40px;border-radius:2px 0 0 2px}
+.phone .bs3{left:-3px;top:192px;height:40px;border-radius:2px 0 0 2px}
+.phone .bs4{right:-3px;top:128px;height:56px;border-radius:0 2px 2px 0}
+.screen{position:relative;height:100%;border-radius:36px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-size:12px;line-height:1.35}
+.guest .screen{background:#f3fbfa}
+.status{position:relative;z-index:5;flex:none;height:40px;display:flex;align-items:center;justify-content:space-between;padding:6px 22px 0 26px;font-size:12.5px;font-weight:700;letter-spacing:-.01em}
+.status .icons{display:flex;gap:5px;align-items:center}
+.status svg{width:14px;height:12px}
+.status svg.bat{width:20px}
+.home-ind{flex:none;height:18px;display:flex;justify-content:center;align-items:center}
+.home-ind span{width:96px;height:4px;border-radius:4px;background:rgba(27,19,64,.35)}
+.app{flex:1;min-height:0;display:flex;flex-direction:column}
+.scroll{overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.scroll::-webkit-scrollbar{display:none}
+
+/* dynamic island (ported from 21st #27701) */
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);z-index:40;display:flex;justify-content:center;pointer-events:none;width:270px}
+.isl-shell{pointer-events:auto;position:relative;display:inline-flex;align-items:flex-start;justify-content:center;overflow:hidden;border:0;padding:0;margin:0;
+  background:#000;color:#fff;border-radius:32px;width:104px;height:28px;box-shadow:0 10px 30px -8px rgba(0,0,0,.55);
+  transition:width var(--sp-shell-ms) var(--sp-shell),height var(--sp-shell-ms) var(--sp-shell);text-align:left}
+.isl-shell.no-anim{transition:none}
+.isl-sizer{width:max-content;position:relative;display:block}
+.slot{display:flex;align-items:center;justify-content:center;transform-origin:top center}
+.slot.in{animation:slotIn var(--sp-content-ms) var(--sp-content) both}
+.slot.out{position:absolute;top:0;left:50%;margin-left:0;animation:slotOut 80ms var(--ease-out) forwards;pointer-events:none}
+@keyframes slotIn{from{opacity:0;transform:translateY(-8px) scale(.9);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes slotOut{from{opacity:1;transform:translateX(-50%)}to{opacity:0;transform:translateX(-50%) translateY(-6px) scale(.9)}}
+.isl-compact{min-width:104px;min-height:28px;padding:0 11px;gap:8px;justify-content:space-between;font-family:var(--mono);font-size:10.5px;font-weight:500}
+.isl-compact .lead{display:flex;align-items:center;gap:5px}
+.isl-compact .sp{width:34px}
+.isl-compact svg{width:13px;height:13px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--balloon);box-shadow:0 0 0 0 rgba(255,77,141,.6);animation:pulse 1.6s infinite}
+.live-dot.pool{background:var(--pool);box-shadow:0 0 0 0 rgba(31,191,184,.6)}
+@keyframes pulse{70%{box-shadow:0 0 0 6px rgba(255,77,141,0)}100%{box-shadow:0 0 0 0 rgba(255,77,141,0)}}
+.isl-view{padding:11px 14px 12px;gap:11px;width:246px;justify-content:flex-start}
+.isl-ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.isl-ic svg{width:17px;height:17px}
+.isl-txt{min-width:0;flex:1;line-height:1.2}
+.isl-txt small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.isl-txt b{display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.isl-txt span{display:block;font-size:11px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.isl-big{font-family:var(--mono);font-size:20px;font-weight:500;letter-spacing:-.02em}
+.isl-pill{flex:none;font-size:11px;font-weight:700;border-radius:999px;padding:6px 10px;background:rgba(255,255,255,.16)}
+.isl-bar{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.18);margin-top:6px;overflow:hidden}
+.isl-bar i{display:block;height:100%;background:var(--sherbet);border-radius:4px}
+.isl-thumb{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center}
+.isl-thumb svg{width:20px;height:20px;color:#fff}
+.ring{flex:none;width:36px;height:36px}
+
+/* host app */
+.app-head{padding:4px 16px 10px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.app-head h4{margin:0;font-family:var(--display);font-stretch:85%;font-size:21px;letter-spacing:-.03em;line-height:1}
+.app-head p{margin:2px 0 0;color:var(--muted);font-size:11px}
+.live-tag{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;background:var(--balloon);color:#fff;border-radius:999px;padding:3px 8px;font-weight:500}
+.live-tag i{width:5px;height:5px;border-radius:50%;background:#fff}
+.now-card{margin:0 12px;background:var(--ink);color:#fff;border-radius:18px;padding:12px 13px;position:relative;overflow:hidden}
+.now-card::after{content:"";position:absolute;right:-30px;top:-30px;width:100px;height:100px;border-radius:50%;background:radial-gradient(var(--grape),transparent 70%);opacity:.6}
+.now-top{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.now-ic{width:34px;height:34px;border-radius:11px;background:var(--sherbet);color:var(--ink);display:grid;place-items:center;flex:none}
+.now-ic svg{width:18px;height:18px}
+.now-top small{font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;opacity:.6;display:block}
+.now-top b{font-size:15px;display:block;line-height:1.15}
+.now-time{margin-left:auto;font-family:var(--mono);font-size:10px;opacity:.7;text-align:right}
+.prog{position:relative;z-index:1;height:5px;border-radius:5px;background:rgba(255,255,255,.15);margin:10px 0 7px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--sherbet),var(--balloon));border-radius:5px;width:0}
+.now-next{position:relative;z-index:1;font-size:10.5px;opacity:.75}
+.tabs{display:flex;margin:12px 12px 8px;background:rgba(27,19,64,.07);border-radius:12px;padding:3px;position:relative}
+.tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:7px 4px;font-size:11.5px;font-weight:700;color:var(--muted);position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:5px;transition:color .2s}
+.tabs button[aria-selected="true"]{color:var(--ink)}
+.tabs .ind{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:#fff;border-radius:9px;box-shadow:0 2px 6px rgba(27,19,64,.12);transition:transform .45s var(--sp-content)}
+.tabs.photos .ind{transform:translateX(100%)}
+.badge{min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--balloon);color:#fff;font-size:9.5px;display:inline-grid;place-items:center;font-family:var(--mono)}
+.badge.zero{background:rgba(27,19,64,.15);color:var(--muted)}
+.pane{flex:1;min-height:0;padding:0 12px 6px}
+.pane[hidden]{display:none}
+.door-row{width:100%;display:flex;align-items:center;gap:9px;border:0;background:#fff;border-radius:12px;padding:7px 8px;margin-bottom:5px;text-align:left;box-shadow:0 1px 0 rgba(27,19,64,.05);transition:background .25s}
+.door-row:hover{background:#fdfcff}
+.av{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:11px;color:#fff}
+.door-row .who{flex:1;min-width:0;line-height:1.2}
+.door-row .who b{display:block;font-size:12px}
+.door-row .who span{display:block;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag-al{color:#b5305f!important;font-weight:600}
+.st{flex:none;font-family:var(--mono);font-size:9.5px;border-radius:999px;padding:4px 8px;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--muted);display:flex;gap:4px;align-items:center;transition:background .3s,color .3s,box-shadow .3s}
+.st svg{width:11px;height:11px}
+.door-row.in .st{background:var(--pool);color:#fff;box-shadow:none}
+.door-row.out .st{background:rgba(27,19,64,.08);color:var(--ink-soft);box-shadow:none}
+.door-row.flash{animation:rowFlash .9s var(--ease-out)}
+@keyframes rowFlash{0%{background:var(--pool-t)}100%{background:#fff}}
+.door-hint{font-size:10px;color:var(--muted);text-align:center;margin:2px 0 6px}
+.q-item{display:flex;gap:9px;align-items:center;background:#fff;border-radius:14px;padding:7px;margin-bottom:6px;animation:qIn .5s var(--sp-content) both}
+@keyframes qIn{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.thumb{flex:none;width:48px;height:48px;border-radius:10px;display:grid;place-items:center;position:relative;overflow:hidden}
+.thumb svg{width:24px;height:24px;color:#fff;position:relative}
+.thumb::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.45),transparent 50%)}
+.q-item .meta{flex:1;min-width:0;line-height:1.2}
+.q-item .meta b{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-item .meta span{font-size:10px;color:var(--muted)}
+.q-act{display:flex;gap:4px;flex:none}
+.q-act button{border:0;border-radius:9px;padding:6px 7px;font-size:10.5px;font-weight:700}
+.q-act .ok{background:var(--pool);color:#fff}
+.q-act .hide{background:rgba(27,19,64,.08);color:var(--ink-soft)}
+.sub-h{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:10px 2px 6px}
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.mini-grid .thumb{width:auto;height:auto;aspect-ratio:1}
+.mini-grid .thumb svg{width:18px;height:18px}
+.empty{font-size:11px;color:var(--muted);text-align:center;padding:14px 6px;background:rgba(255,255,255,.6);border-radius:12px;border:1.5px dashed var(--line)}
+
+/* guest app */
+.g-head{padding:4px 16px 10px}
+.g-head small{font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--pool-d)}
+.g-head h4{margin:2px 0 0;font-family:var(--display);font-stretch:85%;font-size:21px;letter-spacing:-.03em;line-height:1}
+.kid-card{margin:0 12px;border-radius:18px;padding:12px 13px;background:#fff;box-shadow:0 1px 0 rgba(27,19,64,.06),0 10px 24px -16px rgba(17,132,127,.6);position:relative;overflow:hidden;transition:background .4s}
+.kid-card .k-top{display:flex;align-items:center;gap:10px}
+.kid-card .avs{display:flex}
+.kid-card .avs .av{width:30px;height:30px;font-size:12px;border:2px solid #fff}
+.kid-card .avs .av+.av{margin-left:-9px}
+.kid-card b{display:block;font-size:14px;line-height:1.15}
+.kid-card .k-sub{font-size:10.5px;color:var(--muted)}
+.k-check{margin-left:auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(27,19,64,.07);color:var(--muted);flex:none;transition:background .3s,color .3s,transform .5s var(--sp-content)}
+.k-check svg{width:16px;height:16px}
+.kid-card.in .k-check{background:var(--pool);color:#fff;transform:scale(1.08)}
+.kid-card.out .k-check{background:var(--grape);color:#fff}
+.k-rows{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.k-rows div{background:var(--paper);border-radius:10px;padding:6px 8px}
+.guest .k-rows div{background:#eef9f8}
+.k-rows small{display:block;font-family:var(--mono);font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.k-rows span{font-size:11.5px;font-weight:700}
+.g-sec{padding:0 12px}
+.g-sec .sub-h{margin-top:12px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:11px;font-size:11.5px;transition:background .3s,opacity .3s}
+.tl li .tm{font-family:var(--mono);font-size:10px;color:var(--muted);width:34px;flex:none}
+.tl li .ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#fff;flex:none;color:var(--ink-soft)}
+.tl li .ic svg{width:14px;height:14px}
+.tl li .nm{flex:1;font-weight:600}
+.tl li.past{opacity:.45}
+.tl li.cur{background:var(--ink);color:#fff}
+.tl li.cur .tm{color:rgba(255,255,255,.7)}
+.tl li.cur .ic{background:var(--sherbet);color:var(--ink)}
+.now-pill{font-family:var(--mono);font-size:9px;background:var(--balloon);color:#fff;border-radius:999px;padding:2px 6px}
+.up-btn{width:100%;border:0;border-radius:12px;padding:9px;background:var(--pool);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:8px;transition:transform .2s}
+.up-btn:active{transform:scale(.97)}
+.up-btn svg{width:15px;height:15px}
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding-bottom:10px}
+.g-grid .thumb{width:auto;height:auto;aspect-ratio:1;border-radius:11px}
+.g-grid .thumb .lbl{position:absolute;left:4px;right:4px;bottom:4px;z-index:2;font-size:8.5px;font-family:var(--mono);background:rgba(27,19,64,.72);color:#fff;border-radius:6px;padding:2px 4px;text-align:center}
+.g-grid .thumb.pending svg,.g-grid .thumb.hidden svg{opacity:.55}
+.g-grid .thumb.hidden{filter:grayscale(1)}
+
+/* info column */
+.info{grid-area:info;min-width:0;padding-top:30px}
+.clock-l{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);display:flex;justify-content:space-between;gap:10px}
+.clock{font-family:var(--display);font-stretch:78%;font-weight:700;font-size:clamp(76px,8vw,112px);letter-spacing:-.04em;line-height:1;margin:6px 0 4px;color:#fff}
+.now-line{font-size:16px;color:rgba(255,255,255,.8);min-height:24px;margin-bottom:22px}
+.now-line b{color:var(--sherbet)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:12px 14px}
+.stat small{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.stat small i{width:7px;height:7px;border-radius:50%}
+.stat .v{font-family:var(--display);font-stretch:80%;font-weight:700;font-size:34px;letter-spacing:-.03em;line-height:1.05;margin-top:4px}
+/* animated digits (ported from 21st #20071) */
+.digits{display:inline-flex;align-items:center;font-variant-numeric:tabular-nums;gap:1px}
+.dc{position:relative;display:inline-grid;place-items:center}
+.dc>span{grid-area:1/1;will-change:transform,filter,opacity}
+
+/* notification stack (ported from 21st #39534) */
+.nstack{max-width:420px}
+.ns-head{display:flex;align-items:center;justify-content:space-between;height:28px;margin-bottom:10px;padding:0 2px}
+.ns-head p{margin:0;font-weight:700;font-size:14px}
+.ns-head p span{margin-left:6px;color:rgba(255,255,255,.5);font-family:var(--mono);font-weight:400}
+.ns-toggle{border:0;background:transparent;color:rgba(255,255,255,.7);font-size:13px;padding:4px 8px;border-radius:8px}
+.ns-toggle:hover{background:rgba(255,255,255,.08);color:#fff}
+.ns-list{position:relative;list-style:none;margin:0;padding:0;transition:height .3s var(--ease-out);outline:none}
+.ns-list>li{position:absolute;left:0;right:0;top:0;transform-origin:top center;transition:transform .3s var(--ease-out),opacity .3s var(--ease-out)}
+.ns-swipe{touch-action:pan-y}
+.ns-card{position:relative;display:flex;gap:11px;background:#fff;color:var(--ink);border-radius:18px;padding:11px 13px;box-shadow:0 10px 30px -14px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none;outline:none}
+.ns-card:focus-visible{box-shadow:0 0 0 3px var(--sherbet)}
+.ns-in{display:flex;gap:11px;flex:1;min-width:0;transition:opacity .2s}
+.ns-card.muted .ns-in{opacity:0}
+.ns-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.ns-ic svg{width:17px;height:17px}
+.ns-tx{flex:1;min-width:0}
+.ns-tx .r1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ns-tx b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ns-tx time{font-family:var(--mono);font-size:11px;color:#9a94b8;flex:none}
+.ns-tx p{margin:1px 0 0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ns-x{position:absolute;top:-8px;left:-8px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);display:grid;place-items:center;opacity:0;transition:opacity .15s;padding:0}
+.ns-x svg{width:12px;height:12px}
+.ns-card:hover .ns-x,.ns-x:focus-visible{opacity:1}
+.ns-card.muted .ns-x{display:none}
+.ns-empty{font-size:14px;color:rgba(255,255,255,.55);text-align:center;padding:18px 0;border:1.5px dashed rgba(255,255,255,.15);border-radius:18px}
+.ns-hint{font-size:12px;color:rgba(255,255,255,.45);margin-top:12px}
+
+/* slider */
+.slider{grid-area:slider;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:16px 20px 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;margin-top:6px}
+.play{width:52px;height:52px;border-radius:50%;border:0;background:var(--balloon);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(255,77,141,.9);transition:transform .2s var(--ease-out)}
+.play:hover{transform:scale(1.06)}
+.play svg{width:20px;height:20px}
+.track-wrap{position:relative;padding:24px 0 26px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.track{position:relative;height:10px;border-radius:10px;background:rgba(255,255,255,.1);display:flex;overflow:hidden}
+.track .seg{height:100%;border-right:2px solid var(--ink)}
+.fill{position:absolute;left:0;top:24px;height:10px;border-radius:10px 0 0 10px;background:linear-gradient(90deg,rgba(255,181,71,.0),rgba(255,181,71,.55));pointer-events:none}
+.thumb-btn{position:absolute;top:29px;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px rgba(255,77,141,.45),0 6px 14px rgba(0,0,0,.4);padding:0;touch-action:none}
+.thumb-btn:focus-visible{outline:3px solid var(--sherbet);outline-offset:4px;border-radius:50%}
+.tip{position:absolute;top:-4px;transform:translateX(-50%);font-family:var(--mono);font-size:11.5px;background:#fff;color:var(--ink);padding:2px 8px;border-radius:8px;white-space:nowrap;pointer-events:none;font-weight:500}
+.marks{position:absolute;left:0;right:0;top:40px;height:20px;pointer-events:none}
+.marks span{position:absolute;transform:translateX(-50%);font-size:11.5px;color:rgba(255,255,255,.55);white-space:nowrap;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.marks span em{font-style:normal;font-family:var(--mono);font-size:10px;color:rgba(255,255,255,.35)}
+.marks span.on{color:#fff}
+.marks .edge-l{transform:none}.marks .edge-r{transform:translateX(-100%);align-items:flex-end}
+.jumps{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.jumps .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-right:4px}
+.chip{border:0;border-radius:999px;padding:7px 13px;background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:600;transition:background .2s}
+.chip:hover{background:rgba(255,255,255,.16)}
+.chip.reset{margin-left:auto;background:transparent;color:rgba(255,255,255,.6)}
+
+/* mobile switch */
+.seg-sw{position:relative;display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:4px;max-width:340px;margin:0 auto}
+.seg-sw button{flex:1;position:relative;z-index:1;border:0;background:transparent;color:rgba(255,255,255,.7);font-weight:700;font-size:14px;padding:9px 10px;border-radius:999px;transition:color .25s;display:flex;align-items:center;justify-content:center;gap:7px}
+.seg-sw button i{width:7px;height:7px;border-radius:50%;background:var(--balloon)}
+.seg-sw button+button i{background:var(--pool)}
+.seg-sw button[aria-pressed="true"]{color:var(--ink)}
+.seg-sw .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:#fff;border-radius:999px;transition:transform .5s var(--sp-content)}
+.stage.show-guest .seg-sw .ind{transform:translateX(100%)}
+
+/* ---------- sections ---------- */
+section.block{padding:110px 0 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.sec-head .eyebrow{margin-bottom:14px}
+.sec-head p{margin:0;color:var(--ink-soft);font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:#fff;border-radius:28px;padding:26px;position:relative;overflow:hidden;box-shadow:0 1px 0 rgba(27,19,64,.05)}
+.step .n{font-family:var(--display);font-stretch:75%;font-weight:800;font-size:84px;line-height:.8;letter-spacing:-.05em;color:var(--grape-t)}
+.step h3{font-size:30px;margin:18px 0 10px}
+.step p{margin:0;color:var(--ink-soft);font-size:16px}
+.step .when{position:absolute;top:26px;right:26px;font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:999px;background:var(--paper)}
+.step:nth-child(1) .n{color:var(--balloon-t)}
+.step:nth-child(2) .n{color:var(--pool-t)}
+.step:nth-child(3) .n{color:var(--sherbet-t)}
+.step ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:7px}
+.step li{display:flex;gap:8px;font-size:14.5px;align-items:flex-start}
+.step li svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--pool-d)}
+
+/* wallet */
+.wallet-sec{display:grid;grid-template-columns:1fr 440px;gap:60px;align-items:center}
+.wallet-copy p{color:var(--ink-soft);font-size:18px}
+.wallet-copy ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.wallet-copy li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.wallet-copy li b{display:block}
+.wallet-copy li .dot{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#fff;color:var(--grape)}
+.wallet-copy li .dot svg{width:16px;height:16px}
+.wallet-box{background:var(--ink);border-radius:36px;padding:34px 30px 26px;position:relative;overflow:hidden;color:#fff}
+.wallet-box::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 260px at 80% 0%,rgba(255,77,141,.35),transparent 60%),radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.5px) 0 0/22px 22px;pointer-events:none}
+.w-head{position:relative;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.w-head p{margin:0;font-weight:700}
+.w-head p span{font-family:var(--mono);font-weight:400;color:rgba(255,255,255,.5);margin-left:6px}
+.w-list{position:relative;list-style:none;margin:0;padding:0;transition:height .35s var(--ease-out)}
+.w-list>li{position:absolute;left:0;right:0;top:0;transform-origin:top center;transition:transform .45s var(--ease-out),opacity .3s}
+.w-swipe{touch-action:pan-y}
+.pass{position:relative;border-radius:22px;padding:16px 18px 18px;color:#fff;min-height:236px;box-shadow:0 -1px 0 rgba(255,255,255,.25) inset,0 18px 40px -18px rgba(0,0,0,.8);user-select:none;-webkit-user-select:none;cursor:grab;outline:none;overflow:hidden}
+.pass:focus-visible{box-shadow:0 0 0 3px var(--sherbet)}
+.pass::after{content:"";position:absolute;inset:0;background:radial-gradient(260px 120px at 85% -10%,rgba(255,255,255,.35),transparent 60%);pointer-events:none}
+.pass .p-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;height:28px}
+.pass .p-top b{font-family:var(--display);font-stretch:85%;font-size:17px;letter-spacing:-.02em;text-transform:none}
+.pass .p-body{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
+.pass .p-name{font-family:var(--display);font-stretch:78%;font-weight:750;font-size:34px;letter-spacing:-.035em;line-height:.95}
+.pass .p-sub{font-size:13px;opacity:.85;margin-top:6px}
+.pass .qr{flex:none;width:84px;height:84px;background:#fff;border-radius:12px;padding:6px}
+.pass .qr svg{width:100%;height:100%}
+.pass .p-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;position:relative;z-index:1}
+.pass .p-fields small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;opacity:.7}
+.pass .p-fields span{font-weight:700;font-size:13.5px}
+.pass.muted .p-body,.pass.muted .p-fields{opacity:0;transition:opacity .2s}
+.pass .p-body,.pass .p-fields{transition:opacity .25s}
+.w-ctrl{position:relative;display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.w-ctrl .chip{background:rgba(255,255,255,.1)}
+.w-tip{position:relative;font-size:13px;color:rgba(255,255,255,.5);margin:12px 0 0}
+
+/* pick-up */
+.pu{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.pu-card{background:#fff;border-radius:30px;padding:28px}
+.pu-card h3{font-size:28px;margin-bottom:6px}
+.pu-card>p{margin:0 0 20px;color:var(--ink-soft);font-size:15px}
+.fld{margin-bottom:18px}
+.fld>span{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:0;border-radius:999px;padding:9px 15px;background:var(--paper);font-weight:600;font-size:14.5px;box-shadow:inset 0 0 0 1.5px var(--line);transition:background .2s,color .2s,box-shadow .2s}
+.opt[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.txt{width:100%;margin-top:10px;border:0;border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+.txt:focus{outline:none;box-shadow:inset 0 0 0 2px var(--grape)}
+.tog{display:flex;align-items:center;gap:12px;border:0;background:transparent;padding:0;font-size:15px;font-weight:600;text-align:left}
+.tog .sw{width:46px;height:28px;border-radius:999px;background:var(--line);position:relative;transition:background .25s;flex:none}
+.tog .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .35s var(--sp-content)}
+.tog[aria-checked="true"] .sw{background:var(--pool)}
+.tog[aria-checked="true"] .sw::after{transform:translateX(18px)}
+.door-view{background:var(--ink);color:#fff;border-radius:30px;padding:28px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.door-view::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 260px at 100% 100%,rgba(31,191,184,.35),transparent 60%);pointer-events:none}
+.door-view .eyebrow{color:var(--sherbet)}
+.dv-card{position:relative;background:#fff;color:var(--ink);border-radius:24px;padding:20px;margin-top:18px}
+.dv-row{display:flex;align-items:center;gap:12px}
+.dv-row .avs{display:flex}
+.dv-row .av{width:40px;height:40px;font-size:15px;border:3px solid #fff}
+.dv-row .av+.av{margin-left:-12px}
+.dv-row b{font-size:18px;display:block}
+.dv-row span{color:var(--muted);font-size:14px}
+.dv-time{font-family:var(--display);font-stretch:78%;font-weight:700;font-size:64px;letter-spacing:-.04em;line-height:1;margin:16px 0 4px}
+.dv-by{font-size:16px}
+.dv-by b{color:var(--grape)}
+.dv-note{margin-top:14px;font-size:14px;padding:10px 12px;border-radius:14px;background:var(--paper);display:flex;gap:8px;align-items:center}
+.dv-note svg{width:16px;height:16px;flex:none}
+.dv-note.late{background:var(--sherbet-t)}
+.dv-actions{position:relative;margin-top:auto;padding-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.dv-actions .chip{background:rgba(255,255,255,.1)}
+
+/* privacy */
+.priv{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.priv-copy p{color:var(--ink-soft);font-size:18px}
+.priv-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0}
+.browser{background:#fff;border-radius:22px;box-shadow:0 30px 60px -30px rgba(27,19,64,.4);overflow:hidden}
+.b-bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#efeaff}
+.b-dots{display:flex;gap:5px}.b-dots i{width:10px;height:10px;border-radius:50%;background:#d4ccef}
+.b-url{flex:1;min-width:0;font-family:var(--mono);font-size:12.5px;background:#fff;border-radius:9px;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-soft)}
+.b-body{padding:26px;min-height:300px;position:relative}
+.b-view{animation:fadeUp .45s var(--sp-content) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+.pp-h{font-family:var(--display);font-stretch:80%;font-weight:750;font-size:40px;letter-spacing:-.035em;line-height:1}
+.pp-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.pp-meta span{font-size:13.5px;background:var(--paper);border-radius:999px;padding:5px 11px}
+.pp-meta span.blur{filter:blur(5px);user-select:none}
+.pp-photos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pp-photos .thumb{width:auto;height:auto;aspect-ratio:1;border-radius:14px}
+.pp-lock{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:14px;color:var(--ink-soft)}
+.pp-lock svg{width:18px;height:18px;color:var(--grape)}
+.serp{font-family:var(--body)}
+.serp .q{font-family:var(--mono);font-size:13px;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;margin-bottom:22px}
+.serp .r{padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink-soft)}
+.serp .r b{display:block;color:#3b2fb8;font-size:16px;font-weight:600}
+
+/* cta + footer */
+.cta{margin:120px 0 0;background:var(--balloon);color:#fff;border-radius:40px;padding:64px 56px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;right:-80px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(var(--sherbet),transparent 65%);opacity:.7}
+.cta h2{position:relative;font-size:clamp(40px,5.6vw,76px)}
+.cta p{position:relative;margin:0 0 20px;font-size:18px;opacity:.95}
+.cta .price{position:relative;font-family:var(--mono);font-size:14px;background:rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;display:inline-block;margin-bottom:18px}
+.cta .btn-primary{position:relative}
+footer{padding:56px 0 48px;color:var(--ink-soft);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .stage{grid-template-columns:300px minmax(0,1fr) 300px;gap:24px 26px;padding:40px 26px 22px}
+  .clock{font-size:76px}
+}
+@media (max-width:1079px){
+  .stage{grid-template-columns:320px minmax(0,1fr);grid-template-areas:"switch info" "phone info" "slider slider";gap:20px 36px}
+  .switch{display:block}
+  .phone-wrap.host,.phone-wrap.guest{grid-area:phone}
+  .stage:not(.show-guest) .phone-wrap.guest,.stage.show-guest .phone-wrap.host{display:none}
+  .phone-wrap .phone{--tilt:none}
+  .phone-label{display:none}
+  .info{padding-top:0}
+  .hero-intro,.sec-head,.wallet-sec,.priv,.cta{grid-template-columns:1fr}
+  .wallet-sec{gap:36px}
+  .wallet-box{max-width:480px}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .nav{display:none}
+  .hero{padding:26px 0 30px}
+  .hero-intro{gap:18px;margin-bottom:22px}
+  .hero-side p{font-size:16px}
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-areas:"switch" "phone" "slider" "info";padding:18px 12px 18px;border-radius:28px;gap:16px}
+  .slider{position:sticky;bottom:10px;z-index:30;background:rgba(37,27,85,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 12px 10px;gap:4px 12px;border-radius:20px;box-shadow:0 14px 30px -12px rgba(0,0,0,.7)}
+  .play{width:44px;height:44px}
+  .marks span.mid{display:none}
+  .track-wrap{padding:22px 0 22px}
+  .marks{top:36px}
+  .jumps .lbl{display:none}
+  .chip{padding:6px 10px;font-size:12.5px}
+  .info{padding:8px 4px 0}
+  .clock{font-size:72px}
+  .stats .v{font-size:28px}
+  section.block{padding-top:80px}
+  .wallet-box{padding:26px 16px 20px;border-radius:28px}
+  .pass .p-name{font-size:28px}
+  .pass .qr{width:70px;height:70px}
+  .pu{grid-template-columns:1fr}
+  .pu-card,.door-view{padding:22px 18px;border-radius:26px}
+  .cta{padding:40px 22px;border-radius:30px;margin-top:80px}
+  .b-body{padding:20px 16px}
+  .pp-h{font-size:32px}
+  .step{padding:22px}
+}
+@media (max-width:380px){
+  .head-cta{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .phone:hover{transform:var(--tilt)}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="digi.party home"><span class="logo-mark" aria-hidden="true"></span>digi<b>.</b>party</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#live">Party day</a>
+      <a href="#how">How it works</a>
+      <a href="#passes">Guest passes</a>
+      <a href="#pickup">Pick-up</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <a class="btn btn-primary head-cta" href="#start">Start a party</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="live">
+  <div class="wrap">
+    <div class="hero-intro">
+      <h1>Run the party from your phone. <em>Parents</em> follow on <span class="u">theirs.</span></h1>
+      <div class="hero-side">
+        <p>Drag the party clock below. Kids get checked in at the door, cake goes out at 16:00, photos land in your review queue — and Elza's parents see every step on their own phone.</p>
+        <div class="row">
+          <a class="btn btn-primary" href="#start">Start a party page</a>
+          <a class="btn btn-ghost" href="#passes">See guest passes</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage on-ink" id="stage">
+      <div class="switch">
+        <div class="seg-sw" role="group" aria-label="Choose phone">
+          <span class="ind" aria-hidden="true"></span>
+          <button type="button" data-show="host" aria-pressed="true"><i></i>Host phone</button>
+          <button type="button" data-show="guest" aria-pressed="false"><i></i>Guest phone</button>
+        </div>
+      </div>
+
+      <!-- HOST PHONE -->
+      <div class="phone-wrap host">
+        <div class="phone-label"><i></i>Host · Marta's mum</div>
+        <div class="phone" aria-label="Host phone">
+          <span class="btn-side bs1"></span><span class="btn-side bs2"></span><span class="btn-side bs3"></span><span class="btn-side bs4"></span>
+          <div class="screen">
+            <div class="status"><span class="sb-time">14:30</span><span class="icons" data-sb></span></div>
+            <div class="island" data-island="host"></div>
+            <div class="app">
+              <div class="app-head">
+                <div><h4>Marta turns 7</h4><p>Sat 14 June · 12 kids expected</p></div>
+                <span class="live-tag"><i></i>LIVE</span>
+              </div>
+              <div class="now-card">
+                <div class="now-top"><span class="now-ic" id="hNowIc"></span><div><small>Happening now</small><b id="hNowName">Doors open</b></div><span class="now-time" id="hNowTime">14:30<br>–15:00</span></div>
+                <div class="prog"><i id="hProg"></i></div>
+                <div class="now-next" id="hNext">Next: Treasure hunt at 15:00</div>
+              </div>
+              <div class="tabs" role="tablist" aria-label="Host views" id="hTabs">
+                <span class="ind" aria-hidden="true"></span>
+                <button type="button" role="tab" aria-selected="true" aria-controls="paneDoor" id="tabDoor">Door <span class="badge zero" id="bDoor">0/12</span></button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="panePhotos" id="tabPhotos">Photos <span class="badge zero" id="bPhotos">0</span></button>
+              </div>
+              <div class="pane scroll" id="paneDoor" role="tabpanel" aria-labelledby="tabDoor">
+                <p class="door-hint">Tap a name to check a kid in or undo</p>
+                <div id="doorList"></div>
+              </div>
+              <div class="pane scroll" id="panePhotos" role="tabpanel" aria-labelledby="tabPhotos" hidden>
+                <div class="sub-h"><span>Waiting for you</span><span id="qCount">0</span></div>
+                <div id="queue"></div>
+                <div class="sub-h"><span>Shared with guests</span><span id="okCount">0</span></div>
+                <div class="mini-grid" id="okGrid"></div>
+              </div>
+            </div>
+            <div class="home-ind"><span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INFO COLUMN -->
+      <div class="info">
+        <div class="clock-l"><span>Party clock</span><span>Sat 14 June</span></div>
+        <div class="clock" id="bigClock" aria-live="off">14:30</div>
+        <div class="now-line" id="nowLine">Doors open — first guests on the way</div>
+        <div class="stats">
+          <div class="stat"><small><i style="background:var(--pool)"></i>Checked in</small><div class="v" id="sIn">0/12</div></div>
+          <div class="stat"><small><i style="background:var(--balloon)"></i>To review</small><div class="v" id="sPend">0</div></div>
+          <div class="stat"><small><i style="background:var(--sherbet)"></i>Photos shared</small><div class="v" id="sOk">0</div></div>
+          <div class="stat"><small><i style="background:var(--grape)"></i>Picked up</small><div class="v" id="sOut">0/12</div></div>
+        </div>
+        <div class="nstack" id="nstack">
+          <div class="ns-head"><p>Live feed<span id="nsCount">0</span></p><button type="button" class="ns-toggle" id="nsToggle" aria-expanded="false" hidden>Show all</button></div>
+          <ol class="ns-list" id="nsList" aria-label="Live feed" tabindex="-1"></ol>
+          <p class="ns-empty" id="nsEmpty">Press play — events from both phones collect here.</p>
+          <p class="ns-hint">Swipe a card sideways to dismiss. Hover or tap to fan out.</p>
+        </div>
+      </div>
+
+      <!-- GUEST PHONE -->
+      <div class="phone-wrap guest">
+        <div class="phone-label"><i></i>Guest · Elza's dad</div>
+        <div class="phone" aria-label="Guest parent phone">
+          <span class="btn-side bs1"></span><span class="btn-side bs2"></span><span class="btn-side bs3"></span><span class="btn-side bs4"></span>
+          <div class="screen">
+            <div class="status"><span class="sb-time">14:30</span><span class="icons" data-sb></span></div>
+            <div class="island" data-island="guest"></div>
+            <div class="app scroll">
+              <div class="g-head"><small>Party page · private link</small><h4>Marta's 7th birthday</h4></div>
+              <div class="kid-card" id="kidCard">
+                <div class="k-top">
+                  <span class="avs"><span class="av" style="background:var(--balloon)">E</span><span class="av" style="background:var(--grape)">O</span></span>
+                  <div><b id="kidTitle">Elza &amp; Oskars are on the way</b><span class="k-sub" id="kidSub">Doors open 14:30 · show your pass</span></div>
+                  <span class="k-check" id="kidCheck"></span>
+                </div>
+                <div class="k-rows">
+                  <div><small>Checked in</small><span id="kidIn">—</span></div>
+                  <div><small>Pick-up</small><span id="kidPu">18:30–19:00</span></div>
+                </div>
+              </div>
+              <div class="g-sec">
+                <div class="sub-h"><span>Run of show</span><span id="gNowT">14:30</span></div>
+                <ol class="tl" id="gTl"></ol>
+              </div>
+              <div class="g-sec">
+                <div class="sub-h"><span>Party photos</span><span id="gPhCount">0</span></div>
+                <button type="button" class="up-btn" id="upBtn"></button>
+                <div class="g-grid" id="gGrid"></div>
+              </div>
+            </div>
+            <div class="home-ind"><span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDER -->
+      <div class="slider" id="slider">
+        <button type="button" class="play" id="playBtn" aria-label="Play party day"></button>
+        <div class="track-wrap" id="trackWrap">
+          <div class="track" id="track" aria-hidden="true"></div>
+          <div class="fill" id="fill"></div>
+          <span class="tip" id="tip">14:30</span>
+          <button type="button" class="thumb-btn" id="thumb" role="slider" aria-label="Party time" aria-valuemin="0" aria-valuemax="270" aria-valuenow="0" aria-valuetext="14:30"></button>
+          <div class="marks" id="marks" aria-hidden="true"></div>
+        </div>
+        <div class="jumps">
+          <span class="lbl">Jump to</span>
+          <button type="button" class="chip" data-jump="12">Arrivals</button>
+          <button type="button" class="chip" data-jump="82">Cake 16:00</button>
+          <button type="button" class="chip" data-jump="124">Piñata</button>
+          <button type="button" class="chip" data-jump="236">Pick-up</button>
+          <button type="button" class="chip reset" id="resetBtn">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">How it works</div><h2>One link before. Two phones on the day.</h2></div>
+      <p>You plan in a cockpit; every guest family gets the same private page. Nothing to install for them — the link opens in any browser.</p>
+    </div>
+    <div class="steps">
+      <article class="step"><span class="when">2 weeks before</span><div class="n">01</div><h3>Send one link</h3><p>Share the party page on WhatsApp or as a QR on the paper invite.</p>
+        <ul><li data-i="check">RSVP yes, maybe or no — siblings included</li><li data-i="check">Allergies go straight to your list</li><li data-i="check">Gift wishlist with claim, so no double Lego</li></ul></article>
+      <article class="step"><span class="when">14:30, at the door</span><div class="n">02</div><h3>Check kids in</h3><p>Tap each name as they arrive. Their parents get "checked in ✓" and the pick-up window.</p>
+        <ul><li data-i="check">Allergy tag next to every name</li><li data-i="check">Run of show shared with all parents</li><li data-i="check">Pick-up person confirmed in advance</li></ul></article>
+      <article class="step"><span class="when">All afternoon</span><div class="n">03</div><h3>Approve photos</h3><p>Parents upload from the QR on the table. You decide what everyone else gets to see.</p>
+        <ul><li data-i="check">Review queue with approve or hide</li><li data-i="check">Shared album only shows approved photos</li><li data-i="check">Hidden photos stay with the uploader</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="passes">
+  <div class="wrap wallet-sec">
+    <div class="wallet-copy">
+      <div class="eyebrow">Guest passes</div>
+      <h2>A pass per kid, ready at the door.</h2>
+      <p>Each family gets a pass for every child they bring. Scan it or just tap the name — either way the parent's phone says "checked in".</p>
+      <ul>
+        <li><span class="dot" data-i="users"></span><div><b>Siblings on one link</b>Elza and her little brother Oskars come as one family, two passes.</div></li>
+        <li><span class="dot" data-i="bell"></span><div><b>Allergies on the pass</b>Markuss's nut allergy is on his pass and in your door list.</div></li>
+        <li><span class="dot" data-i="car"></span><div><b>Who picks up</b>Set by the parent beforehand, shown to you at 18:30.</div></li>
+      </ul>
+    </div>
+    <div class="wallet-box on-ink" id="wallet">
+      <div class="w-head"><p>Bērziņi + friends<span id="wCount">4 passes</span></p><button type="button" class="ns-toggle" id="wToggle" aria-expanded="false">Fan out</button></div>
+      <ol class="w-list" id="wList" aria-label="Guest passes"></ol>
+      <div class="w-ctrl"><button type="button" class="chip" id="wNext">Next pass</button><button type="button" class="chip" id="wPrev">Previous</button></div>
+      <p class="w-tip">Swipe the front pass sideways to send it to the back. Tap to fan out the stack.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="pickup">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">Pick-up time</div><h2>No "who's collecting Elza?" at 18:45.</h2></div>
+      <p>The guest parent sets who collects and when. You see it on the door screen the moment the pick-up window opens. Try it: change anything on the left.</p>
+    </div>
+    <div class="pu">
+      <div class="pu-card">
+        <h3>Elza &amp; Oskars — pick-up</h3>
+        <p>What Elza's dad fills in on the party page.</p>
+        <div class="fld"><span id="whoL">Who collects</span>
+          <div class="opts" role="group" aria-labelledby="whoL" id="puWho">
+            <button type="button" class="opt" data-v="Andris (dad)" aria-pressed="true">Andris (dad)</button>
+            <button type="button" class="opt" data-v="Ilze (mum)" aria-pressed="false">Ilze (mum)</button>
+            <button type="button" class="opt" data-v="Grandma Inese" aria-pressed="false">Grandma Inese</button>
+            <button type="button" class="opt" data-v="other" aria-pressed="false">Another adult</button>
+          </div>
+          <input class="txt" id="puOther" type="text" placeholder="Name of the adult collecting" maxlength="32" hidden aria-label="Name of the adult collecting">
+        </div>
+        <div class="fld"><span id="slotL">Time</span>
+          <div class="opts" role="group" aria-labelledby="slotL" id="puSlot">
+            <button type="button" class="opt" data-v="1830" aria-pressed="false">18:30</button>
+            <button type="button" class="opt" data-v="1845" aria-pressed="true">18:45</button>
+            <button type="button" class="opt" data-v="1900" aria-pressed="false">19:00</button>
+          </div>
+        </div>
+        <div class="fld"><button type="button" class="tog" role="switch" aria-checked="true" id="puSms"><span class="sw"></span>Remind me 10 minutes before</button></div>
+      </div>
+      <div class="door-view on-ink">
+        <div class="eyebrow">What the host sees at the door</div>
+        <div class="dv-card">
+          <div class="dv-row"><span class="avs"><span class="av" style="background:var(--balloon)">E</span><span class="av" style="background:var(--grape)">O</span></span><div><b>Elza &amp; Oskars B.</b><span>Bērziņi family · 2 passes</span></div></div>
+          <div class="dv-time" id="dvTime">18:45</div>
+          <div class="dv-by">Collected by <b id="dvBy">Andris (dad)</b></div>
+          <div class="dv-note" id="dvNote"></div>
+        </div>
+        <div class="dv-actions">
+          <button type="button" class="chip" id="puLate">Running late +15 min</button>
+          <button type="button" class="chip" id="puOnTime">Back on time</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="privacy">
+  <div class="wrap priv">
+    <div class="priv-copy">
+      <div class="eyebrow">Privacy</div>
+      <h2>Private by link. Kids by initial.</h2>
+      <p>The party page is hidden from search engines. Anyone without an invite who gets a forwarded link sees the birthday kid as an initial, no address and no photos.</p>
+      <div class="priv-tabs" role="group" aria-label="View the party page as" id="privTabs">
+        <button type="button" class="opt" data-v="guest" aria-pressed="true">Invited parent</button>
+        <button type="button" class="opt" data-v="stranger" aria-pressed="false">Forwarded link</button>
+        <button type="button" class="opt" data-v="search" aria-pressed="false">Search engine</button>
+      </div>
+    </div>
+    <div class="browser">
+      <div class="b-bar"><span class="b-dots"><i></i><i></i><i></i></span><span class="b-url" id="bUrl">digi.party/p/k7m2-wq9x</span></div>
+      <div class="b-body" id="bBody"></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" id="start">
+  <div class="cta">
+    <div>
+      <h2>Your kid's party, live on every parent's phone.</h2>
+    </div>
+    <div>
+      <span class="price">[PARTY PRICE] per party · no app for guests</span>
+      <p>Set up the page in ten minutes: date, run of show, wishlist. Share one link. On the day, everything else on this page just happens.</p>
+      <a class="btn btn-primary" href="#top">Start a party page</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>digi<b>.</b>party</a>
+    <nav aria-label="Footer"><a href="#live">Party day</a><a href="#passes">Guest passes</a><a href="#pickup">Pick-up</a><a href="#privacy">Privacy</a></nav>
+    <span>Made in Rīga for birthday parents.</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+"use strict";
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- icons ---------- */
+const P = {
+  door:'<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15" cy="12" r="1"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  cake:'<path d="M4 21h16v-7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 16c2 1.2 4 1.2 6 0s4-1.2 6 0 3 .8 4 0"/><path d="M12 12V8"/><path d="M12 5.5c.8-.8.8-1.7 0-2.5-.8.8-.8 1.7 0 2.5z"/>',
+  camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+  star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6-4.5-4.1 6-.7z"/>',
+  map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  brush:'<path d="M14 4l6 6-8 8H6v-6z"/><path d="M3 21l3-3"/>',
+  music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8c-1.5-3-5-4-5-1.5S10 8 12 8zm0 0c1.5-3 5-4 5-1.5S14 8 12 8z"/>',
+  car:'<path d="M5 16h14v-4l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/><path d="M5 12h14"/>',
+  balloon:'<path d="M12 3c3.3 0 6 2.7 6 6.2 0 3.8-3.4 6.8-6 6.8s-6-3-6-6.8C6 5.7 8.7 3 12 3z"/><path d="M12 16v2c0 2-2 2-1 4"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  x:'<path d="M18 6L6 18M6 6l12 12"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pizza:'<path d="M4 6c5-3 11-3 16 0L12 21z"/><circle cx="10" cy="9.5" r="1"/><circle cx="14" cy="12" r="1"/>',
+  crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',
+  play:'<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/>',
+  pause:'<rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/>'
+};
+const ic = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+$$("[data-i]").forEach(el => { const n = el.dataset.i; if (el.tagName === "LI") el.insertAdjacentHTML("afterbegin", ic(n)); else el.innerHTML = ic(n); });
+const SB = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="16" width="3.5" height="5" rx=".5"/><rect x="7.5" y="12" width="3.5" height="9" rx=".5"/><rect x="13" y="8" width="3.5" height="13" rx=".5"/><rect x="18.5" y="4" width="3.5" height="17" rx=".5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M8.1 16.4a5.5 5.5 0 0 1 7.8 0M12 20h.01M4.9 12.9c3.9-3.9 10.2-3.9 14.1 0M1.4 9.4c5.9-5.9 15.4-5.9 21.2 0"/></svg><svg class="bat" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="3"/><rect x="3" y="3" width="11" height="8" rx="1.5" fill="currentColor"/><path d="M21 4v6" stroke-linecap="round"/></svg>`;
+$$("[data-sb]").forEach(el => el.innerHTML = SB);
+
+/* ---------- spring easings (Apple duration/bounce → CSS linear()) ---------- */
+function springLinear(k, c) {
+  const w = Math.sqrt(k), z = c / (2 * w);
+  let x = 0, v = 0, t = 0; const dt = 1 / 600; const samples = [];
+  while (t < 3) { const a = -k * (x - 1) - c * v; v += a * dt; x += v * dt; t += dt; samples.push(x); if (t > .1 && Math.abs(x - 1) < .002 && Math.abs(v) < .02) break; }
+  const N = 48, pts = [];
+  for (let i = 0; i <= N; i++) pts.push((i === N ? 1 : samples[Math.floor(i / N * (samples.length - 1))]).toFixed(4));
+  return { easing: `linear(${pts.join(",")})`, ms: Math.round(t * 1000) };
+}
+const fromBounce = (d, b) => { const w = 2 * Math.PI / d, z = 1 - b; return springLinear(w * w, 2 * z * w); };
+if (window.CSS && CSS.supports("transition-timing-function", "linear(0, 1)")) {
+  const r = document.documentElement.style;
+  const sh = fromBounce(.8, .2), ct = fromBounce(.8, .35), ph = springLinear(220, 20);
+  r.setProperty("--sp-shell", sh.easing); r.setProperty("--sp-shell-ms", sh.ms + "ms");
+  r.setProperty("--sp-content", ct.easing); r.setProperty("--sp-content-ms", ct.ms + "ms");
+  r.setProperty("--sp-phone", ph.easing); r.setProperty("--sp-phone-ms", ph.ms + "ms");
+}
+
+/* generic rAF spring on a 0→1 progress */
+function runSpring({ k = 170, c = 10, onUpdate, onDone }) {
+  let x = 0, v = 0, last = performance.now(), id = 0, stopped = false;
+  const tick = (now) => {
+    if (stopped) return;
+    const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+    const a = -k * (x - 1) - c * v; v += a * dt; x += v * dt;
+    if (Math.abs(x - 1) < .001 && Math.abs(v) < .01) { onUpdate(1); onDone && onDone(); return; }
+    onUpdate(x); id = requestAnimationFrame(tick);
+  };
+  id = requestAnimationFrame(tick);
+  return () => { stopped = true; cancelAnimationFrame(id); };
+}
+
+/* ---------- AnimateDigits port (#20071) ---------- */
+class Digits {
+  constructor(el, opts = {}) {
+    this.el = el; this.o = Object.assign({ enterY: 22, enterBlur: 14, enterScale: .7, delay: 80 }, opts);
+    el.classList.add("digits"); el.textContent = ""; this.cells = []; this.value = ""; this.queue = []; this.busy = false;
+    this.apply(opts.value ?? "", true);
+  }
+  set(v) { v = String(v); const tail = this.queue.length ? this.queue[this.queue.length - 1] : this.value; if (v === tail) return; this.queue.push(v); if (this.queue.length > 2) this.queue.splice(0, this.queue.length - 2); if (!this.busy) this.process(); }
+  process() { if (!this.queue.length) { this.busy = false; return; } this.busy = true; this.apply(this.queue.shift()); setTimeout(() => this.process(), this.o.delay); }
+  makeCell(ch) {
+    const d = /\d/.test(ch); const el = document.createElement("span");
+    if (d) { el.className = "dc"; el.innerHTML = `<span>${ch}</span>`; } else { el.textContent = ch; }
+    return { el, ch, digit: d, cur: d ? el.firstChild : null, stop: null };
+  }
+  apply(v, instant) {
+    const chars = v.split("");
+    while (this.cells.length > chars.length) this.cells.pop().el.remove();
+    chars.forEach((ch, i) => {
+      let cell = this.cells[i];
+      if (!cell) { cell = this.makeCell(ch); this.cells.push(cell); this.el.appendChild(cell.el); return; }
+      if (cell.ch === ch) return;
+      const isD = /\d/.test(ch);
+      if (isD !== cell.digit) { const n = this.makeCell(ch); this.el.replaceChild(n.el, cell.el); this.cells[i] = n; return; }
+      const prev = cell.ch; cell.ch = ch;
+      if (!isD) { cell.el.textContent = ch; return; }
+      if (instant || REDUCED) { cell.cur.textContent = ch; return; }
+      this.animate(cell, prev, ch);
+    });
+    this.value = v;
+    this.el.setAttribute("aria-label", v);
+  }
+  animate(cell, prev, ch) {
+    const { enterY, enterBlur, enterScale } = this.o;
+    const up = Number(ch) > Number(prev);
+    const ex = document.createElement("span"); ex.setAttribute("aria-hidden", "true"); ex.textContent = prev;
+    cell.el.insertBefore(ex, cell.cur);
+    const ey = up ? -enterY : enterY;
+    const exits = cell.el.querySelectorAll("span:not(:last-child)"); if (exits.length > 3) exits[0].remove();
+    runSpring({ k: 170, c: 15, onUpdate: p => { ex.style.opacity = clamp(1 - p, 0, 1); ex.style.transform = `translateY(${ey * p}px) scale(${1 - .3 * p})`; ex.style.filter = `blur(${Math.max(0, 10 * p)}px)`; }, onDone: () => ex.remove() });
+    cell.cur.textContent = ch;
+    if (cell.stop) cell.stop();
+    const sy = up ? enterY : -enterY, cur = cell.cur;
+    cell.stop = runSpring({ k: 170, c: 10, onUpdate: p => {
+      cur.style.transform = `translateY(${sy * (1 - p)}px) scale(${enterScale + (1 - enterScale) * p})`;
+      cur.style.opacity = clamp(p, 0, 1); cur.style.filter = `blur(${Math.max(0, enterBlur * (1 - p)).toFixed(2)}px)`;
+    }, onDone: () => { cur.style.transform = cur.style.filter = cur.style.opacity = ""; } });
+  }
+}
+
+/* ---------- data ---------- */
+const START = 14 * 60 + 30, END = 270, SPEED = 5; // sim minutes per second
+const fmt = (m) => { const a = START + Math.floor(m); return String(Math.floor(a / 60)).padStart(2, "0") + ":" + String(a % 60).padStart(2, "0"); };
+const PROGRAM = [
+  { s: 0, e: 30, name: "Doors open", icon: "door", note: "Name stickers and welcome drinks" },
+  { s: 30, e: 70, name: "Treasure hunt", icon: "map", note: "Six clues in the garden" },
+  { s: 70, e: 90, name: "Face painting", icon: "brush", note: "Tigers, butterflies, one dragon" },
+  { s: 90, e: 120, name: "Cake & candles", icon: "cake", note: "Nut-free cake, gluten-free cupcakes" },
+  { s: 120, e: 150, name: "Piñata", icon: "star", note: "Youngest kids swing first" },
+  { s: 150, e: 195, name: "Dance-off", icon: "music", note: "Freeze dance and limbo" },
+  { s: 195, e: 240, name: "Pizza & presents", icon: "pizza", note: "Margherita, no nuts" },
+  { s: 240, e: 270, name: "Pick-up", icon: "car", note: "Front door — show your pass" }
+];
+const COLORS = ["#ff4d8d", "#6d4aff", "#1fbfb8", "#ffb547", "#ff7a59", "#3b82f6"];
+const GUESTS = [
+  { id: "elza", first: "Elza", last: "Bērziņa", fam: "Bērziņi", a: 11, p: 252 },
+  { id: "oskars", first: "Oskars", last: "Bērziņš", fam: "Bērziņi", a: 11, p: 252, note: "Elza's brother, 4" },
+  { id: "roberts", first: "Roberts", last: "Kalniņš", fam: "Kalniņi", a: 4, p: 240 },
+  { id: "markuss", first: "Markuss", last: "Ozoliņš", fam: "Ozoliņi", a: 7, p: 246, al: "Nuts" },
+  { id: "anna", first: "Anna", last: "Liepiņa", fam: "Liepiņi", a: 2, p: 238 },
+  { id: "sofija", first: "Sofija", last: "Zariņa", fam: "Zariņi", a: 9, p: 244, al: "Lactose" },
+  { id: "paula", first: "Paula", last: "Krūmiņa", fam: "Krūmiņi", a: 14, p: 249 },
+  { id: "alise", first: "Alise", last: "Eglīte", fam: "Eglītes", a: 18, p: 241, al: "Gluten" },
+  { id: "emils", first: "Emīls", last: "Kļaviņš", fam: "Kļaviņi", a: 16, p: 255 },
+  { id: "karlis", first: "Kārlis", last: "Ozols", fam: "Ozoli", a: 21, p: 262 },
+  { id: "janis", first: "Jānis", last: "Vītols", fam: "Vītoli", a: 26, p: 258 },
+  { id: "laura", first: "Laura", last: "Kalniņa", fam: "Kalniņi", a: 52, p: 266, note: "Said maybe — came late" }
+];
+GUESTS.forEach((g, i) => g.color = COLORS[i % COLORS.length]);
+const ART = {
+  map: ["map", "linear-gradient(135deg,#1fbfb8,#6d4aff)"], cake: ["cake", "linear-gradient(135deg,#ffb547,#ff4d8d)"],
+  star: ["star", "linear-gradient(135deg,#ff4d8d,#6d4aff)"], brush: ["brush", "linear-gradient(135deg,#ff7a59,#ffb547)"],
+  music: ["music", "linear-gradient(135deg,#6d4aff,#1b1340)"], gift: ["gift", "linear-gradient(135deg,#1fbfb8,#ffb547)"],
+  balloon: ["balloon", "linear-gradient(135deg,#ff4d8d,#ffb547)"], crown: ["crown", "linear-gradient(135deg,#ffb547,#6d4aff)"]
+};
+const PHOTOS = [
+  { id: "p1", at: 36, by: "Kalniņi", cap: "First clue found", art: "map" },
+  { id: "p2", at: 48, by: "Bērziņi", cap: "Elza reading the map", art: "map" },
+  { id: "p3", at: 78, by: "Ozoliņi", cap: "Tiger face", art: "brush" },
+  { id: "p4", at: 93, by: "Bērziņi", cap: "Seven candles", art: "cake" },
+  { id: "p5", at: 97, by: "Liepiņi", cap: "Cake close-up", art: "cake" },
+  { id: "p6", at: 128, by: "Bērziņi", cap: "Piñata, third swing", art: "star" },
+  { id: "p7", at: 162, by: "Zariņi", cap: "Freeze dance", art: "music" },
+  { id: "p8", at: 208, by: "Krūmiņi", cap: "Marta's presents", art: "gift" }
+];
+const UPLOAD_POOL = [["Balloon arch", "balloon"], ["Party crowns", "crown"], ["Marta laughing", "cake"], ["Dance floor", "music"], ["Goodie bags", "gift"]];
+const thumb = (p, extra = "", inner = "") => `<span class="thumb ${extra}" style="background:${ART[p.art][1]}">${ic(ART[p.art][0])}${inner}</span>`;
+
+/* ---------- state ---------- */
+const S = { t: 0, playing: false, over: {}, dec: {}, user: [], tab: "door", tap: { host: 0, guest: 0 }, trans: { guest: null }, lastMin: -1 };
+const arrival = (g) => (g.id in S.over ? S.over[g.id] : g.a);
+const isIn = (g, t = S.t) => arrival(g) <= t;
+const isOut = (g, t = S.t) => isIn(g, t) && t >= g.p;
+const progIdx = (t) => { let i = 0; PROGRAM.forEach((p, j) => { if (p.s <= t) i = j; }); return i; };
+const photosAt = (t) => PHOTOS.concat(S.user).filter(p => p.at <= t);
+const status = (p) => S.dec[p.id] || "pending";
+
+/* ---------- dynamic island (#27701) ---------- */
+class Island {
+  constructor(root, who) {
+    this.who = who; this.key = null; this.html = "";
+    root.innerHTML = `<button type="button" class="isl-shell no-anim"><span class="isl-sizer"></span></button><span class="sr-only" aria-live="polite"></span>`;
+    this.shell = root.firstChild; this.sizer = this.shell.firstChild; this.live = root.lastChild;
+    this.shell.addEventListener("click", () => onIslandTap(who));
+    if ("ResizeObserver" in window) new ResizeObserver(() => this.fit()).observe(this.sizer);
+  }
+  fit() { const cur = this.sizer.querySelector(".slot:not(.out)"); if (!cur) return; this.shell.style.width = cur.offsetWidth + "px"; this.shell.style.height = cur.offsetHeight + "px"; }
+  set(key, cls, html, label, aria) {
+    this.shell.setAttribute("aria-label", aria);
+    if (key === this.key) { if (html !== this.html) { const cur = this.sizer.querySelector(".slot:not(.out)"); cur.innerHTML = html; this.html = html; this.fit(); } return; }
+    const first = this.key === null;
+    this.key = key; this.html = html;
+    const old = this.sizer.querySelector(".slot:not(.out)");
+    if (old) { if (REDUCED) old.remove(); else { old.classList.remove("in"); old.classList.add("out"); old.addEventListener("animationend", () => old.remove(), { once: true }); setTimeout(() => old.remove(), 300); } }
+    const s = document.createElement("span"); s.className = `slot ${cls}` + (first || REDUCED ? "" : " in"); s.innerHTML = html;
+    this.sizer.appendChild(s);
+    this.fit();
+    if (first) requestAnimationFrame(() => requestAnimationFrame(() => this.shell.classList.remove("no-anim")));
+    if (label) this.live.textContent = label;
+  }
+}
+const islands = { host: new Island($('[data-island="host"]'), "host"), guest: new Island($('[data-island="guest"]'), "guest") };
+function onIslandTap(who) {
+  if (who === "host" && islands.host.key && islands.host.key.startsWith("photo")) { setTab("photos"); S.tap.host = 0; render(true); return; }
+  S.tap[who] = S.tap[who] ? 0 : performance.now();
+  render(true);
+}
+const compact = (lead, trail) => ({ cls: "isl-compact", html: `<span class="lead">${lead}</span><span class="sp"></span><span>${trail}</span>` });
+const view = (iconBg, iconColor, icon, small, big, sub, right = "") => ({ cls: "isl-view", html: `<span class="isl-ic" style="background:${iconBg};color:${iconColor}">${icon}</span><span class="isl-txt"><small>${small}</small><b>${big}</b>${sub ? `<span>${sub}</span>` : ""}</span>${right}` });
+const ring = (frac, col) => { const r = 15, C = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="${r}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3.5"/><circle cx="18" cy="18" r="${r}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${(C * frac).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 18 18)"/></svg>`; };
+function detailView(t) {
+  const i = progIdx(t), p = PROGRAM[i], nx = PROGRAM[i + 1];
+  const frac = clamp((t - p.s) / (p.e - p.s), 0, 1);
+  return { cls: "isl-view", html: `<span class="isl-ic" style="background:var(--sherbet);color:var(--ink)">${ic(p.icon)}</span><span class="isl-txt"><small>Now · until ${fmt(p.e)}</small><b>${p.name}</b><span class="isl-bar"><i style="width:${(frac * 100).toFixed(0)}%"></i></span><span style="margin-top:5px">${nx ? "Next: " + nx.name + " " + fmt(nx.s) : "Party ends 19:00"}</span></span>` };
+}
+function hostIsland(t) {
+  const now = performance.now();
+  if (S.tap.host && now - S.tap.host < 6000) return ["detail-" + progIdx(t), detailView(t), "Details"];
+  S.tap.host = 0;
+  const fresh = photosAt(t).filter(p => status(p) === "pending" && t - p.at < 10).sort((a, b) => b.at - a.at)[0];
+  if (fresh) return ["photo-" + fresh.id, { cls: "isl-view", html: `${thumb(fresh, "isl-thumb")}<span class="isl-txt"><small>New photo · ${esc(fresh.by)}</small><b>${esc(fresh.cap)}</b></span><span class="isl-pill" style="background:var(--balloon)">Review</span>` }, `New photo from ${fresh.by}`];
+  const ins = GUESTS.filter(g => isIn(g, t) && t - arrival(g) < 3).sort((a, b) => arrival(b) - arrival(a));
+  const cnt = GUESTS.filter(g => isIn(g, t)).length;
+  if (ins.length) { const g = ins[0]; return ["in-" + g.id, view(g.color, "#fff", `<b style="font-size:14px">${g.first[0]}</b>`, "Checked in · " + fmt(arrival(g)), `${g.first} ${g.last[0]}.${ins.length > 1 ? " +" + (ins.length - 1) : ""}`, `${cnt} of 12 kids here${g.al ? " · " + g.al + " allergy" : ""}`, ring(cnt / 12, "#1fbfb8")), `${g.first} checked in`]; }
+  if (t >= 80 && t < 90) { const m = 90 - Math.floor(t); return ["cake", view("var(--sherbet)", "var(--ink)", ic("cake"), "Cake & candles", `Lights out in ${m} min`, "Guest parents got a heads-up", `<span class="isl-big">16:00</span>`), "Cake in 10 minutes"]; }
+  if (t >= 240 && t < 252) { const o = GUESTS.filter(g => isOut(g, t)).length; return ["pickup", view("var(--grape)", "#fff", ic("car"), "Pick-up window open", `${o} of 12 collected`, "Front door · scan or tap pass", ring(o / 12, "#6d4aff")), "Pick-up window open"]; }
+  const p = PROGRAM[progIdx(t)];
+  return ["c-" + progIdx(t), compact(`<span class="live-dot"></span>${ic(p.icon)}`, t < 40 ? `${cnt}/12` : fmt(PROGRAM[progIdx(t)].e)), ""];
+}
+function guestIsland(t) {
+  const now = performance.now();
+  if (S.trans.guest && now < S.trans.guest.until) return [S.trans.guest.key, S.trans.guest.v, S.trans.guest.label];
+  S.trans.guest = null;
+  if (S.tap.guest && now - S.tap.guest < 6000) return ["detail-" + progIdx(t), detailView(t), "Details"];
+  S.tap.guest = 0;
+  const elza = GUESTS[0];
+  const ea = arrival(elza);
+  if (isIn(elza, t) && t - ea < 10 && !isOut(elza, t)) return ["kin", view("var(--pool)", "#fff", ic("check"), "Checked in · " + fmt(ea), "Elza is checked in ✓", "Pick-up 18:30–19:00"), "Elza is checked in"];
+  if (t >= 80 && t < 90) return ["cake", view("var(--sherbet)", "var(--ink)", ic("cake"), "Marta's party", `Cake in ${90 - Math.floor(t)} min`, "Photos welcome — use the QR", `<span class="isl-big">16:00</span>`), "Cake in 10 minutes"];
+  if (t >= 228 && t < 240) return ["pusoon", view("var(--grape)", "#fff", ic("car"), "Pick-up reminder", `Pick-up in ${240 - Math.floor(t)} min`, "18:30–19:00 · front door"), "Pick-up soon"];
+  if (isOut(elza, t) && t - elza.p < 12) return ["kout", view("var(--grape)", "#fff", ic("check"), "Picked up · " + fmt(elza.p), "Elza & Oskars are with you", "Thanks for coming!"), "Elza picked up"];
+  const p = PROGRAM[progIdx(t)];
+  const trail = isOut(elza, t) ? "home" : isIn(elza, t) ? "Elza ✓" : fmt(Math.max(ea === Infinity ? 0 : 0, 0));
+  return ["c-" + progIdx(t), compact(`<span class="live-dot pool"></span>${ic(p.icon)}`, trail), ""];
+}
+
+/* ---------- notification stack (#39534) ---------- */
+const PEEK = 10, VISIBLE_BEHIND = 2, GAP = 8, DISMISS_DISTANCE = 100, DISMISS_VELOCITY = .11, AXIS_LOCK = 6;
+const SPRING_K = 520, SPRING_C = 2 * Math.sqrt(SPRING_K), FLIGHT_MIN = 1400, FLIGHT_ACC = 4200, VEL_WIN = 80, EXIT_MS = 200;
+const opacityFor = (x) => Math.max(1 - Math.abs(x) / 240, .3);
+function releaseVelocity(s) { const last = s[s.length - 1]; if (!last) return 0; let first = last; for (let i = s.length - 1; i >= 0; i--) { if (last.t - s[i].t > VEL_WIN) break; first = s[i]; } const dt = last.t - first.t; return dt > 0 ? (last.x - first.x) / dt : 0; }
+function dismissDirection(dx, v) { const flick = Math.abs(v) > DISMISS_VELOCITY && Math.sign(v) === Math.sign(dx); if (Math.abs(dx) < DISMISS_DISTANCE && !flick) return 0; return (dx === 0 ? v : dx) > 0 ? 1 : -1; }
+
+/* shared swipe engine: paints an inner element, springs back or flies off */
+class Swiper {
+  constructor() { this.x = new Map(); this.frames = new Map(); this.nodes = new Map(); }
+  stop(id) { const f = this.frames.get(id); if (f !== undefined) { cancelAnimationFrame(f); this.frames.delete(id); } }
+  paint(id, x) { this.x.set(id, x); const n = this.nodes.get(id); if (!n) return; n.style.transition = "none"; n.style.transform = x === 0 ? "" : `translateX(${x}px)`; n.style.opacity = x === 0 ? "" : opacityFor(x); }
+  run(id, step, done) { this.stop(id); let last = performance.now(); const tick = (now) => { const dt = Math.min((now - last) / 1000, 1 / 30); last = now; if (step(dt)) { this.frames.delete(id); done && done(); return; } this.frames.set(id, requestAnimationFrame(tick)); }; this.frames.set(id, requestAnimationFrame(tick)); }
+  snapBack(id, vel) { let x = this.x.get(id) || 0, v = vel * 1000; if (REDUCED) { this.paint(id, 0); return; } this.run(id, (dt) => { const f = -SPRING_K * x - SPRING_C * v; v += f * dt; x += v * dt; if (Math.abs(x) < .5 && Math.abs(v) < 10) { this.paint(id, 0); return true; } this.paint(id, x); return false; }); }
+  fly(id, dir, vel, done) {
+    const node = this.nodes.get(id);
+    if (!node || REDUCED) { this.stop(id); if (node) { node.style.transition = `opacity ${EXIT_MS}ms var(--ease-out)`; node.style.opacity = "0"; } setTimeout(done, EXIT_MS); return; }
+    const dist = node.offsetWidth * 1.1; let x = this.x.get(id) || 0, sp = Math.max(Math.abs(vel) * 1000, FLIGHT_MIN);
+    this.run(id, (dt) => { sp += FLIGHT_ACC * dt; x += dir * sp * dt; const end = Math.abs(x) >= dist; this.paint(id, end ? dir * dist : x); node.style.opacity = Math.max(1 - Math.abs(x) / dist, 0); return end; }, done);
+  }
+  /* attach pointer handlers; canStart(id) gates; onRelease(id, dir, vel) */
+  bind(el, id, canStart, onRelease, onTap) {
+    let d = null;
+    el.addEventListener("pointerdown", (e) => {
+      if (d || !canStart(id)) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (e.target.closest("button")) return;
+      this.stop(id);
+      d = { pid: e.pointerId, sx: e.clientX, sy: e.clientY, ox: this.x.get(id) || 0, dx: 0, axis: null, s: [] };
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (!d || d.pid !== e.pointerId) return;
+      const dx = e.clientX - d.sx, dy = e.clientY - d.sy;
+      if (d.axis === null) { if (Math.abs(dx) < AXIS_LOCK && Math.abs(dy) < AXIS_LOCK) return; d.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y"; if (d.axis === "x") { try { el.setPointerCapture(e.pointerId); } catch (_) {} } }
+      if (d.axis !== "x") return;
+      d.dx = d.ox + dx; d.s.push({ t: e.timeStamp, x: d.dx }); if (d.s.length > 12) d.s.shift();
+      this.paint(id, d.dx);
+    });
+    const up = (e) => {
+      if (!d || d.pid !== e.pointerId) return;
+      const cur = d; d = null;
+      if (cur.axis !== "x") { if (this.x.get(id)) this.snapBack(id, 0); else if (e.type === "pointerup" && onTap) onTap(id); return; }
+      const v = releaseVelocity(cur.s), dir = dismissDirection(cur.dx, v);
+      if (dir === 0) { this.snapBack(id, v); return; }
+      onRelease(id, dir, Math.sign(v) === dir ? v : 0);
+    };
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+    el.addEventListener("lostpointercapture", (e) => { if (e.target === el && d) up(e); });
+  }
+}
+
+class NStack {
+  constructor(root) {
+    this.root = root; this.list = $("#nsList", root); this.count = $("#nsCount", root); this.toggle = $("#nsToggle", root); this.empty = $("#nsEmpty", root);
+    this.items = []; this.lis = new Map(); this.leaving = new Set(); this.dismissed = new Set();
+    this.hovered = this.focused = this.pinned = false; this.sw = new Swiper();
+    root.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { this.hovered = true; this.layout(); } });
+    root.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { this.hovered = false; this.layout(); } });
+    root.addEventListener("focusin", () => { this.focused = true; this.layout(); });
+    root.addEventListener("focusout", e => { if (!root.contains(e.relatedTarget)) { this.focused = false; this.layout(); } });
+    this.toggle.addEventListener("click", () => { this.pinned = !this.pinned; this.layout(); });
+  }
+  get laid() { return this.items.filter(i => !this.leaving.has(i.id)); }
+  get expanded() { return (this.hovered || this.focused || this.pinned) && this.laid.length > 1; }
+  setItems(items) {
+    items = items.filter(i => !this.dismissed.has(i.id));
+    const ids = new Set(items.map(i => i.id));
+    for (const [id, li] of this.lis) if (!ids.has(id) && !this.leaving.has(id)) { this.sw.stop(id); li.remove(); this.lis.delete(id); this.sw.nodes.delete(id); }
+    const fresh = [];
+    items.forEach(it => {
+      let li = this.lis.get(it.id);
+      if (!li) { li = this.create(it); this.lis.set(it.id, li); fresh.push(li); this.list.appendChild(li); }
+      const tm = li.querySelector("time"); if (tm.textContent !== it.time) tm.textContent = it.time;
+    });
+    const leavingItems = this.items.filter(i => this.leaving.has(i.id));
+    this.items = items.concat(leavingItems.filter(l => !ids.has(l.id)));
+    fresh.forEach(li => { li.style.transition = "none"; li.style.opacity = "0"; li.style.transform = "translateY(-18px) scale(.96)"; });
+    if (fresh.length) void this.list.offsetHeight;
+    fresh.forEach(li => { li.style.transition = ""; });
+    this.layout();
+  }
+  create(it) {
+    const li = document.createElement("li"); li.dataset.id = it.id;
+    li.innerHTML = `<div class="ns-swipe"><article class="ns-card" tabindex="0" aria-label="${esc(it.title + ". " + it.body)}"><span class="ns-in"><span class="ns-ic" style="background:${it.color}">${ic(it.icon)}</span><span class="ns-tx"><span class="r1"><b>${esc(it.title)}</b><time>${it.time}</time></span><p>${esc(it.body)}</p></span></span><button type="button" class="ns-x" aria-label="Dismiss ${esc(it.title)}">${ic("x")}</button></article></div>`;
+    const sw = li.firstChild, card = sw.firstChild;
+    this.sw.nodes.set(it.id, sw);
+    this.sw.bind(sw, it.id, (id) => { if (this.leaving.has(id)) return false; const idx = this.laid.findIndex(i => i.id === id); return this.expanded || idx === 0; }, (id, dir, v) => this.dismiss(id, dir, v), () => { if (!this.expanded) { this.pinned = true; this.layout(); } });
+    card.addEventListener("keydown", e => { if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); if (!e.repeat) this.dismiss(it.id, 1, 0); } });
+    card.querySelector(".ns-x").addEventListener("click", (e) => { e.stopPropagation(); this.dismiss(it.id, 1, 0); });
+    return li;
+  }
+  dismiss(id, dir, v) {
+    if (this.dismissed.has(id)) return;
+    this.dismissed.add(id); this.leaving.add(id);
+    const li = this.lis.get(id);
+    if (li && li.contains(document.activeElement)) { const L = this.laid; const at = L.findIndex(i => i.id === id); const nx = L[at + 1] || L[at - 1]; const tgt = nx ? this.lis.get(nx.id).querySelector("article") : this.list; tgt && tgt.focus(); }
+    this.layout();
+    this.sw.fly(id, dir, v, () => { this.leaving.delete(id); const n = this.lis.get(id); n && n.remove(); this.lis.delete(id); this.sw.nodes.delete(id); this.items = this.items.filter(i => i.id !== id); this.layout(); });
+  }
+  layout() {
+    const L = this.laid, exp = this.expanded;
+    const H = (id) => { const li = this.lis.get(id); return (li && li.offsetHeight) || 62; };
+    const frontH = L[0] ? H(L[0].id) : 0;
+    const height = exp ? L.reduce((s, i) => s + H(i.id), 0) + Math.max(L.length - 1, 0) * GAP : frontH + Math.min(Math.max(L.length - 1, 0), VISIBLE_BEHIND) * PEEK;
+    this.list.style.height = height + "px";
+    let run = 0; const offs = L.map(i => { const o = run; run += H(i.id) + GAP; return o; });
+    this.items.forEach(it => {
+      const li = this.lis.get(it.id); if (!li) return;
+      const idx = L.findIndex(i => i.id === it.id), leaving = idx === -1, depth = Math.max(idx, 0);
+      const hidden = !(exp || depth <= VISIBLE_BEHIND);
+      const sc = exp || leaving ? 1 : 1 - depth * .05;
+      let y = exp ? offs[depth] : frontH + depth * PEEK - H(it.id) * sc;
+      if (leaving) y = li._y ?? 0; else li._y = y;
+      li.style.transform = `translateY(${y}px) scale(${sc})`;
+      li.style.opacity = hidden ? "0" : "1";
+      li.style.zIndex = String(this.items.length - depth);
+      li.style.pointerEvents = hidden ? "none" : "";
+      const card = li.querySelector("article");
+      card.classList.toggle("muted", !exp && depth > 0);
+      card.tabIndex = hidden ? -1 : 0;
+      card.style.cursor = !exp && depth === 0 && L.length > 1 ? "pointer" : "";
+    });
+    this.count.textContent = L.length;
+    this.toggle.hidden = L.length <= 1;
+    this.toggle.textContent = exp ? "Show less" : "Show all";
+    this.toggle.setAttribute("aria-expanded", String(exp));
+    this.empty.hidden = L.length > 0;
+  }
+}
+const stack = new NStack($("#nstack"));
+
+function buildEvents(t) {
+  const ev = []; let ord = 0;
+  const push = (o) => ev.push(Object.assign({ ord: ord++ }, o));
+  PROGRAM.forEach((p, i) => { if (p.s <= t) push({ id: "pg" + i, at: p.s, icon: p.icon, color: "#6d4aff", title: i === 0 ? "Party is live" : "Now: " + p.name, body: p.note }); });
+  if (t >= 80) push({ id: "cake10", at: 80, icon: "bell", color: "#ffb547", title: "Cake in 10 minutes", body: "All guest parents got a heads-up" });
+  GUESTS.forEach(g => { const a = arrival(g); if (a <= t) push({ id: "in-" + g.id + "-" + a, at: a, icon: "door", color: "#1fbfb8", title: `${g.first} checked in`, body: `${g.fam} · ${fmt(a)}${g.al ? " · " + g.al + " allergy" : ""}` }); });
+  photosAt(t).forEach(p => push({ id: "ph-" + p.id, at: p.at, icon: "camera", color: "#ff4d8d", title: "New photo to review", body: `From ${p.by} · ${p.cap}` }));
+  const elza = GUESTS[0]; if (isOut(elza, t)) push({ id: "out-elza", at: elza.p, icon: "car", color: "#6d4aff", title: "Elza & Oskars picked up", body: "Andris (dad) · " + fmt(elza.p) });
+  ev.sort((a, b) => b.at - a.at || b.ord - a.ord);
+  return ev.filter(e => !stack.dismissed.has(e.id)).slice(0, 6).map(e => Object.assign(e, { time: t - e.at < 1 ? "now" : fmt(e.at) }));
+}
+
+/* ---------- host phone ---------- */
+const doorList = $("#doorList");
+GUESTS.forEach(g => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "door-row"; b.dataset.id = g.id;
+  b.innerHTML = `<span class="av" style="background:${g.color}">${g.first[0]}</span><span class="who"><b>${g.first} ${g.last}</b><span>${g.al ? `<span class="tag-al">${g.al} allergy</span> · ` : ""}${g.note || g.fam + " family"}</span></span><span class="st"></span>`;
+  b.addEventListener("click", () => {
+    if (isIn(g)) S.over[g.id] = Infinity; else { S.over[g.id] = Math.floor(S.t); b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash"); }
+    render(true);
+  });
+  g.row = b; g.st = b.lastChild; doorList.appendChild(b);
+});
+function setTab(tab) {
+  S.tab = tab;
+  $("#hTabs").classList.toggle("photos", tab === "photos");
+  $("#tabDoor").setAttribute("aria-selected", String(tab === "door"));
+  $("#tabPhotos").setAttribute("aria-selected", String(tab === "photos"));
+  $("#paneDoor").hidden = tab !== "door"; $("#panePhotos").hidden = tab !== "photos";
+}
+$("#tabDoor").addEventListener("click", () => setTab("door"));
+$("#tabPhotos").addEventListener("click", () => setTab("photos"));
+$("#hTabs").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = S.tab === "door" ? "photos" : "door"; setTab(n); $(n === "door" ? "#tabDoor" : "#tabPhotos").focus(); } });
+$("#queue").addEventListener("click", e => {
+  const b = e.target.closest("button[data-d]"); if (!b) return;
+  const id = b.dataset.p, d = b.dataset.d; S.dec[id] = d;
+  const p = PHOTOS.concat(S.user).find(x => x.id === id);
+  if (p && p.by === "Bērziņi") S.trans.guest = { key: "dec-" + id + d, until: performance.now() + 2800, label: d === "ok" ? "Your photo was shared" : "Your photo was kept private", v: d === "ok" ? view("var(--pool)", "#fff", ic("check"), "Marta's mum", "Your photo is shared", esc(p.cap)) : view("rgba(255,255,255,.2)", "#fff", ic("lock"), "Marta's mum", "Kept just for you", esc(p.cap)) };
+  render(true);
+  const nb = $("#queue button"); if (nb) nb.focus(); else $("#tabPhotos").focus();
+});
+let sig = { q: "", ok: "", g: "", tl: -1 };
+
+/* ---------- guest phone ---------- */
+const upBtn = $("#upBtn"); upBtn.innerHTML = ic("camera") + "Add a photo from the party";
+upBtn.addEventListener("click", () => {
+  const n = S.user.length, [cap, art] = UPLOAD_POOL[n % UPLOAD_POOL.length];
+  S.user.push({ id: "u" + n, at: Math.min(Math.floor(S.t), END), by: "Bērziņi", cap, art });
+  S.trans.guest = { key: "up" + n, until: performance.now() + 2400, label: "Photo sent for review", v: view("var(--balloon)", "#fff", ic("camera"), "Sent to Marta's mum", "Waiting for review", esc(cap)) };
+  render(true);
+});
+const gTl = $("#gTl");
+
+/* ---------- render ---------- */
+const dig = {
+  clock: new Digits($("#bigClock"), { value: "14:30", enterY: 34, enterBlur: 18 }),
+  in: new Digits($("#sIn"), { value: "0/12" }), pend: new Digits($("#sPend"), { value: "0" }),
+  ok: new Digits($("#sOk"), { value: "0" }), out: new Digits($("#sOut"), { value: "0/12" })
+};
+function render(force) {
+  const t = S.t, m = Math.floor(t);
+  renderSlider();
+  if (!force && m === S.lastMin) { tickIslands(t); return; }
+  S.lastMin = m;
+  const time = fmt(t);
+  $$(".sb-time").forEach(e => e.textContent = time);
+  dig.clock.set(time);
+  const i = progIdx(t), p = PROGRAM[i], nx = PROGRAM[i + 1];
+  const inCount = GUESTS.filter(g => isIn(g, t)).length, outCount = GUESTS.filter(g => isOut(g, t)).length;
+  const ph = photosAt(t), pend = ph.filter(x => status(x) === "pending"), ok = ph.filter(x => status(x) === "ok");
+  dig.in.set(`${inCount}/12`); dig.pend.set(String(pend.length)); dig.ok.set(String(ok.length)); dig.out.set(`${outCount}/12`);
+  $("#nowLine").innerHTML = `Now: <b>${p.name}</b> · ${t < 30 ? `${12 - inCount} kids still on the way` : nx ? "next " + nx.name.toLowerCase() + " at " + fmt(nx.s) : outCount < 12 ? `${12 - outCount} kids left to collect` : "everyone is home"}`;
+
+  // host now card
+  $("#hNowIc").innerHTML = ic(p.icon); $("#hNowName").textContent = p.name;
+  $("#hNowTime").innerHTML = `${fmt(p.s)}<br>–${fmt(p.e)}`;
+  $("#hProg").style.width = (clamp((t - p.s) / (p.e - p.s), 0, 1) * 100).toFixed(1) + "%";
+  $("#hNext").textContent = nx ? `Next: ${nx.name} at ${fmt(nx.s)}` : "Party ends at 19:00";
+  // door
+  GUESTS.forEach(g => {
+    const inn = isIn(g, t), out = isOut(g, t);
+    g.row.classList.toggle("in", inn && !out); g.row.classList.toggle("out", out);
+    const txt = out ? `Home ${fmt(g.p)}` : inn ? `✓ ${fmt(arrival(g))}` : "Check in";
+    if (g.st.textContent !== txt) g.st.textContent = txt;
+    g.row.setAttribute("aria-label", `${g.first} ${g.last}: ${out ? "picked up" : inn ? "checked in, tap to undo" : "not here yet, tap to check in"}`);
+    if (inn && !g._was && S.playing && !REDUCED) { g.row.classList.remove("flash"); void g.row.offsetWidth; g.row.classList.add("flash"); }
+    g._was = inn;
+  });
+  const bD = $("#bDoor"); bD.textContent = `${inCount}/12`; bD.classList.toggle("zero", inCount === 0);
+  const bP = $("#bPhotos"); bP.textContent = pend.length; bP.classList.toggle("zero", pend.length === 0);
+  // queue
+  const qs = pend.map(x => x.id).join();
+  if (qs !== sig.q) { sig.q = qs;
+    $("#queue").innerHTML = pend.length ? pend.slice().reverse().map(x => `<div class="q-item">${thumb(x)}<span class="meta"><b>${esc(x.cap)}</b><span>${esc(x.by)} · ${fmt(x.at)}</span></span><span class="q-act"><button type="button" class="hide" data-d="hide" data-p="${x.id}" aria-label="Hide ${esc(x.cap)}">Hide</button><button type="button" class="ok" data-d="ok" data-p="${x.id}" aria-label="Approve ${esc(x.cap)}">Approve</button></span></div>`).join("") : `<div class="empty">All caught up. New uploads appear here first — nobody else sees them until you approve.</div>`;
+  }
+  $("#qCount").textContent = pend.length; $("#okCount").textContent = ok.length;
+  const oks = ok.map(x => x.id).join();
+  if (oks !== sig.ok) { sig.ok = oks; $("#okGrid").innerHTML = ok.length ? ok.map(x => thumb(x)).join("") : ""; }
+  // guest kid card
+  const elza = GUESTS[0], eIn = isIn(elza, t), eOut = isOut(elza, t), ea = arrival(elza);
+  const kc = $("#kidCard"); kc.classList.toggle("in", eIn && !eOut); kc.classList.toggle("out", eOut);
+  $("#kidCheck").innerHTML = ic(eOut ? "car" : eIn ? "check" : "clock");
+  $("#kidTitle").textContent = eOut ? "Elza & Oskars are home" : eIn ? "Elza is checked in ✓" : "Elza & Oskars are on the way";
+  $("#kidSub").textContent = eOut ? `Picked up ${fmt(elza.p)} by Andris (dad)` : eIn ? (t >= 240 ? "Pick-up window is open · front door" : "Oskars too · Marta's mum has them") : "Doors open 14:30 · show your pass";
+  $("#kidIn").textContent = eIn ? fmt(ea) : "—";
+  $("#kidPu").textContent = eOut ? "Done ✓" : "18:30–19:00";
+  $("#gNowT").textContent = time;
+  // timeline: previous, current, next 3
+  if (sig.tl !== i) { sig.tl = i;
+    const from = Math.max(0, Math.min(i - 1, PROGRAM.length - 5));
+    gTl.innerHTML = PROGRAM.slice(from, from + 5).map((x, k) => { const j = from + k; return `<li class="${j < i ? "past" : j === i ? "cur" : ""}"><span class="tm">${fmt(x.s)}</span><span class="ic">${ic(x.icon)}</span><span class="nm">${x.name}</span>${j === i ? '<span class="now-pill">now</span>' : ""}</li>`; }).join("");
+  }
+  // guest photos: own uploads (any status) + approved others
+  const gp = ph.filter(x => x.by === "Bērziņi" || status(x) === "ok").sort((a, b) => b.at - a.at);
+  const gs = gp.map(x => x.id + status(x)).join();
+  if (gs !== sig.g) { sig.g = gs;
+    $("#gGrid").innerHTML = gp.length ? gp.map(x => { const s = status(x), own = x.by === "Bērziņi"; return thumb(x, s === "pending" ? "pending" : s === "hide" ? "hidden" : "", own && s === "pending" ? '<span class="lbl">waiting</span>' : own && s === "hide" ? '<span class="lbl">only you</span>' : own ? '<span class="lbl">yours ✓</span>' : ""); }).join("") : `<div class="empty" style="grid-column:1/-1">Approved photos from all parents show up here.</div>`;
+    $("#gPhCount").textContent = gp.filter(x => status(x) === "ok").length + " shared";
+  }
+  stack.setItems(buildEvents(t));
+  tickIslands(t);
+}
+function tickIslands(t) {
+  const [hk, hv, hl] = hostIsland(t); islands.host.set(hk, hv.cls, hv.html, hl, "Host live activity. " + (hl || "Tap for details"));
+  const [gk, gv, gl] = guestIsland(t); islands.guest.set(gk, gv.cls, gv.html, gl, "Guest live activity. " + (gl || "Tap for details"));
+}
+
+/* ---------- slider ---------- */
+const track = $("#track"), trackWrap = $("#trackWrap"), thumbEl = $("#thumb"), tip = $("#tip"), fill = $("#fill"), marks = $("#marks"), playBtn = $("#playBtn");
+const segCols = ["#1fbfb8", "#6d4aff", "#ff7a59", "#ffb547", "#ff4d8d", "#8b6dff", "#1fbfb8", "#6d4aff"];
+track.innerHTML = PROGRAM.map((p, i) => `<span class="seg" style="width:${((p.e - p.s) / END * 100).toFixed(3)}%;background:${segCols[i]};opacity:.55"></span>`).join("");
+marks.innerHTML = PROGRAM.map((p, i) => { const edge = i === 0 ? "edge-l" : ""; const mid = [0, 3, 4, 7].includes(i) ? "" : "mid"; return `<span class="${edge} ${mid}" data-k="${i}" style="left:${(p.s / END * 100).toFixed(2)}%">${i === 7 ? "Pick-up" : p.name.replace(" & candles", "").replace(" & presents", "")}<em>${fmt(p.s)}</em></span>`; }).join("") + `<span class="edge-r" style="left:100%">End<em>19:00</em></span>`;
+function renderSlider() {
+  const f = S.t / END; const pct = (f * 100).toFixed(3) + "%";
+  thumbEl.style.left = pct; tip.style.left = `clamp(26px, ${pct}, calc(100% - 26px))`; fill.style.width = pct;
+  tip.textContent = fmt(S.t);
+  thumbEl.setAttribute("aria-valuenow", Math.floor(S.t)); thumbEl.setAttribute("aria-valuetext", fmt(S.t) + ", " + PROGRAM[progIdx(S.t)].name);
+  const i = progIdx(S.t); $$("span[data-k]", marks).forEach(s => s.classList.toggle("on", +s.dataset.k === i));
+  playBtn.innerHTML = ic(S.playing ? "pause" : "play"); playBtn.setAttribute("aria-label", S.playing ? "Pause party day" : "Play party day");
+}
+function setT(t) { S.t = clamp(t, 0, END); render(); }
+let raf = 0, lastTs = 0;
+function loop(ts) { if (!S.playing) return; const dt = Math.min((ts - lastTs) / 1000, .1); lastTs = ts; S.t = Math.min(END, S.t + dt * SPEED); if (S.t >= END) S.playing = false; render(); if (S.playing) raf = requestAnimationFrame(loop); }
+function play() { if (S.t >= END) S.t = 0; S.playing = true; lastTs = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); render(true); }
+function pause() { S.playing = false; cancelAnimationFrame(raf); render(true); }
+playBtn.addEventListener("click", () => S.playing ? pause() : play());
+const tFromX = (x) => { const r = track.getBoundingClientRect(); return clamp((x - r.left) / r.width, 0, 1) * END; };
+let dragging = null;
+trackWrap.addEventListener("pointerdown", (e) => { if (e.button > 0) return; dragging = e.pointerId; trackWrap.setPointerCapture(e.pointerId); if (S.playing) pause(); setT(tFromX(e.clientX)); thumbEl.focus({ preventScroll: true }); e.preventDefault(); });
+trackWrap.addEventListener("pointermove", (e) => { if (dragging !== e.pointerId) return; setT(tFromX(e.clientX)); });
+const endDrag = (e) => { if (dragging === e.pointerId) dragging = null; };
+trackWrap.addEventListener("pointerup", endDrag); trackWrap.addEventListener("pointercancel", endDrag);
+thumbEl.addEventListener("keydown", (e) => {
+  const map = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 30, PageDown: -30 };
+  if (e.key in map) { e.preventDefault(); pause(); setT(Math.floor(S.t) + map[e.key]); }
+  else if (e.key === "Home") { e.preventDefault(); pause(); setT(0); }
+  else if (e.key === "End") { e.preventDefault(); pause(); setT(END); }
+  else if (e.key === " ") { e.preventDefault(); S.playing ? pause() : play(); }
+});
+$$("[data-jump]").forEach(b => b.addEventListener("click", () => { pause(); setT(+b.dataset.jump); }));
+$("#resetBtn").addEventListener("click", () => { pause(); S.over = {}; S.dec = {}; S.user = []; stack.dismissed.clear(); setTab("door"); setT(0); render(true); });
+
+/* ---------- host/guest switch ---------- */
+const stage = $("#stage");
+$$(".seg-sw button").forEach(b => b.addEventListener("click", () => { const g = b.dataset.show === "guest"; stage.classList.toggle("show-guest", g); $$(".seg-sw button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }));
+
+/* islands keep animating their transient states even when paused */
+setInterval(() => { if (!S.playing) tickIslands(S.t); }, 400);
+
+render(true);
+if (!REDUCED) setTimeout(() => { if (!S.playing && S.t === 0) play(); }, 1100);
+
+/* ---------- wallet passes (stacked-card fan adapted from #39534) ---------- */
+const PASSES = [
+  { id: "w-elza", name: "Elza Bērziņa", age: "7", bg: "linear-gradient(140deg,#ff4d8d,#ff7a59)", al: "None", by: "Andris (dad)", t: "18:45" },
+  { id: "w-oskars", name: "Oskars Bērziņš", age: "4 · sibling", bg: "linear-gradient(140deg,#6d4aff,#9b7bff)", al: "None", by: "Andris (dad)", t: "18:45" },
+  { id: "w-markuss", name: "Markuss Ozoliņš", age: "7", bg: "linear-gradient(140deg,#1fbfb8,#11847f)", al: "Nuts", by: "Grandma", t: "18:40" },
+  { id: "w-roberts", name: "Roberts Kalniņš", age: "6", bg: "linear-gradient(140deg,#ffb547,#ff7a59)", al: "None", by: "Mum", t: "18:30" }
+];
+function qr(seed) {
+  let h = 2166136261; for (const c of seed) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const rnd = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; };
+  const n = 21; let r = "";
+  const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#1b1340"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#1b1340"/>`;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const inF = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12); if (!inF && rnd() > .52) r += `<rect x="${x}" y="${y}" width="1" height="1"/>`; }
+  return `<svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><g fill="#1b1340">${r}</g>${finder(0, 0)}${finder(14, 0)}${finder(0, 14)}</svg>`;
+}
+class Wallet {
+  constructor(root) {
+    this.root = root; this.list = $("#wList", root); this.toggle = $("#wToggle", root);
+    this.order = PASSES.map(p => p.id); this.lis = new Map(); this.sw = new Swiper(); this.moving = new Set();
+    this.hovered = this.focused = this.pinned = false;
+    PASSES.forEach(p => {
+      const li = document.createElement("li");
+      li.innerHTML = `<div class="w-swipe"><article class="pass" tabindex="0" style="background:${p.bg}" aria-label="Guest pass for ${p.name}"><div class="p-top"><b>digi.party</b><span>Guest pass</span></div><div class="p-body"><div><div class="p-name">${p.name.replace(" ", "<br>")}</div><div class="p-sub">Marta's 7th · Sat 14 June · 14:30</div></div><span class="qr">${qr(p.id)}</span></div><div class="p-fields"><div><small>Age</small><span>${p.age}</span></div><div><small>Allergies</small><span>${p.al}</span></div><div><small>Pick-up</small><span>${p.t} · ${p.by}</span></div></div></article></div>`;
+      const sw = li.firstChild, card = sw.firstChild;
+      this.sw.nodes.set(p.id, sw);
+      this.sw.bind(sw, p.id, (id) => this.order[0] === id && !this.moving.has(id), (id, dir, v) => this.cycle(id, dir, v), (id) => this.tap(id));
+      card.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.tap(p.id); }
+        else if ((e.key === "ArrowRight" || e.key === "ArrowDown") && this.order[0] === p.id) { e.preventDefault(); this.cycle(p.id, 1, 0); }
+      });
+      this.lis.set(p.id, li); this.list.appendChild(li);
+    });
+    root.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { this.hovered = true; this.layout(); } });
+    root.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { this.hovered = false; this.layout(); } });
+    this.toggle.addEventListener("click", () => { this.pinned = !this.pinned; this.layout(); });
+    $("#wNext").addEventListener("click", () => this.cycle(this.order[0], 1, 0));
+    $("#wPrev").addEventListener("click", () => { this.order.unshift(this.order.pop()); this.layout(); });
+    window.addEventListener("resize", () => this.layout());
+    this.layout();
+  }
+  get expanded() { return this.hovered || this.pinned; }
+  tap(id) {
+    if (this.order[0] !== id) { this.order.splice(this.order.indexOf(id), 1); this.order.unshift(id); this.pinned = false; this.hovered = false; }
+    else this.pinned = !this.pinned;
+    this.layout();
+  }
+  cycle(id, dir, v) {
+    if (this.moving.has(id)) return; this.moving.add(id);
+    this.sw.fly(id, dir, v, () => {
+      this.order.splice(this.order.indexOf(id), 1); this.order.push(id);
+      const n = this.sw.nodes.get(id); this.sw.x.set(id, 0);
+      n.style.transition = "none"; n.style.transform = ""; n.style.opacity = "0";
+      this.layout(); void n.offsetWidth;
+      n.style.transition = "opacity .35s var(--ease-out)"; n.style.opacity = "1";
+      this.moving.delete(id);
+      const front = this.lis.get(this.order[0]).querySelector("article"); if (this.root.contains(document.activeElement)) front.focus({ preventScroll: true });
+    });
+  }
+  layout() {
+    const n = this.order.length, exp = this.expanded, STRIP = 58, WPEEK = 14, VB = 3;
+    const H = this.lis.get(this.order[0]).offsetHeight || 236;
+    const behind = Math.min(n - 1, VB);
+    this.list.style.height = (exp ? H + (n - 1) * STRIP : H + behind * WPEEK) + "px";
+    this.order.forEach((id, depth) => {
+      const li = this.lis.get(id);
+      const y = exp ? (n - 1 - depth) * STRIP : (behind - Math.min(depth, VB)) * WPEEK;
+      const sc = exp ? 1 : 1 - Math.min(depth, VB) * .05;
+      li.style.transform = `translateY(${y}px) scale(${sc})`;
+      li.style.zIndex = String(n - depth);
+      li.querySelector("article").classList.toggle("muted", depth > 0);
+      li.querySelector("article").tabIndex = depth === 0 ? 0 : (exp ? 0 : -1);
+    });
+    this.toggle.textContent = exp ? "Stack" : "Fan out";
+    this.toggle.setAttribute("aria-expanded", String(exp));
+  }
+}
+new Wallet($("#wallet"));
+
+/* ---------- pick-up ---------- */
+const pu = { who: "Andris (dad)", other: "", slot: "1845", late: 0, sms: true };
+const dvTime = new Digits($("#dvTime"), { value: "18:45", enterY: 26, enterBlur: 12 });
+function renderPu() {
+  let mins = +pu.slot.slice(0, 2) * 60 + +pu.slot.slice(2) + pu.late;
+  dvTime.set(String(Math.floor(mins / 60)).padStart(2, "0") + ":" + String(mins % 60).padStart(2, "0"));
+  const who = pu.who === "other" ? (pu.other.trim() || "another adult") : pu.who;
+  $("#dvBy").textContent = who;
+  const note = $("#dvNote");
+  note.classList.toggle("late", pu.late > 0);
+  note.innerHTML = pu.late > 0 ? `${ic("clock")}<span>Running ${pu.late} min late — you were notified at ${pu.slot.slice(0, 2)}:${pu.slot.slice(2)}</span>` : pu.who === "other" ? `${ic("lock")}<span>Not a parent on the list — ask them to show the pass</span>` : `${ic("bell")}<span>${pu.sms ? "Dad gets a reminder 10 minutes before" : "No reminder set"} · Markuss has a nut allergy, not Elza</span>`;
+  $("#puOther").hidden = pu.who !== "other";
+}
+function optGroup(sel, key) { $$(sel + " .opt").forEach(b => b.addEventListener("click", () => { pu[key] = b.dataset.v; $$(sel + " .opt").forEach(x => x.setAttribute("aria-pressed", String(x === b))); if (key === "who" && pu.who === "other") setTimeout(() => $("#puOther").focus(), 0); renderPu(); })); }
+optGroup("#puWho", "who"); optGroup("#puSlot", "slot");
+$("#puOther").addEventListener("input", e => { pu.other = e.target.value; renderPu(); });
+$("#puSms").addEventListener("click", e => { pu.sms = !pu.sms; e.currentTarget.setAttribute("aria-checked", String(pu.sms)); renderPu(); });
+$("#puLate").addEventListener("click", () => { pu.late = Math.min(pu.late + 15, 45); renderPu(); });
+$("#puOnTime").addEventListener("click", () => { pu.late = 0; renderPu(); });
+renderPu();
+
+/* ---------- privacy ---------- */
+const PRIV = {
+  guest: { url: "digi.party/p/k7m2-wq9x", html: `<div class="b-view"><div class="eyebrow">You're invited</div><div class="pp-h">Marta turns 7</div><div class="pp-meta"><span>Sat 14 June, 14:30–19:00</span><span>Ozoliņi home, Rīga</span><span>RSVP: 12 yes</span></div><div class="pp-photos">${["cake", "star", "map", "music"].map(a => thumb({ art: a })).join("")}</div><div class="pp-lock">${ic("check")}Full page: address, wishlist, run of show and approved photos.</div></div>` },
+  stranger: { url: "digi.party/p/k7m2-wq9x", html: `<div class="b-view"><div class="eyebrow">A private party</div><div class="pp-h">M. turns 7</div><div class="pp-meta"><span>Saturday afternoon</span><span class="blur">Hidden street 00</span><span>Guest list hidden</span></div><div class="pp-photos">${[0, 1, 2, 3].map(() => `<span class="thumb" style="background:#ece8fa">${ic("lock").replace('aria-hidden="true"', 'aria-hidden="true" style="color:#b7aee0"')}</span>`).join("")}</div><div class="pp-lock">${ic("lock")}Not on the guest list — ask the family that sent you the link.</div></div>` },
+  search: { url: "search: “marta birthday rīga”", html: `<div class="b-view serp"><div class="q">marta birthday party rīga 14 june</div><div class="r"><b>Kids' party venues in Rīga</b>Some unrelated venue listing…</div><div class="r"><b>Birthday cake ideas for 7 year olds</b>An unrelated recipe blog…</div><div class="pp-lock">${ic("lock")}No digi.party pages here — every party page is sent with noindex.</div></div>` }
+};
+function setPriv(v) { $("#bUrl").textContent = PRIV[v].url; $("#bBody").innerHTML = PRIV[v].html; $$("#privTabs .opt").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v))); }
+$$("#privTabs .opt").forEach(b => b.addEventListener("click", () => setPriv(b.dataset.v)));
+setPriv("guest");
+})();
+</script>
+</body>
+</html>
