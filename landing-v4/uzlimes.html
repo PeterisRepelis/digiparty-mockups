@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi.party · Uzlīmes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gluten:wght@500;700;800&family=Patrick+Hand&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe6;--lilac:#c9b6ee;--lilac-d:#8f74cf;--butter:#fbe08a;--pink:#f7a8c4;--pink-d:#e2668f;--mint:#a8e0c8;--mint-d:#4fae86;--sky:#9fcdf2;--orange:#fb9b5a;--ink:#3b2f5c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:hidden}
+body{background-image:linear-gradient(rgba(143,116,207,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(143,116,207,.08) 1px,transparent 1px);background-size:28px 28px}
+h1,h2,h3{font-family:Gluten,cursive;margin:0;line-height:1;font-weight:800}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px dashed var(--pink-d);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.hand{font-family:"Patrick Hand",cursive}
+.stk{filter:drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 8px rgba(59,47,92,.22))}
+header{padding:20px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Gluten;font-weight:800;font-size:28px;display:flex;align-items:center;gap:8px}
+.logo .dot{width:28px;height:28px;border-radius:50%;background:var(--pink);display:inline-block}
+.nav{display:flex;gap:10px}
+.nav a{padding:6px 14px;border-radius:999px;font-weight:800;font-size:15px;background:#fff;border:2px solid var(--ink)}
+.nav a.go{background:var(--ink);color:#fff}
+.hero{padding:40px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(54px,7vw,94px);letter-spacing:-.01em}
+.hero h1 .hl{background:var(--butter);padding:0 12px;border-radius:14px;display:inline-block;transform:rotate(-2deg)}
+.hero h1 .p{color:var(--pink-d)}
+.hero p{font-size:19px;max-width:440px;margin:20px 0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lilac-d);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-weight:800;font-size:16px;box-shadow:0 5px 0 #6a51ad;transition:.15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pk{background:var(--pink-d);box-shadow:0 5px 0 #b84a6f}
+.tape{position:absolute;width:110px;height:30px;background:rgba(251,224,138,.8);transform:rotate(-8deg);box-shadow:0 1px 3px rgba(0,0,0,.08);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px)}
+/* sticker board */
+.board{position:relative}
+.inv{position:relative;background:#fff;border-radius:26px;aspect-ratio:4/5;max-width:440px;margin:0 auto;padding:40px 30px;text-align:center;box-shadow:0 30px 50px -30px rgba(59,47,92,.45);overflow:hidden;touch-action:none}
+.inv::before{content:"";position:absolute;inset:14px;border:3px dashed var(--lilac);border-radius:18px;pointer-events:none}
+.inv .hand{font-size:30px;color:var(--lilac-d)}
+.inv h2{font-size:64px;color:var(--pink-d);margin:6px 0}
+.inv .meta{font-weight:800}
+.inv .placed{position:absolute;cursor:grab;user-select:none;touch-action:none}
+.inv .placed:active{cursor:grabbing}
+.tray{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;background:#fff;border:2px dashed var(--lilac-d);border-radius:20px;padding:12px}
+.tray button{border:0;background:none;padding:2px;transition:transform .2s}
+.tray button:hover{transform:rotate(-8deg) scale(1.1)}
+.tray-lab{text-align:center;font-family:"Patrick Hand";font-size:22px;margin-top:10px}
+/* feature stickers */
+.feat{padding:80px 0}
+.feat h2{font-size:56px;text-align:center}
+.feat h2 span{color:var(--mint-d)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:50px}
+.fc{border-radius:30px;padding:28px 22px;position:relative;transition:transform .3s}
+.fc:nth-child(odd){transform:rotate(-2deg)}.fc:nth-child(even){transform:rotate(2deg) translateY(16px)}
+.fc:hover{transform:rotate(0) translateY(-6px)}
+.fc h3{font-size:28px;margin:14px 0 8px}
+.fc p{margin:0;font-size:15px}
+.fc .ico{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center}
+/* album */
+.album{padding:80px 0;background:var(--lilac);position:relative;overflow:hidden}
+.album .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+.album h2{font-size:52px}
+.polas{position:relative;height:420px}
+.pola{position:absolute;width:210px;background:#fff;padding:12px 12px 44px;box-shadow:0 18px 30px -16px rgba(0,0,0,.4);transition:transform .3s}
+.pola:hover{z-index:5;transform:scale(1.06) rotate(0)!important}
+.pola .ph{aspect-ratio:1;display:grid;place-items:center}
+.pola .cap{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:"Patrick Hand";font-size:20px}
+.lock{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;margin-top:16px}
+/* notes */
+.notes{padding:80px 0}
+.notes h2{font-size:52px;text-align:center;margin-bottom:40px}
+.ngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.note{padding:26px 22px 22px;position:relative;box-shadow:0 14px 24px -16px rgba(0,0,0,.35);font-size:16px}
+.note b{font-family:Gluten;font-size:22px;display:block;margin-bottom:6px;line-height:1.1}
+.note:nth-child(3n+1){background:var(--butter);transform:rotate(-1.5deg)}.note:nth-child(3n+2){background:var(--mint);transform:rotate(1deg)}.note:nth-child(3n){background:var(--pink);transform:rotate(-.5deg)}
+.note .tape{top:-12px;left:calc(50% - 55px)}
+footer{padding:70px 0;text-align:center}
+footer h2{font-size:58px;margin-bottom:22px}
+footer h2 span{color:var(--lilac-d)}
+@media(max-width:880px){.hero .wrap,.album .wrap{grid-template-columns:1fr}.cards,.ngrid{grid-template-columns:1fr 1fr}.nav a:not(.go){display:none}.polas{height:380px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-star" viewBox="0 0 100 100"><path fill="#fbe08a" d="M50 4l13 30 33 3-25 22 8 33-29-17-29 17 8-33L4 37l33-3z"/></symbol>
+  <symbol id="s-rainbow" viewBox="0 0 120 70"><path d="M10 66a50 50 0 0 1 100 0" fill="none" stroke="#f7a8c4" stroke-width="14"/><path d="M24 66a36 36 0 0 1 72 0" fill="none" stroke="#fbe08a" stroke-width="14"/><path d="M38 66a22 22 0 0 1 44 0" fill="none" stroke="#a8e0c8" stroke-width="14"/></symbol>
+  <symbol id="s-cake" viewBox="0 0 100 100"><rect x="18" y="50" width="64" height="38" rx="8" fill="#f7a8c4"/><path d="M18 62q8 8 16 0t16 0 16 0 16 0" fill="#fff"/><rect x="47" y="30" width="6" height="20" fill="#9fcdf2"/><path d="M50 14c6 8 6 12 0 16-6-4-6-8 0-16z" fill="#fb9b5a"/></symbol>
+  <symbol id="s-balloon" viewBox="0 0 70 110"><ellipse cx="35" cy="36" rx="28" ry="33" fill="#c9b6ee"/><path d="M35 69q-6 14 3 22t-3 18" stroke="#3b2f5c" stroke-width="2" fill="none"/><ellipse cx="25" cy="24" rx="6" ry="9" fill="#fff" opacity=".5"/></symbol>
+  <symbol id="s-flower" viewBox="0 0 100 100"><g fill="#fb9b5a"><circle cx="50" cy="22" r="20"/><circle cx="78" cy="42" r="20"/><circle cx="68" cy="76" r="20"/><circle cx="32" cy="76" r="20"/><circle cx="22" cy="42" r="20"/></g><circle cx="50" cy="54" r="15" fill="#fbe08a"/></symbol>
+  <symbol id="s-dino" viewBox="0 0 120 90"><path d="M10 70c0-20 20-34 44-34 6-20 22-30 36-24 12 5 14 18 6 24-6 4-12 2-14 8 10 4 18 14 20 26z" fill="#a8e0c8"/><circle cx="92" cy="20" r="4" fill="#3b2f5c"/><rect x="34" y="66" width="10" height="20" rx="4" fill="#a8e0c8"/><rect x="66" y="66" width="10" height="20" rx="4" fill="#a8e0c8"/><path d="M40 36l6-10 6 8 6-10 6 10" fill="#4fae86"/></symbol>
+</svg>
+
+<header><div class="wrap"><a class="logo" href="#"><span class="dot"></span>digi.party</a><nav class="nav"><a href="#ko">Ko var</a><a href="#albums">Albums</a><a href="#">Veikals</a><a class="go" href="#">Sākt</a></nav></div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Ielūgums,<br>ko <span class="hl">izrotā</span><br><span class="p">pats bērns</span></h1>
+      <p>Uzlīmes, krāsas un vārds. Pēc tam ielūgums kļūst par ballītes lapu ar atbildēm, dāvanu sarakstu un kopīgu foto albumu.</p>
+      <a class="btn" href="#">Izrotāt savu ielūgumu ✦</a>
+      <p class="hand" style="font-size:22px;margin-top:18px">← pamēģini: velc uzlīmes uz kartītes</p>
+    </div>
+    <div class="board">
+      <span class="tape" style="top:-10px;left:40px;z-index:3"></span>
+      <div class="inv" id="inv">
+        <div class="hand">tu esi ielūgts uz</div>
+        <h2>Lūcijas<br>6. dz.d.!</h2>
+        <div class="meta">Svētdien, 22. februārī · 12:00<br>Jūrmala, Dubultu prospekts 8</div>
+        <svg class="placed stk" data-s="s-rainbow" style="left:30px;bottom:60px;width:120px;height:70px"><use href="#s-rainbow"/></svg>
+        <svg class="placed stk" data-s="s-star" style="right:40px;top:40px;width:54px;height:54px;transform:rotate(14deg)"><use href="#s-star"/></svg>
+        <svg class="placed stk" data-s="s-cake" style="right:40px;bottom:40px;width:90px;height:90px"><use href="#s-cake"/></svg>
+      </div>
+      <div class="tray" id="tray" aria-label="Uzlīmju lapa">
+        <button data-s="s-star" data-w="54" data-h="54" aria-label="Zvaigzne"><svg class="stk" width="44" height="44"><use href="#s-star"/></svg></button>
+        <button data-s="s-balloon" data-w="50" data-h="80" aria-label="Balons"><svg class="stk" width="30" height="48"><use href="#s-balloon"/></svg></button>
+        <button data-s="s-flower" data-w="60" data-h="60" aria-label="Zieds"><svg class="stk" width="44" height="44"><use href="#s-flower"/></svg></button>
+        <button data-s="s-dino" data-w="100" data-h="76" aria-label="Dinozaurs"><svg class="stk" width="58" height="44"><use href="#s-dino"/></svg></button>
+        <button data-s="s-rainbow" data-w="110" data-h="64" aria-label="Varavīksne"><svg class="stk" width="60" height="36"><use href="#s-rainbow"/></svg></button>
+        <button data-s="s-cake" data-w="80" data-h="80" aria-label="Kūka"><svg class="stk" width="44" height="44"><use href="#s-cake"/></svg></button>
+      </div>
+      <div class="tray-lab">uzspied, lai pieliktu · velc, lai pārvietotu · dubultklikšķis noņem</div>
+    </div>
+  </div>
+</section>
+
+<section class="feat" id="ko">
+  <div class="wrap">
+    <h2>Viss, kas vajadzīgs, <span>nekā lieka</span></h2>
+    <div class="cards">
+      <div class="fc" style="background:var(--pink)"><div class="ico"><svg class="stk" width="40" height="40"><use href="#s-balloon"/></svg></div><h3>Atbildes</h3><p>Viesi atzīmē „nāksim” vienā pieskārienā, tu redzi skaitu un alerģijas.</p></div>
+      <div class="fc" style="background:var(--butter)"><div class="ico"><svg class="stk" width="40" height="40"><use href="#s-star"/></svg></div><h3>Dāvanas</h3><p>Vēlmju saraksts, kur katrs rezervē savu. Bez trim vienādiem lego.</p></div>
+      <div class="fc" style="background:var(--mint)"><div class="ico"><svg class="stk" width="44" height="34"><use href="#s-dino"/></svg></div><h3>Programma</h3><p>Kas notiek kad, lai vecāki zina, kad bērnus savākt.</p></div>
+      <div class="fc" style="background:var(--sky)"><div class="ico"><svg class="stk" width="40" height="40"><use href="#s-cake"/></svg></div><h3>Darbnīca</h3><p>Īstas uzlīmes, galda kartītes un maisiņi ar viesu vārdiem pa pastu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="album" id="albums">
+  <div class="wrap">
+    <div>
+      <p class="hand" style="font-size:26px;margin:0">pēc ballītes</p>
+      <h2>Visu vecāku bildes vienā albumā</h2>
+      <p>Neviens vairs nesūta 80 bildes klases čatā. Katrs ielādē savas, tu izlem, ko redz pārējie.</p>
+      <span class="lock">● Redz tikai uzaicinātie</span>
+    </div>
+    <div class="polas">
+      <div class="pola" style="left:4%;top:30px;transform:rotate(-8deg)"><div class="ph" style="background:var(--butter)"><svg class="stk" width="100" height="100"><use href="#s-cake"/></svg></div><span class="cap">sveču brīdis</span></div>
+      <div class="pola" style="left:34%;top:0;transform:rotate(4deg)"><span class="tape" style="top:-14px;left:50px"></span><div class="ph" style="background:var(--mint)"><svg class="stk" width="130" height="98"><use href="#s-dino"/></svg></div><span class="cap">dino medības</span></div>
+      <div class="pola" style="left:60%;top:110px;transform:rotate(-3deg)"><div class="ph" style="background:var(--pink)"><svg class="stk" width="70" height="110"><use href="#s-balloon"/></svg></div><span class="cap">baloni visur!</span></div>
+      <div class="pola" style="left:24%;top:200px;transform:rotate(7deg)"><div class="ph" style="background:var(--sky)"><svg class="stk" width="130" height="76"><use href="#s-rainbow"/></svg></div><span class="cap">+46 bildes</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="notes">
+  <div class="wrap">
+    <h2>Vecāki bieži jautā</h2>
+    <div class="ngrid">
+      <div class="note"><span class="tape"></span><b>Vai viesiem jāreģistrējas?</b>Nē. Viņi atver saiti un atbild. Konts vajadzīgs tikai tam, kurš rīko ballīti.</div>
+      <div class="note"><span class="tape"></span><b>Cik tas maksā?</b>Ielūgums un atbildes ir bez maksas. Maksā tikai par drukātām lietām no darbnīcas.</div>
+      <div class="note"><span class="tape"></span><b>Vai der arī pieaugušo ballītei?</b>Jā. Tēmas ir arī kāzām, jubilejām un vakarēm ar draugiem.</div>
+    </div>
+  </div>
+</section>
+
+<footer><h2>Gatavs <span>līmēt?</span></h2><a class="btn pk" href="#">Izveidot ielūgumu</a></footer>
+
+<script>
+const inv=document.getElementById('inv');
+function bind(el){let sx,sy,ox,oy;el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);const r=inv.getBoundingClientRect(),b=el.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=b.left-r.left;oy=b.top-r.top;el.style.left=ox+'px';el.style.top=oy+'px';el.style.right='auto';el.style.bottom='auto';el.style.zIndex=10;
+ el.onpointermove=m=>{el.style.left=ox+m.clientX-sx+'px';el.style.top=oy+m.clientY-sy+'px'};el.onpointerup=()=>{el.onpointermove=null}});
+ el.addEventListener('dblclick',()=>el.remove())}
+inv.querySelectorAll('.placed').forEach(bind);
+document.querySelectorAll('#tray button').forEach(b=>b.onclick=()=>{const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),u=document.createElementNS(ns,'use');u.setAttribute('href','#'+b.dataset.s);s.appendChild(u);s.setAttribute('class','placed stk');const w=+b.dataset.w,h=+b.dataset.h;s.style.cssText=`width:${w}px;height:${h}px;left:${40+Math.random()*(inv.clientWidth-w-80)}px;top:${40+Math.random()*(inv.clientHeight-h-80)}px;transform:rotate(${(Math.random()*30-15).toFixed(0)}deg)`;inv.appendChild(s);bind(s)});
+</script>
+</body>
+</html>

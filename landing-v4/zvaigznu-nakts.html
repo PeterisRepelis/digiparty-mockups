@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi.party · Zvaigžņu nakts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#4a74b0;--bg-d:#355a91;--cream:#fff6ea;--coral:#f37b63;--mustard:#f7b733;--teal:#79c9b9;--pink:#f6b3c0;--sky:#9cc2ec;--ink:#22355e}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:#fff;font:18px/1.6 Nunito,system-ui,sans-serif;overflow-x:hidden;transition:background .6s}
+h1,h2,h3,.logo,.btn,.lab,.count b,.sc-head b{font-family:Grandstander,sans-serif}h1,h2,h3{margin:0;line-height:.95;font-weight:800}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.script{font-family:"Kaushan Script",cursive;font-weight:400}
+.sky-bg{position:fixed;inset:0;pointer-events:none;z-index:0}
+.sky-bg i{position:absolute;color:#fff;font-style:normal;opacity:.7;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2;transform:scale(.7)}}
+main,header,footer{position:relative;z-index:1}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:22px 24px}
+.logo{font-weight:800;font-size:26px;display:flex;gap:8px;align-items:center}
+.logo svg{width:30px}
+.nav{display:flex;gap:24px;font-weight:700}
+.nav a{opacity:.85}.nav a:hover{opacity:1;color:var(--mustard)}
+.pill{background:var(--cream);color:var(--ink);padding:6px 18px;border-radius:999px;font-weight:800}
+.hero{padding:40px 0 90px;text-align:center;position:relative}
+.hero .script{font-size:clamp(34px,4vw,52px);color:var(--pink);display:block;margin-bottom:-6px}
+.hero h1{font-size:clamp(70px,11vw,150px);letter-spacing:-.02em}
+.hero h1 span:nth-child(4n+1){color:var(--coral)}.hero h1 span:nth-child(4n+2){color:var(--mustard)}.hero h1 span:nth-child(4n+3){color:var(--teal)}.hero h1 span:nth-child(4n){color:var(--pink)}
+.hero p{max-width:560px;margin:18px auto 26px;font-size:20px;opacity:.92}
+.btn{display:inline-block;background:var(--mustard);color:var(--ink);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:15px;padding:14px 28px;border-radius:999px;border:0;box-shadow:0 6px 0 #c98d12;transition:.15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.cr{background:var(--cream);box-shadow:0 6px 0 #d8c7ae}
+.shape{position:absolute;pointer-events:none}
+.count{display:inline-flex;gap:14px;margin-top:40px;background:rgba(255,255,255,.12);border-radius:24px;padding:14px 20px;align-items:center}
+.count div{background:var(--cream);color:var(--ink);border-radius:16px;min-width:74px;padding:6px 10px}
+.count b{display:block;font-size:36px;line-height:1}
+.count small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+/* themes as shapes */
+.adv{background:var(--cream);color:var(--ink);padding:90px 0;border-radius:60px 60px 0 0;text-align:center}
+.adv .script{font-size:44px;color:var(--coral);display:block}
+.adv h2{font-size:clamp(48px,6vw,76px)}
+.shp{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:46px}
+.shp button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:14px;transition:transform .3s}
+.shp button:hover{transform:translateY(-8px)}
+.shp svg{width:140px;height:140px;transition:transform .4s}
+.shp button[aria-pressed=true] svg{transform:rotate(-10deg) scale(1.08)}
+.shp .lab{background:var(--ink);color:#fff;font-weight:800;letter-spacing:.2em;font-size:13px;padding:4px 16px;text-transform:uppercase}
+.shp button[aria-pressed=true] .lab{background:var(--coral)}
+.shp p{margin:0;font-size:15px;max-width:200px;opacity:.75}
+/* planner */
+.plan{background:var(--cream);color:var(--ink);padding:20px 0 100px}
+.plan .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.plan h2{font-size:54px;margin-bottom:12px}
+.plan h2 em{font-style:normal;color:var(--bg)}
+.moon{position:relative;width:min(360px,80vw);aspect-ratio:1;margin:0 auto}
+.moon svg{width:100%;height:100%}
+.moon .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.moon .pct b{font-size:72px;line-height:1;color:var(--ink)}
+.list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.list label{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:12px 16px;cursor:pointer;border:2px solid transparent;transition:.2s}
+.list input{appearance:none;width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);flex:none;display:grid;place-items:center;margin:0}
+.list input:checked{background:var(--teal);border-color:var(--teal)}
+.list input:checked::after{content:"✓";color:#fff;font-weight:800;font-size:16px}
+.list label:has(input:checked){border-color:var(--teal)}
+.list label:has(input:checked) span{text-decoration:line-through;opacity:.55}
+.list small{margin-left:auto;font-weight:700;font-size:13px;color:var(--bg);white-space:nowrap}
+/* two views */
+.views{padding:100px 0;text-align:center}
+.views h2{font-size:56px}
+.views h2 .script{color:var(--mustard);font-weight:400}
+.tog{display:inline-flex;background:rgba(255,255,255,.15);border-radius:999px;padding:6px;margin:26px 0 40px}
+.tog button{border:0;background:none;padding:10px 22px;border-radius:999px;font-weight:800}
+.tog button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.stage{display:grid;grid-template-columns:1fr 300px 1fr;gap:40px;align-items:center;text-align:left}
+.phone{width:300px;height:600px;border-radius:46px;background:var(--ink);padding:11px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.screen{height:100%;border-radius:36px;background:var(--cream);color:var(--ink);overflow:hidden;padding:44px 18px 18px;position:relative}
+.screen .v{position:absolute;inset:44px 18px 18px;transition:opacity .35s,transform .35s}
+.screen .v[hidden]{display:block;opacity:0;transform:translateX(20px);pointer-events:none}
+.sc-head{border-radius:24px;padding:18px;text-align:center;color:#fff}
+.sc-head .script{font-size:24px}
+.sc-head b{font-size:32px;display:block;line-height:1}
+.row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:15px;font-weight:600}
+.chip{font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px}
+.big-rsvp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.big-rsvp span{border-radius:14px;padding:12px;text-align:center;font-weight:800}
+.bars{display:flex;gap:6px;align-items:flex-end;height:70px;margin-top:12px;background:#fff;border-radius:14px;padding:10px}
+.bars i{flex:1;border-radius:6px 6px 0 0}
+.side h3{font-size:28px;margin-bottom:6px;color:var(--mustard)}
+.side p{margin:0 0 22px;opacity:.9}
+footer{background:var(--coral);padding:70px 0;text-align:center;position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:-28px;height:30px;background:radial-gradient(circle at 30px 30px,var(--coral) 29px,transparent 30px) 0 0/60px 30px repeat-x}
+footer h2{font-size:60px;margin-bottom:20px}
+@media(max-width:880px){.shp{grid-template-columns:1fr 1fr}.plan .wrap{grid-template-columns:1fr}.stage{grid-template-columns:1fr;justify-items:center}.nav{display:none}}
+</style>
+</head>
+<body>
+<div class="sky-bg" id="sky" aria-hidden="true"></div>
+<header><div class="wrap"><a class="logo" href="#"><svg viewBox="0 0 100 100"><path fill="#f7b733" d="M60 8a42 42 0 1 0 32 64A36 36 0 0 1 60 8z"/></svg>digi.party</a><nav class="nav"><a href="#temas">Tēmas</a><a href="#plans">Plāns</a><a href="#skati">Kā izskatās</a><a href="#">Veikals</a></nav><a class="pill" href="#">Ienākt</a></div></header>
+<main>
+<section class="hero">
+  <svg class="shape" style="left:4%;top:10px;width:170px" viewBox="0 0 100 100"><path fill="#f6b3c0" d="M20 40c0-22 20-30 36-20 10-14 34-8 34 12 14 6 10 30-6 32-4 18-28 22-38 10-18 6-34-10-26-34z"/></svg>
+  <svg class="shape" style="right:5%;top:30px;width:130px" viewBox="0 0 100 100"><path fill="#f37b63" d="M86 14 14 50l72 36c10-24 10-48 0-72z" stroke="#f37b63" stroke-width="12" stroke-linejoin="round"/></svg>
+  <svg class="shape" style="left:10%;bottom:20px;width:150px" viewBox="0 0 100 100"><path fill="none" stroke="#79c9b9" stroke-width="20" d="M14 100V58a36 36 0 0 1 72 0v42"/></svg>
+  <svg class="shape" style="right:9%;bottom:40px;width:120px" viewBox="0 0 100 100"><g fill="#f7b733"><ellipse cx="50" cy="22" rx="12" ry="22"/><ellipse cx="50" cy="78" rx="12" ry="22"/><ellipse cx="22" cy="50" rx="22" ry="12"/><ellipse cx="78" cy="50" rx="22" ry="12"/><ellipse cx="30" cy="30" rx="10" ry="20" transform="rotate(-45 30 30)"/><ellipse cx="70" cy="70" rx="10" ry="20" transform="rotate(-45 70 70)"/><ellipse cx="70" cy="30" rx="10" ry="20" transform="rotate(45 70 30)"/><ellipse cx="30" cy="70" rx="10" ry="20" transform="rotate(45 30 70)"/></g></svg>
+  <div class="wrap">
+    <span class="script">izvēlies savu</span>
+    <h1 id="h1">piedzīvojumu</h1>
+    <p>Pidžamu ballīte, dino ekspedīcija vai varavīksnes dārzs. Digi.party sagatavo ielūgumu, savāc atbildes un atgādina, kas vēl jāizdara.</p>
+    <a class="btn" href="#temas">Sākt plānot</a>
+    <div><div class="count" aria-label="Līdz ballītei"><span style="font-weight:700">Līdz Rūdolfa ballītei:</span><div><b id="cd">9</b><small>dienas</small></div><div><b id="ch">14</b><small>stundas</small></div><div><b id="cm">32</b><small>minūtes</small></div></div></div>
+  </div>
+</section>
+
+<section class="adv" id="temas">
+  <div class="wrap">
+    <span class="script">četras formas, četras noskaņas</span>
+    <h2>Kāda būs ballīte?</h2>
+    <div class="shp" role="group" aria-label="Tēmas">
+      <button data-bg="#4a74b0" aria-pressed="true"><svg viewBox="0 0 100 100"><path fill="#9cc2ec" d="M24 34c4-20 34-24 42-6 18-4 30 16 20 30 10 14-6 32-22 26-10 14-36 10-40-6-18-2-22-28 0-44z"/></svg><span class="lab">Pidžamas</span><p>Nakts zvaigznes, filmas un kakao.</p></button>
+      <button data-bg="#3f8f7f" aria-pressed="false"><svg viewBox="0 0 100 100"><path fill="#f37b63" d="M86 14 14 50l72 36c10-24 10-48 0-72z" stroke="#f37b63" stroke-width="12" stroke-linejoin="round"/></svg><span class="lab">Dino</span><p>Kauliņu meklēšana un vulkāna kūka.</p></button>
+      <button data-bg="#c4677a" aria-pressed="false"><svg viewBox="0 0 100 100"><path fill="none" stroke="#79c9b9" stroke-width="22" d="M14 100V58a36 36 0 0 1 72 0v42"/></svg><span class="lab">Varavīksne</span><p>Krītiņi, ziedi un pikniks dārzā.</p></button>
+      <button data-bg="#c98a1e" aria-pressed="false"><svg viewBox="0 0 100 100"><g fill="#f7b733"><ellipse cx="50" cy="22" rx="12" ry="22"/><ellipse cx="50" cy="78" rx="12" ry="22"/><ellipse cx="22" cy="50" rx="22" ry="12"/><ellipse cx="78" cy="50" rx="22" ry="12"/><ellipse cx="30" cy="30" rx="10" ry="20" transform="rotate(-45 30 30)"/><ellipse cx="70" cy="70" rx="10" ry="20" transform="rotate(-45 70 70)"/><ellipse cx="70" cy="30" rx="10" ry="20" transform="rotate(45 70 30)"/><ellipse cx="30" cy="70" rx="10" ry="20" transform="rotate(45 30 70)"/></g></svg><span class="lab">Saule</span><p>Vasaras dārza svētki ar burbuļiem.</p></button>
+    </div>
+  </div>
+</section>
+
+<section class="plan" id="plans">
+  <div class="wrap">
+    <div class="moon">
+      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="#e7ddcd"/><circle id="ring" cx="100" cy="100" r="86" fill="none" stroke="#f7b733" stroke-width="18" stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="540" transform="rotate(-90 100 100)" style="transition:stroke-dashoffset .6s"/><circle cx="70" cy="70" r="10" fill="#d6c9b4"/><circle cx="130" cy="135" r="14" fill="#d6c9b4"/><circle cx="140" cy="70" r="6" fill="#d6c9b4"/></svg>
+      <div class="pct"><b id="pct">0%</b><span>gatavs</span></div>
+    </div>
+    <div>
+      <h2>Plāns, kas <em>pats atgādina</em></h2>
+      <p>Katrai ballītei ir savs darāmo darbu saraksts ar termiņiem. Atzīmē, kas izdarīts, un mēness piepildās.</p>
+      <ul class="list" id="list">
+        <li><label><input type="checkbox"><span>Nosūtīt ielūgumu klases čatā</span><small>−14 d.</small></label></li>
+        <li><label><input type="checkbox"><span>Pasūtīt galda kartītes ar vārdiem</span><small>−10 d.</small></label></li>
+        <li><label><input type="checkbox"><span>Atgādināt tiem, kas nav atbildējuši</span><small>−5 d.</small></label></li>
+        <li><label><input type="checkbox"><span>Pārbaudīt alerģijas un pasūtīt kūku</span><small>−3 d.</small></label></li>
+        <li><label><input type="checkbox"><span>Nosūtīt programmu vecākiem</span><small>−1 d.</small></label></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="views" id="skati">
+  <div class="wrap">
+    <h2>Viena ballīte, <span class="script">divi skati</span></h2>
+    <div class="tog" role="group"><button aria-pressed="true" data-v="g">Viesis redz</button><button aria-pressed="false" data-v="h">Saimnieks redz</button></div>
+    <div class="stage">
+      <div class="side"><h3>Viesim</h3><p>Ielūgums, karte, programma un dāvanu saraksts. Atbilde ar vienu pieskārienu, bez konta.</p><h3>Pēc ballītes</h3><p>Kopīgs foto albums, ko redz tikai uzaicinātie.</p></div>
+      <div class="phone"><div class="screen">
+        <div class="v" id="vg">
+          <div class="sc-head" style="background:var(--bg)"><span class="script">pidžamu ballīte</span><b>Rūdolfam 8!</b><small>Pk., 13. dec. · 18:00 – sestd. 11:00</small></div>
+          <div class="row">⌖ Ogre, Mālkalnes pr. 12 <span class="chip" style="background:var(--teal)">karte</span></div>
+          <div class="row">✦ Līdzi: guļammaiss, zeķes</div>
+          <div class="row">♥ Dāvanu saraksts <span class="chip" style="background:var(--pink)">4 brīvas</span></div>
+          <div class="big-rsvp"><span style="background:var(--teal);color:#fff">Nāksim!</span><span style="background:#eee">Nevarēsim</span></div>
+        </div>
+        <div class="v" id="vh" hidden>
+          <div class="sc-head" style="background:var(--coral)"><span class="script">tava ballīte</span><b>11 / 14</b><small>atbildējuši</small></div>
+          <div class="bars" aria-hidden="true"><i style="height:30%;background:var(--sky)"></i><i style="height:55%;background:var(--sky)"></i><i style="height:40%;background:var(--sky)"></i><i style="height:80%;background:var(--teal)"></i><i style="height:95%;background:var(--teal)"></i><i style="height:60%;background:var(--mustard)"></i></div>
+          <div class="row">Nāks <span class="chip" style="background:var(--teal);color:#fff">9</span></div>
+          <div class="row">Nevarēs <span class="chip" style="background:var(--coral);color:#fff">2</span></div>
+          <div class="row">Klusē <span class="chip" style="background:var(--mustard)">3 · atgādināt</span></div>
+          <div class="row">Alerģijas <span class="chip" style="background:var(--pink)">rieksti ×1</span></div>
+        </div>
+      </div></div>
+      <div class="side"><h3>Saimniekam</h3><p>Cik nāks, kas klusē, kādas alerģijas, kurš ko dāvinās. Atgādinājums klusētājiem vienā pogā.</p><h3>Darbnīcā</h3><p>Galda kartītes ar visu viesu vārdiem no saraksta, bez pārrakstīšanas.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><h2>Zvaigznes ir saliktas</h2><a class="btn cr" href="#">Izveidot ballīti</a></div></footer>
+
+<script>
+const H=document.getElementById('h1');H.innerHTML=[...H.textContent].map(c=>`<span>${c}</span>`).join('');
+const sky=document.getElementById('sky');for(let i=0;i<40;i++){const s=document.createElement('i');s.textContent=Math.random()>.5?'✦':'·';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${8+Math.random()*16}px;animation-delay:${(Math.random()*3).toFixed(2)}s`;sky.appendChild(s)}
+const end=Date.now()+((9*24+14)*60+32)*60000;function tick(){const m=Math.max(0,Math.floor((end-Date.now())/60000));cd.textContent=Math.floor(m/1440);ch.textContent=Math.floor(m%1440/60);cm.textContent=m%60}setInterval(tick,10000);tick();
+document.querySelectorAll('.shp button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.shp button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.documentElement.style.setProperty('--bg',b.dataset.bg);document.body.style.background=b.dataset.bg});
+const boxes=[...document.querySelectorAll('#list input')];boxes.forEach(c=>c.onchange=()=>{const p=boxes.filter(x=>x.checked).length/boxes.length;ring.style.strokeDashoffset=540*(1-p);pct.textContent=Math.round(p*100)+'%'});
+document.querySelectorAll('.tog button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tog button').forEach(x=>x.setAttribute('aria-pressed',x===b));vg.hidden=b.dataset.v!=='g';vh.hidden=b.dataset.v!=='h'});
+</script>
+</body>
+</html>

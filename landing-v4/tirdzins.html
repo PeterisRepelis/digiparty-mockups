@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi.party · Tirdziņš</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@600;700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf1de;--paper:#fffaf0;--red:#d9442f;--red-d:#a92f20;--mustard:#f1b232;--navy:#1f3359;--teal:#3e9a8f;--pink:#f3a6b4;--ink:#1f3359}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Bagel Fat One",sans-serif;font-weight:400;margin:0;line-height:1}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.tent{background:repeating-linear-gradient(90deg,var(--red) 0 56px,var(--paper) 56px 112px);height:84px;position:relative}
+.tent::after{content:"";position:absolute;left:0;right:0;top:84px;height:30px;background:radial-gradient(ellipse 28px 30px at 28px 0,var(--red) 98%,transparent) 0 0/112px 30px repeat-x,radial-gradient(ellipse 28px 30px at 28px 0,var(--paper) 98%,transparent) 56px 0/112px 30px repeat-x;filter:drop-shadow(0 4px 0 rgba(31,51,89,.12))}
+.tent .wrap{display:flex;align-items:center;justify-content:space-between;height:100%;position:relative;z-index:2}
+.logo{background:var(--navy);color:var(--paper);font-family:"Bagel Fat One";font-size:24px;padding:6px 18px;border-radius:12px;transform:rotate(-2deg)}
+.logo span{color:var(--mustard)}
+.tent nav{display:flex;gap:6px}
+.tent nav a{background:var(--navy);color:#fff;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px}
+.tent nav a.cart{background:var(--mustard);color:var(--navy)}
+.hero{padding:90px 0 70px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.ticket-k{display:inline-block;background:var(--mustard);color:var(--navy);font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:13px;padding:6px 16px;-webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.hero h1{font-size:clamp(60px,8.4vw,112px);color:var(--red);margin:14px 0 10px;text-shadow:4px 4px 0 var(--navy);letter-spacing:.01em}
+.hero h1 small{display:block;font-size:.42em;color:var(--teal);text-shadow:3px 3px 0 var(--navy)}
+.hero p{font-size:19px;max-width:480px}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--red);color:#fff;border:3px solid var(--navy);border-radius:14px;padding:12px 22px;font-weight:800;box-shadow:5px 5px 0 var(--navy);transition:.15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--navy)}
+.btn.alt{background:var(--paper);color:var(--navy)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.stall{position:relative;aspect-ratio:1;width:100%;max-width:460px;margin:0 auto}
+.stall .sun{position:absolute;inset:6%;border-radius:50%;background:repeating-conic-gradient(var(--mustard) 0 10deg,#f6c45a 10deg 20deg);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.stall .badge{position:absolute;inset:24%;border-radius:50%;background:var(--paper);border:6px solid var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.badge .hand{font-size:30px;color:var(--teal);line-height:1}
+.badge h3{font-size:44px;color:var(--red)}
+.badge small{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.stall .tk{position:absolute;background:var(--paper);border:3px solid var(--navy);padding:8px 14px;font-weight:800;border-radius:8px;box-shadow:4px 4px 0 var(--navy)}
+.bunting{display:flex;justify-content:center;gap:0;margin:0 auto;padding:0;list-style:none;position:relative}
+.bunting::before{content:"";position:absolute;top:2px;left:0;right:0;height:2px;background:var(--navy);border-radius:2px}
+.bunting li{width:56px;height:66px;clip-path:polygon(0 0,100% 0,50% 100%);display:grid;place-items:start center;padding-top:10px;font-family:"Bagel Fat One";font-size:26px;color:#fff;transition:transform .3s}
+.bunting li:nth-child(4n+1){background:var(--red)}.bunting li:nth-child(4n+2){background:var(--mustard)}.bunting li:nth-child(4n+3){background:var(--teal)}.bunting li:nth-child(4n){background:var(--pink)}
+.bunting li:nth-child(odd){transform:rotate(-3deg)}.bunting li:nth-child(even){transform:rotate(3deg) translateY(3px)}
+.marquee{background:var(--navy);color:var(--paper);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:"Bagel Fat One";font-size:22px}
+.marquee div{display:inline-block;animation:mq 26s linear infinite}
+.marquee span{margin:0 26px}.marquee i{color:var(--mustard);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* personaliser */
+.pers{padding:90px 0}
+.pers .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.pers h2{font-size:54px;color:var(--navy)}
+.pers h2 em{font-style:normal;color:var(--red)}
+.panel{background:var(--paper);border:3px solid var(--navy);border-radius:22px;padding:26px;box-shadow:8px 8px 0 var(--navy);margin-top:22px}
+.panel label{display:block;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin:14px 0 6px}
+.panel input{width:100%;padding:12px 14px;border:2.5px solid var(--navy);border-radius:12px;background:#fff;font-size:20px;font-weight:600}
+.sw{display:flex;gap:10px}
+.sw button{width:42px;height:42px;border-radius:50%;border:3px solid var(--paper);outline:2.5px solid var(--navy)}
+.sw button[aria-pressed=true]{outline-width:5px}
+.price{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+.price b{font-family:"Bagel Fat One";font-size:36px;color:var(--red)}
+.stage{background:var(--teal);border-radius:30px;padding:50px 30px;position:relative;overflow:hidden;min-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.18) 2px,transparent 2.5px) 0 0/22px 22px}
+.tc{position:relative;width:240px;height:130px;background:var(--paper);border-radius:8px;box-shadow:0 18px 30px -16px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-3deg)}
+.tc::before{content:"";position:absolute;left:10px;right:10px;top:10px;height:8px;background:repeating-linear-gradient(90deg,var(--pc) 0 12px,transparent 12px 20px)}
+.tc .hand{font-size:46px;line-height:1;color:var(--pc)}
+.tc small{font-weight:800;letter-spacing:.2em;font-size:11px;text-transform:uppercase}
+/* stalls */
+.stalls{padding:30px 0 90px}
+.stalls .h{text-align:center;margin-bottom:40px}
+.stalls .h .hand{font-size:36px;color:var(--teal)}
+.stalls h2{font-size:56px;color:var(--red);text-shadow:3px 3px 0 var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.booth{background:var(--paper);border:3px solid var(--navy);border-radius:0 0 22px 22px;position:relative;padding:44px 22px 22px;text-align:center}
+.booth::before{content:"";position:absolute;left:-3px;right:-3px;top:-34px;height:34px;background:repeating-linear-gradient(90deg,var(--bc) 0 30px,var(--paper) 30px 60px);border:3px solid var(--navy);border-bottom:0;border-radius:16px 16px 0 0}
+.booth::after{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:radial-gradient(circle at 15px 0,var(--bc) 14px,transparent 15px) 0 0/60px 16px repeat-x}
+.booth h3{font-size:30px;margin:14px 0 6px}
+.booth p{margin:0 0 16px;font-size:15px}
+.booth .pr{font-weight:800;background:var(--mustard);display:inline-block;padding:3px 12px;border-radius:999px}
+/* programme */
+.prog{background:var(--navy);color:var(--paper);padding:90px 0;position:relative}
+.prog h2{font-size:54px;color:var(--mustard);text-align:center}
+.prog .hand{display:block;text-align:center;font-size:32px;color:var(--pink)}
+.acts{max-width:720px;margin:40px auto 0;display:grid;gap:14px}
+.act{display:grid;grid-template-columns:110px 1fr auto;align-items:center;background:var(--paper);color:var(--navy);border-radius:14px;padding:14px 20px;gap:16px;-webkit-mask:radial-gradient(circle 10px at 110px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at 110px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.act time{font-family:"Bagel Fat One";font-size:28px;color:var(--red);border-right:3px dashed var(--navy);padding-right:16px}
+.act b{font-size:19px}
+.act span{font-size:14px;opacity:.75}
+.act .who{background:var(--teal);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+footer{padding:60px 0;text-align:center}
+footer h2{font-size:48px;color:var(--navy);margin-bottom:18px}
+@media(max-width:880px){.hero .wrap,.pers .wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.tent nav a:not(.cart){display:none}.act{grid-template-columns:80px 1fr}.act .who{display:none}}
+</style>
+</head>
+<body>
+<header class="tent"><div class="wrap"><a class="logo" href="#">digi<span>.</span>party</a><nav><a href="#">Ballītes</a><a href="#tirgus">Tirdziņš</a><a href="#programma">Programma</a><a class="cart" href="#">Grozs · 2</a></nav></div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="ticket-k">Ieeja · 1 saite</span>
+      <h1>Lielā<br>ballīšu<small>izrāde mājās</small></h1>
+      <p>Ielūgums, viesu atbildes un dienas programma tiešsaistē. Vārda virtenes, galda kartītes un dāvanu maisiņi no mūsu darbnīcas, ar bērna vārdu.</p>
+      <div class="cta"><a class="btn" href="#">Rīkot ballīti</a><a class="btn alt" href="#tirgus">Uz tirdziņu</a></div>
+    </div>
+    <div class="stall">
+      <div class="sun"></div>
+      <div class="badge"><span class="hand">tikai šodien</span><h3>Emīlija<br>7!</h3><small>Sestdien · 15:00</small></div>
+      <span class="tk" style="left:0;top:16%;transform:rotate(-8deg)">★ 14 atbildes</span>
+      <span class="tk" style="right:0;bottom:16%;transform:rotate(6deg);background:var(--mustard)">✦ 3 dāvanas paņemtas</span>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div><span>Ielūgumi</span><i>★</i><span>RSVP</span><i>★</i><span>Dāvanu saraksts</span><i>★</i><span>Programma</span><i>★</i><span>Foto albums</span><i>★</i><span>Darbnīca</span><i>★</i><span>Ielūgumi</span><i>★</i><span>RSVP</span><i>★</i><span>Dāvanu saraksts</span><i>★</i><span>Programma</span><i>★</i><span>Foto albums</span><i>★</i><span>Darbnīca</span><i>★</i></div></div>
+
+<section class="pers">
+  <div class="wrap">
+    <div>
+      <h2>Ieraksti vārdu,<br><em>mēs izgriezīsim</em></h2>
+      <p>Katru virteni un kartīti darbnīcā izgriežam pēc pasūtījuma. Priekšskatījums rāda, kā izskatīsies.</p>
+      <div class="panel">
+        <label for="nm">Bērna vārds</label><input id="nm" value="EMĪLIJA" maxlength="12">
+        <label>Krāsa</label>
+        <div class="sw" id="sw"><button style="background:#d9442f" data-c="#d9442f" aria-label="Sarkans" aria-pressed="true"></button><button style="background:#3e9a8f" data-c="#3e9a8f" aria-label="Zaļganzils" aria-pressed="false"></button><button style="background:#1f3359" data-c="#1f3359" aria-label="Tumši zils" aria-pressed="false"></button><button style="background:#f3a6b4" data-c="#e07f92" aria-label="Rozā" aria-pressed="false"></button></div>
+        <div class="price"><span><b id="pr">17,60 €</b><br><small>virtene + 12 kartītes</small></span><button class="btn">Ielikt grozā</button></div>
+      </div>
+    </div>
+    <div class="stage" id="stage" style="--pc:#d9442f">
+      <ul class="bunting" id="bunt"></ul>
+      <div class="tc"><span class="hand" id="tcn">Emīlija</span><small>galda kartīte</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="stalls" id="tirgus">
+  <div class="wrap">
+    <div class="h"><span class="hand">nāc un izvēlies</span><h2>Tirdziņa būdiņas</h2></div>
+    <div class="grid">
+      <div class="booth" style="--bc:var(--red)"><svg width="110" height="90" viewBox="0 0 110 90"><rect x="10" y="30" width="90" height="52" rx="6" fill="#fffaf0" stroke="#1f3359" stroke-width="3"/><path d="M10 30 55 8l45 22" fill="#f3a6b4" stroke="#1f3359" stroke-width="3"/><text x="55" y="64" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="22" fill="#d9442f">Otto</text></svg><h3>Galdam</h3><p>Vārda kartītes, salvešu gredzeni, kūkas karodziņi.</p><span class="pr">no 0,80 €</span></div>
+      <div class="booth" style="--bc:var(--teal)"><svg width="110" height="90" viewBox="0 0 110 90"><rect x="22" y="34" width="66" height="50" rx="4" fill="#3e9a8f" stroke="#1f3359" stroke-width="3"/><path d="M40 34c0-18 30-18 30 0" fill="none" stroke="#1f3359" stroke-width="3"/><circle cx="55" cy="58" r="10" fill="#f1b232"/></svg><h3>Dāvanām</h3><p>Maisiņi, uzlīmes un pateicības kartītes ar viesa vārdu.</p><span class="pr">no 2,50 €</span></div>
+      <div class="booth" style="--bc:var(--mustard)"><svg width="110" height="90" viewBox="0 0 110 90"><path d="M8 18q47 26 94 0" fill="none" stroke="#1f3359" stroke-width="3"/><path d="M18 22h16l-8 26zM46 30h16l-8 26zM76 26h16l-8 26z" fill="#d9442f" stroke="#1f3359" stroke-width="2"/></svg><h3>Telpai</h3><p>Virtenes, sienas plakāti un fotostūra rāmji.</p><span class="pr">no 9,00 €</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="prog" id="programma">
+  <div class="wrap">
+    <span class="hand">šodienas izrāde</span>
+    <h2>Programma, ko redz visi viesi</h2>
+    <div class="acts">
+      <div class="act"><time>15:00</time><div><b>Viesu ierašanās</b><br><span>Sejas apgleznošana pie loga</span></div><span class="who">visi</span></div>
+      <div class="act"><time>15:40</time><div><b>Lielā dārgumu medība</b><br><span>Kartes tiek izdalītas pie durvīm</span></div><span class="who">bērni</span></div>
+      <div class="act"><time>16:30</time><div><b>Kūka un dziesma</b><br><span>Sveces: 7 + viena laimei</span></div><span class="who">visi</span></div>
+      <div class="act"><time>17:30</time><div><b>Vecāki savāc bērnus</b><br><span>Dāvanu maisiņi pie izejas</span></div><span class="who">vecāki</span></div>
+    </div>
+  </div>
+</section>
+
+<footer><h2>Priekškars vaļā?</h2><a class="btn" href="#">Izveidot ballīti bez maksas</a></footer>
+
+<script>
+const bunt=document.getElementById('bunt');
+function draw(){const v=(nm.value||'VĀRDS').toUpperCase();bunt.innerHTML=[...v].map(c=>`<li>${c===' '?'':c}</li>`).join('');tcn.textContent=v.charAt(0)+v.slice(1).toLowerCase();pr.textContent=(v.replace(/\s/g,'').length*1.2+9.2).toFixed(2).replace('.',',')+' €'}
+nm.oninput=draw;draw();
+document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));stage.style.setProperty('--pc',b.dataset.c)});
+</script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi.party · Rūtiņas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;500;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f3ead7;--paper:#fbf6ea;--sage:#a9bfa0;--sage-d:#7f9a77;--navy:#2f4b73;--navy-d:#203655;--red:#b8283f;--mustard:#e0a93b;--blue:#5f86b8;--ink:#263a5c}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 "Shantell Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{margin:0;font-weight:800;line-height:1;letter-spacing:.02em}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px dashed var(--red);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.script{font-family:"Dancing Script",cursive;font-weight:700}
+.wob{filter:url(#wobble)}
+.checker{background:conic-gradient(var(--sage) 25%,var(--paper) 0 50%,var(--sage) 0 75%,var(--paper) 0) 0 0/96px 96px}
+/* awning */
+.awning{position:relative;height:120px;background:repeating-linear-gradient(90deg,var(--sage) 0 46px,var(--sage-d) 46px 92px);display:flex;align-items:center;justify-content:center}
+.awning::after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:24px;background:radial-gradient(circle at 23px 0,var(--sage) 22px,transparent 23px) 0 0/92px 24px repeat-x,radial-gradient(circle at 23px 0,var(--sage-d) 22px,transparent 23px) 46px 0/92px 24px repeat-x}
+.awning .script{color:#fff;font-size:56px;text-shadow:0 2px 0 rgba(0,0,0,.08)}
+nav.top{position:absolute;top:14px;left:0;right:0}
+nav.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:20px;background:var(--paper);padding:4px 14px;border-radius:999px}
+.logo b{color:var(--red)}
+.navlinks{display:flex;gap:8px}
+.navlinks a{background:rgba(255,255,255,.55);padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700}
+/* hero */
+.hero{padding:80px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(48px,6.4vw,84px);text-transform:uppercase;color:var(--navy)}
+.hero h1 .r{color:var(--red)}.hero h1 .s{color:var(--sage-d)}.hero h1 .m{color:var(--mustard)}
+.hero h1 .script{text-transform:none;display:block;font-size:.55em;color:var(--red);margin:6px 0 0}
+.hero p{font-size:19px;max-width:440px;margin:22px 0 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--mustard);color:var(--navy);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:15px;padding:12px 22px;border-radius:6px;border:0;box-shadow:0 4px 0 #b9861f}
+.btn:hover{transform:translateY(-2px)}
+.btn.navy{background:var(--navy);color:#fff;box-shadow:0 4px 0 var(--navy-d)}
+.phones{display:flex;justify-content:center;align-items:center;gap:0;position:relative}
+.phone{width:280px;height:560px;background:#111;border-radius:44px;padding:10px;box-shadow:0 30px 60px -30px rgba(38,58,92,.6);position:relative}
+.phone .scr{height:100%;border-radius:34px;overflow:hidden;position:relative}
+.phone .notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:20px;background:#111;z-index:5}
+.phone.back{transform:rotate(-6deg) translateX(40px) scale(.9);z-index:0;opacity:.95}
+.phone.front{z-index:2;transform:rotate(3deg)}
+/* envelope */
+.env-scr{display:grid;place-items:center}
+.env{position:relative;width:220px;height:150px;margin-top:70px;cursor:pointer;border:0;background:none;padding:0}
+.env .body{position:absolute;inset:0;background:var(--blue);border-radius:6px;z-index:2;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env .back{position:absolute;inset:0;background:var(--navy);border-radius:6px}
+.env .flap{position:absolute;left:0;right:0;top:0;height:90px;background:#4f76a8;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:3}
+.env .card{position:absolute;left:14px;right:14px;top:10px;height:130px;background:var(--paper);border-radius:4px;z-index:1;transition:transform .7s .3s;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px}
+.env .card b{font-size:26px;color:var(--red);line-height:1}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .card{transform:translateY(-110px)}
+.env .txt{position:absolute;z-index:4;left:0;right:0;bottom:22px;color:#fff;font-weight:700;letter-spacing:.06em;font-size:16px}
+.env .hat{position:absolute;left:50%;top:-80px;transform:translateX(-50%);z-index:0;transition:opacity .3s}
+.env.open .hat{opacity:0}
+.open-lab{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:var(--mustard);color:var(--navy);font-weight:800;font-size:13px;letter-spacing:.1em;padding:4px 12px;border-radius:4px;white-space:nowrap}
+.rsvp-scr{background:var(--paper);padding:56px 20px 20px}
+.rsvp-scr h3{font-size:34px;color:var(--navy)}
+.rsvp-scr h3 .r{color:var(--red)}.rsvp-scr h3 .s{color:var(--sage-d)}
+.rsvp-scr label{display:block;font-size:13px;margin:14px 0 6px}
+.rsvp-scr .in{height:34px;border:1.5px solid #9a9a9a;border-radius:4px;background:#fff}
+.opt{display:block;width:100%;text-align:left;background:#dcdcd3;border:0;border-radius:4px;padding:10px 12px;font-size:13px;margin-bottom:8px}
+/* collage */
+.collage-sec{padding:80px 0;position:relative}
+.collage-sec .head{text-align:center;margin-bottom:40px}
+.collage-sec .head .script{font-size:40px;color:var(--red);display:block}
+.collage-sec h2{font-size:clamp(38px,5vw,60px);text-transform:uppercase;color:var(--navy)}
+.collage{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;align-items:start}
+.c-frame{grid-column:1/6;background:var(--paper);border:10px solid var(--blue);outline:6px dotted var(--mustard);outline-offset:-22px;padding:34px 26px;text-align:center;position:relative;transform:rotate(-2deg)}
+.c-frame h3{font-size:52px;color:var(--mustard);text-transform:uppercase;line-height:.9}
+.c-frame h3 span{color:var(--blue)}
+.c-frame .corner{position:absolute;width:44px;height:44px;background:var(--red)}
+.c-frame .corner::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:var(--mustard);font-size:22px}
+.c-arch{grid-column:6/9;background:var(--sage);color:#fff;border-radius:140px 140px 22px 22px;padding:50px 22px 28px;text-align:center;margin-top:60px}
+.c-arch h3{font-size:34px;text-transform:uppercase}
+.c-arch ul{list-style:none;padding:0;margin:14px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.04em;line-height:1.5}
+.c-blob{grid-column:9/13;background:var(--red);color:#fff;padding:44px 36px;border-radius:48% 52% 44% 56%/56% 44% 56% 44%;transform:rotate(4deg);text-align:center}
+.c-blob .script{font-size:34px}
+.c-blob p{font-size:14px;margin:8px 0 0}
+.c-map{grid-column:2/6;display:flex;gap:16px;align-items:center}
+.pin{background:var(--navy);color:#fff;font-weight:700;padding:8px 14px;border-radius:8px;font-size:14px}
+.c-note{grid-column:6/10;font-size:20px;text-align:center;transform:rotate(-3deg)}
+.c-cup{grid-column:10/13;text-align:center}
+.balloon{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+/* features on checker */
+.chk-sec{padding:70px 24px;isolation:isolate}
+.chk-card{background:var(--paper);border-radius:28px;padding:44px;max-width:900px;margin:0 auto;box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
+.chk-card h2{font-size:42px;color:var(--navy);text-transform:uppercase;margin-bottom:20px}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fl div{display:flex;gap:14px;align-items:flex-start}
+.fl i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}
+.fl b{display:block;font-size:18px}
+.fl p{margin:2px 0 0;font-size:15px;opacity:.85}
+/* rsvp demo */
+.rsvp-demo{padding:80px 0}
+.rsvp-demo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.counter{display:flex;gap:16px;margin-top:20px}
+.counter div{background:var(--paper);border-radius:16px;padding:14px 18px;text-align:center;min-width:110px}
+.counter b{font-size:40px;display:block;line-height:1}
+.form{background:var(--paper);border-radius:24px;padding:30px;border:2px dashed var(--sage-d)}
+.form h3{font-size:40px;color:var(--navy)}
+.form h3 .r{color:var(--red)}.form h3 .s{color:var(--sage-d)}
+.form label{display:block;margin:16px 0 6px;font-weight:700}
+.form input{width:100%;padding:10px 12px;border:1.5px solid #999;border-radius:6px;background:#fff}
+.form .opt[aria-pressed=true]{background:var(--sage);color:#fff}
+.form .ok{margin-top:12px;color:var(--sage-d);font-weight:700;min-height:24px}
+footer{padding:50px 0;text-align:center}
+footer .tag{font-family:"Dancing Script";font-size:30px;letter-spacing:.06em}
+@media (max-width:880px){.hero .wrap,.rsvp-demo .wrap,.fl{grid-template-columns:1fr}.phone.back{display:none}.collage>*{grid-column:1/-1!important;margin-top:0!important}.navlinks{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></svg>
+
+<div class="awning"><span class="script">Ballīte vienā saitē</span>
+  <nav class="top"><div class="wrap"><a class="logo" href="#">digi<b>.</b>party</a><div class="navlinks"><a href="#ko">Ko var</a><a href="#rsvp">Atbildes</a><a href="#">Veikals</a></div></div></nav>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span class="r">Ie</span><span class="s">lū</span><span class="m">gums</span>,<br>ko gribas atvērt<span class="script">kā īstu vēstuli</span></h1>
+      <p>Uztaisi bērna ballītes ielūgumu ar aploksni, karti un RSVP formu. Nosūti saiti vecākiem, un atbildes sakrāsies pašas.</p>
+      <a class="btn" href="#">Taisīt ielūgumu →</a>
+    </div>
+    <div class="phones">
+      <div class="phone back"><div class="notch"></div><div class="scr rsvp-scr"><h3>kindly<br><span class="r">R</span>S<span class="s">V</span>P</h3><label>Tavs vārds*</label><div class="in"></div><label>Vai nāksi?*</label><button class="opt">Noteikti, nepalaidīsim garām!</button><button class="opt">Šoreiz nesanāks.</button></div></div>
+      <div class="phone front"><div class="notch"></div>
+        <div class="scr env-scr" style="background:var(--paper)"><div class="wob checker" style="position:absolute;inset:-10px" aria-hidden="true"></div>
+          <button class="env" id="env" aria-label="Atvērt ielūgumu">
+            <svg class="hat" width="70" height="90" viewBox="0 0 70 90"><path d="M35 6 8 86h54z" fill="#5f86b8"/><path d="M27 30l20 8M19 52l32 12M13 72l42 12" stroke="#b8283f" stroke-width="7"/><circle cx="35" cy="8" r="9" fill="#e0a93b"/></svg>
+            <div class="back"></div>
+            <div class="card"><b class="script">Arlo</b>svin pirmo dzimšanas dienu!<br><small>Sestdien, 9. martā · 14:00</small></div>
+            <div class="flap"></div><div class="body"></div>
+            <span class="txt">tu esi ielūgts</span>
+          </button>
+          <span class="open-lab" id="openlab">PIESKARIES, LAI ATVĒRTU…</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="collage-sec" id="ko">
+  <div class="wrap">
+    <div class="head"><span class="script">viss vienā lapā</span><h2>Ko viesi redzēs</h2></div>
+    <div class="collage">
+      <div class="c-frame"><span class="corner" style="top:-10px;left:-10px"></span><span class="corner" style="top:-10px;right:-10px"></span><span class="corner" style="bottom:-10px;left:-10px"></span><span class="corner" style="bottom:-10px;right:-10px"></span>
+        <h3>Jautri<br><span>būt</span><br>pieci</h3><p style="margin:14px 0 0;font-size:14px;text-transform:uppercase">Nāc nosvinēt Mārtiņa<br><b class="script" style="font-size:26px;text-transform:none;color:var(--red)">piekto dzimšanas dienu</b></p></div>
+      <div class="c-arch"><h3>Ko<br>gaidīt?</h3><ul><li>saldumi</li><li>spēles un mūzika</li><li>daudz dzimšanas</li><li>dienas jautrības</li><li style="margin-top:10px">hotdogi un kūka!</li></ul></div>
+      <div class="c-blob"><span class="script">Dāvanas nav obligātas</span><p>Ja tomēr gribas ko atnest, Mārtiņš valkā 116. izmēru un mīl dinozaurus. Dāvanu sarakstā redzams, kas jau ir paņemts.</p></div>
+      <div class="c-map"><svg class="balloon" width="70" height="130" viewBox="0 0 70 130"><ellipse cx="35" cy="38" rx="30" ry="36" fill="#e0a93b"/><path d="M35 74q-8 20 4 30t-4 26" stroke="#263a5c" fill="none" stroke-width="1.5"/></svg><span class="pin">⌖ Google Maps</span><span class="pin" style="background:var(--red)">+ kalendārā</span></div>
+      <p class="c-note">Nevaram sagaidīt, kad<br>nosvinēsim šo īpašo<br>dienu kopā ar tevi!</p>
+      <div class="c-cup"><svg width="150" height="170" viewBox="0 0 150 170"><path d="M75 6c6 10 6 16 0 20-6-4-6-10 0-20z" fill="#b8283f"/><rect x="70" y="26" width="10" height="26" fill="#f3ead7" stroke="#b8283f" stroke-width="2"/><path d="M20 90c0-30 25-40 55-40s55 10 55 40z" fill="#e0a93b"/><path d="M14 90h122l-14 74H28z" fill="#2f4b73"/><text x="75" y="118" text-anchor="middle" font-family="Shantell Sans" font-weight="800" font-size="15" fill="#fff">ATBILDĒT</text><text x="75" y="140" text-anchor="middle" font-family="Shantell Sans" font-weight="800" font-size="15" fill="#fff">ŠEIT</text></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="chk-sec" style="position:relative;overflow:hidden"><div class="wob checker" style="position:absolute;inset:-12px;z-index:-1" aria-hidden="true"></div>
+  <div class="chk-card">
+    <h2>Saimniekam <span class="script" style="text-transform:none;color:var(--red)">mierīgs prāts</span></h2>
+    <div class="fl">
+      <div><i style="background:var(--red)">1</i><span><b>Viesu saraksts</b><p>Kurš nāk, kurš vēl domā, cik būs bērnu un cik pieaugušo.</p></span></div>
+      <div><i style="background:var(--mustard)">2</i><span><b>Atgādinājumi</b><p>Tiem, kas vēl nav atbildējuši, aiziet pieklājīgs atgādinājums.</p></span></div>
+      <div><i style="background:var(--sage-d)">3</i><span><b>Dāvanu saraksts</b><p>Viesi atzīmē, ko ņems. Dublikātu nebūs.</p></span></div>
+      <div><i style="background:var(--navy)">4</i><span><b>Foto albums</b><p>Pēc ballītes visi vecāki ieliek bildes vienā privātā vietā.</p></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="rsvp-demo" id="rsvp">
+  <div class="wrap">
+    <div>
+      <span class="script" style="font-size:40px;color:var(--red)">pamēģini pats</span>
+      <h2 style="font-size:52px;color:var(--navy);text-transform:uppercase">Atbilde<br>10 sekundēs</h2>
+      <p>Šādu formu redz katrs viesis. Tev tikai jāskatās, kā skaitītāji aug.</p>
+      <div class="counter"><div><b id="cy" style="color:var(--sage-d)">11</b>nāks</div><div><b id="cn" style="color:var(--red)">2</b>nevarēs</div><div><b id="ck" style="color:var(--mustard)">17</b>bērni</div></div>
+    </div>
+    <form class="form" id="f" onsubmit="return false">
+      <h3>lūdzu,<br><span class="r">R</span>S<span class="s">V</span>P</h3>
+      <label for="nm">Tavs vārds*</label><input id="nm" placeholder="Piem., Laura un Kārlis">
+      <label>Vai nāksi?*</label>
+      <button type="button" class="opt" data-v="y" aria-pressed="false">Noteikti, nepalaidīsim garām!</button>
+      <button type="button" class="opt" data-v="n" aria-pressed="false">Šoreiz nesanāks.</button>
+      <label for="kids">Cik bērnu nāks?</label><input id="kids" type="number" min="0" max="6" value="1">
+      <div style="margin-top:18px"><button class="btn navy" id="send">Nosūtīt</button></div>
+      <div class="ok" id="ok" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<footer><div class="tag">Paredzēts telefonam, planšetei un datoram.</div><p>digi.party · Rīga</p></footer>
+
+<script>
+const env=document.getElementById('env');env.onclick=()=>{env.classList.toggle('open');openlab.textContent=env.classList.contains('open')?'APSKATI DETAĻAS ↓':'PIESKARIES, LAI ATVĒRTU…'};
+let pick=null;document.querySelectorAll('.form .opt').forEach(b=>b.onclick=()=>{pick=b.dataset.v;document.querySelectorAll('.form .opt').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+let sent=false;send.onclick=()=>{if(!nm.value.trim()||!pick){ok.textContent='Ieraksti vārdu un izvēlies atbildi.';ok.style.color='#b8283f';return}
+ ok.style.color='';if(sent){ok.textContent='Atbilde jau saņemta, paldies!';return}sent=true;
+ if(pick==='y'){cy.textContent=+cy.textContent+1;ck.textContent=+ck.textContent+(+kids.value||0);ok.textContent=`Paldies, ${nm.value.trim()}! Gaidīsim jūs.`}else{cn.textContent=+cn.textContent+1;ok.textContent=`Žēl, ${nm.value.trim()}. Nosūtīsim bildes pēc ballītes.`}};
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi.party · Krāsu dārzs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Sacramento&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--peach:#fde3dc;--blush:#f7b8ae;--coral:#f0705a;--mustard:#f6b23c;--teal:#7cc4b8;--teal-d:#4fa597;--blue:#4f7fb5;--sky:#8fb4de;--cream:#fffaf3;--ink:#2c3a5c;--ink-s:#5b6684}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fredoka,sans-serif;margin:0;line-height:1.05}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.script{font-family:Sacramento,cursive;font-weight:400}
+.promo{background:var(--blue);color:#fff;font:700 12px Fredoka;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:8px}
+.promo b{color:var(--mustard)}
+header{background:#fff}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 0}
+.logo{text-align:center;line-height:1}
+.logo .script{display:block;font-size:30px;color:var(--teal-d);margin-bottom:-8px}
+.logo strong{font:700 30px Fredoka;letter-spacing:.06em}
+.logo strong span:nth-child(5n+1){color:var(--coral)}.logo strong span:nth-child(5n+2){color:var(--mustard)}.logo strong span:nth-child(5n+3){color:var(--teal-d)}.logo strong span:nth-child(5n+4){color:var(--blue)}.logo strong span:nth-child(5n){color:var(--blush)}
+.logo small{display:block;font:700 10px Fredoka;letter-spacing:.3em;color:var(--ink-s);margin-top:4px}
+.top .r{justify-self:end;display:flex;gap:12px}
+.ic{width:38px;height:38px;border-radius:50%;border:0;background:var(--peach);display:grid;place-items:center}
+.menu{background:var(--teal);display:flex;justify-content:center;gap:34px;padding:11px;font:600 13px Fredoka;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.menu a:hover{color:var(--ink)}
+.menu .pill{background:rgba(255,255,255,.3);padding:2px 12px;border-radius:999px}
+/* hero */
+.hero{position:relative;background:var(--peach);overflow:hidden;padding:70px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;position:relative;z-index:2}
+.deco{position:absolute;pointer-events:none}
+.frame{position:relative;height:440px}
+.frame .card{position:absolute;left:20px;top:10px;width:300px;height:360px;background:#fff;padding:14px;box-shadow:0 20px 40px -20px rgba(44,58,92,.35);transform:rotate(-3deg)}
+.frame .card .inv{height:100%;background:var(--cream);border:2px dashed var(--blush);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.inv .script{font-size:38px;color:var(--coral);line-height:.8}
+.inv h3{font-size:44px;color:var(--blue)}
+.inv p{margin:8px 0 0;font-size:13px;color:var(--ink-s)}
+.arch{position:absolute;right:20px;bottom:0;width:230px;height:300px;border-radius:120px 120px 16px 16px;background:var(--blush);padding:12px}
+.arch .in{height:100%;border-radius:110px 110px 10px 10px;background:linear-gradient(#fff,#fff3ec);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:20px;gap:8px}
+.rsvp-mini{width:100%;display:grid;gap:6px}
+.rsvp-mini button{border:0;border-radius:12px;padding:9px;font:600 14px Fredoka;background:var(--peach);color:var(--ink);transition:.2s}
+.rsvp-mini button.on{background:var(--teal);color:#fff;transform:scale(1.03)}
+.newin{position:absolute;right:30px;bottom:-34px;font-size:40px;color:var(--coral);transform:rotate(-6deg)}
+.copy{text-align:center}
+.copy .kick{font:700 14px Fredoka;letter-spacing:.3em;text-transform:uppercase;color:var(--blue)}
+.copy h1{font-size:clamp(64px,9vw,118px);font-weight:700;letter-spacing:-.01em;margin:6px 0 -14px}
+.copy h1 span:nth-child(odd){color:var(--coral)}.copy h1 span:nth-child(even){color:var(--mustard)}.copy h1 span:nth-child(3n){color:var(--teal-d)}
+.copy .sub{font-size:58px;color:var(--blue);display:block}
+.wave{display:block;margin:6px auto 18px}
+.copy p{max-width:420px;margin:0 auto 22px;color:var(--ink-s)}
+.btn{display:inline-block;border:0;background:var(--teal);color:#fff;font:700 14px Fredoka;letter-spacing:.14em;text-transform:uppercase;padding:14px 30px;border-radius:10px;box-shadow:0 6px 0 var(--teal-d);transition:.15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--teal-d)}
+.btn.y{background:var(--mustard);box-shadow:0 6px 0 #d28d17}
+.btn.c{background:var(--coral);box-shadow:0 6px 0 #c8503c}
+/* strip */
+.strip{background:var(--mustard);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:18px 24px}
+.strip div{display:flex;align-items:center;gap:12px;font:700 13px Fredoka;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
+.strip i{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.about{background:var(--teal);color:#fff;text-align:center;padding:60px 0}
+.about h2{font-size:38px;margin-bottom:12px}
+.about p{max-width:640px;margin:0 auto 22px;opacity:.95}
+.about .btn{background:var(--blue);box-shadow:0 6px 0 #355d8c}
+/* themes */
+.themes{background:var(--blue);color:#fff;padding:80px 0 90px;position:relative;overflow:hidden;text-align:center}
+.themes .script{font-size:54px;display:block;margin-bottom:-24px;color:#fde3dc}
+.themes h2{font-size:clamp(54px,7vw,84px)}
+.themes h2 span:nth-child(1){color:var(--coral)}.themes h2 span:nth-child(2){color:var(--mustard)}.themes h2 span:nth-child(3){color:var(--teal)}.themes h2 span:nth-child(4){color:var(--blush)}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:50px}
+.tile{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:16px;transition:transform .25s}
+.tile:hover{transform:translateY(-6px) rotate(-2deg)}
+.tile svg{width:130px;height:130px}
+.tile .lab{background:#fff;color:var(--blue);font:700 13px Fredoka;letter-spacing:.2em;padding:4px 16px;text-transform:uppercase}
+.tile[aria-pressed=true] .lab{background:var(--mustard);color:#fff}
+.preview{margin:44px auto 0;max-width:620px;background:#fff;color:var(--ink);border-radius:24px;padding:24px 28px;display:flex;gap:22px;align-items:center;text-align:left;transition:background .4s}
+.preview .sw{width:90px;height:90px;border-radius:50% 50% 50% 14px;flex:none;transition:background .4s}
+.preview h3{font-size:24px}
+.preview p{margin:4px 0 0;color:var(--ink-s);font-size:15px}
+/* shop */
+.shop{padding:90px 0;background:#fff}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px}
+.sh .script{font-size:44px;color:var(--coral);display:block;margin-bottom:-12px}
+.sh h2{font-size:44px}
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.prod{text-align:center}
+.prod .img{aspect-ratio:1;border-radius:20px;display:grid;place-items:center;position:relative;overflow:hidden}
+.prod .tag{position:absolute;top:12px;left:12px;background:#fff;font:700 11px Fredoka;letter-spacing:.14em;padding:3px 10px;border-radius:999px;text-transform:uppercase}
+.prod h3{font:600 17px Fredoka;margin:14px 0 2px}
+.prod p{margin:0;color:var(--ink-s);font-size:15px}
+.how{background:var(--peach);padding:90px 0;position:relative;overflow:hidden}
+.how .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.how h2{font-size:42px;margin-bottom:16px}
+.steps{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:#fff;border-radius:18px;padding:16px 18px 16px 70px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 20px Fredoka;color:#fff;background:var(--coral)}
+.steps li:nth-child(2)::before{background:var(--mustard)}.steps li:nth-child(3)::before{background:var(--teal-d)}
+.steps b{font-family:Fredoka;font-size:18px;display:block}
+.photo-blob{aspect-ratio:1;border-radius:46% 54% 40% 60%/55% 45% 55% 45%;background:var(--teal);position:relative;display:grid;place-items:center}
+.photo-blob .note{background:#fff;border-radius:16px;padding:18px 22px;transform:rotate(3deg);box-shadow:0 16px 30px -16px rgba(0,0,0,.3);max-width:260px}
+.note .script{font-size:34px;color:var(--coral);line-height:1}
+footer{background:var(--teal);color:#fff;padding:50px 0 30px;position:relative}
+footer .scallop{position:absolute;top:-18px;left:0;right:0;height:20px;background:radial-gradient(circle at 18px 20px,var(--teal) 17px,transparent 18px) 0 0/36px 20px repeat-x}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .big{font:700 34px Fredoka;letter-spacing:.2em}
+@media (max-width:860px){.hero .wrap,.how .wrap{grid-template-columns:1fr}.frame{height:400px;max-width:420px;margin:0 auto}.strip .wrap,.tgrid,.prods{grid-template-columns:1fr 1fr}.menu{gap:16px;flex-wrap:wrap}.top .l{display:none}.top{grid-template-columns:1fr auto}}
+</style>
+</head>
+<body>
+<div class="promo">Pirmā ballīte bez maksas · <b>personalizētas galda kartītes</b> no mūsu darbnīcas</div>
+<header>
+  <div class="wrap top">
+    <div class="l"><button class="ic" aria-label="Meklēt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2c3a5c" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div>
+    <a class="logo" href="#"><strong id="logo">DIGI.PARTY</strong><small>BĒRNU BALLĪTES</small></a>
+    <div class="r"><button class="ic" aria-label="Konts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2c3a5c" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button><button class="ic" aria-label="Grozs" style="background:var(--mustard)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 8h14l-1.5 12h-11zM9 8a3 3 0 0 1 6 0"/></svg></button></div>
+  </div>
+  <nav class="menu"><a href="#">Sākums</a><a href="#temas">Tēmas</a><a href="#ka">Kā tas strādā</a><a href="#veikals">Veikals</a><a href="#">Ielūgumi</a><a href="#" class="pill">Izveidot ballīti</a></nav>
+</header>
+
+<section class="hero">
+  <svg class="deco" style="left:-60px;top:-40px;width:260px" viewBox="0 0 200 200"><path fill="#8fb4de" d="M40 60c30-40 90-30 110 0s40 70 0 100-100 20-120-20 0-60 10-80z"/></svg>
+  <svg class="deco" style="right:6%;top:40px;width:70px" viewBox="0 0 100 100"><path fill="#f6b23c" d="M50 5l12 30 33 2-26 20 9 33-28-19-28 19 9-33L5 37l33-2z"/></svg>
+  <svg class="deco" style="right:-40px;bottom:-60px;width:280px" viewBox="0 0 200 200"><path fill="none" stroke="#f7b8ae" stroke-width="34" stroke-linecap="round" d="M30 180a70 70 0 0 1 140 0"/></svg>
+  <svg class="deco" style="left:44%;top:30px;width:46px" viewBox="0 0 100 100"><g fill="#f6b23c"><ellipse cx="50" cy="22" rx="12" ry="22"/><ellipse cx="50" cy="78" rx="12" ry="22"/><ellipse cx="22" cy="50" rx="22" ry="12"/><ellipse cx="78" cy="50" rx="22" ry="12"/><ellipse cx="30" cy="30" rx="10" ry="20" transform="rotate(-45 30 30)"/><ellipse cx="70" cy="70" rx="10" ry="20" transform="rotate(-45 70 70)"/><ellipse cx="70" cy="30" rx="10" ry="20" transform="rotate(45 70 30)"/><ellipse cx="30" cy="70" rx="10" ry="20" transform="rotate(45 30 70)"/></g></svg>
+  <div class="wrap">
+    <div class="frame">
+      <svg class="deco" style="left:-30px;bottom:30px;width:150px;z-index:0" viewBox="0 0 200 200"><path fill="#4f7fb5" d="M20 120c0-50 40-90 90-80s80 60 60 110-150 30-150-30z"/></svg>
+      <div class="card"><div class="inv"><span class="script">Elzai</span><h3>5 gadi!</h3><p>Sestdien, 14. martā · 14:00<br>Rīga, Kalnciema 33</p><svg width="120" height="16" viewBox="0 0 120 16" style="margin-top:12px"><path d="M2 8q7-8 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0" fill="none" stroke="#f6b23c" stroke-width="4" stroke-linecap="round"/></svg></div></div>
+      <div class="arch"><div class="in">
+        <svg width="70" height="70" viewBox="0 0 100 100"><path d="M50 8 22 80h56z" fill="#f0705a"/><path d="M36 44h28M30 60h40" stroke="#fff" stroke-width="6"/><circle cx="50" cy="8" r="9" fill="#f6b23c"/></svg>
+        <b style="font-family:Fredoka">Vai nāksi?</b>
+        <div class="rsvp-mini" id="rsvp"><button>Jā, protams!</button><button>Diemžēl nē</button></div>
+      </div></div>
+      <span class="newin script">jaunums!</span>
+      <svg class="deco" style="left:250px;bottom:20px;width:80px" viewBox="0 0 100 100"><path fill="#f6b23c" d="M50 10c12 0 14 14 24 14s16 14 10 24 4 22-8 28-18 14-26 14-14-10-26-14-14-18-8-28-2-24 10-24 12-14 24-14z"/></svg>
+    </div>
+    <div class="copy">
+      <div class="kick">ballītēm, kas</div>
+      <h1 id="h1">paliek</h1>
+      <span class="script sub">atmiņā uz ilgu laiku</span>
+      <svg class="wave" width="200" height="18" viewBox="0 0 200 18"><path d="M3 9q8-9 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" fill="none" stroke="#f6b23c" stroke-width="5" stroke-linecap="round"/></svg>
+      <p>Ielūgums vienā saitē, atbildes vienuviet, dāvanu saraksts bez dublikātiem un galda dekors no mūsu darbnīcas.</p>
+      <a class="btn" href="#temas">Sākt ballīti</a>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="wrap">
+  <div><i><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="#f0705a"/><path d="m3 7 9 7 9-7" stroke="#fff" stroke-width="2" fill="none"/></svg></i>Ielūgums<br>vienā saitē</div>
+  <div><i><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#7cc4b8"/><path d="m7 12 3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none"/></svg></i>Atbildes<br>bez zvaniem</div>
+  <div><i><svg width="24" height="24" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" fill="#4f7fb5"/><rect x="3" y="6" width="18" height="4" fill="#f6b23c"/><path d="M12 6v14" stroke="#fff" stroke-width="2"/></svg></i>Dāvanas<br>bez dublikātiem</div>
+  <div><i><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10z" fill="#f7b8ae"/></svg></i>Dekors no<br>darbnīcas</div>
+</div></div>
+
+<section class="about">
+  <div class="wrap"><h2>Ballīte, ko vecāki var sarīkot pēc darba</h2>
+  <p>Digi.party ir vieta, kur sanāk kopā ielūgums, viesu atbildes, programma un fotogrāfijas. Viesiem nekas nav jāinstalē, viņi vienkārši atver saiti.</p>
+  <a class="btn" href="#ka">Kā tas strādā</a></div>
+</section>
+
+<section class="themes" id="temas">
+  <svg class="deco" style="left:6%;top:60px;width:40px" viewBox="0 0 100 100"><path fill="#fff" d="M50 5l12 30 33 2-26 20 9 33-28-19-28 19 9-33L5 37l33-2z"/></svg>
+  <svg class="deco" style="right:8%;top:40px;width:34px" viewBox="0 0 100 100"><path fill="#fff" d="M50 5l12 30 33 2-26 20 9 33-28-19-28 19 9-33L5 37l33-2z"/></svg>
+  <div class="wrap">
+    <span class="script">izvēlies savu</span>
+    <h2><span>t</span><span>ē</span><span>m</span><span>u</span></h2>
+    <div class="tgrid" role="group" aria-label="Tēmas">
+      <button class="tile" data-c="#8fb4de" data-t="Mākoņu ballīte" data-d="Maigi zils, balti mākoņi, miega maskas dāvanu maisiņos." aria-pressed="true"><svg viewBox="0 0 100 100"><path fill="#8fb4de" d="M30 30c10-20 40-20 45 0 20 0 25 30 10 40 5 20-25 25-35 15-15 15-45 5-40-15-15-10-5-40 20-40z"/></svg><span class="lab">Mākoņi</span></button>
+      <button class="tile" data-c="#f0705a" data-t="Dinozauru ekspedīcija" data-d="Koraļļu un zaļas krāsas, kauliņu meklēšana dārzā, olu kūka." aria-pressed="false"><svg viewBox="0 0 100 100"><path fill="#f0705a" d="M78 12 14 50l64 38c8-26 8-50 0-76z" stroke="#f0705a" stroke-width="10" stroke-linejoin="round"/></svg><span class="lab">Dino</span></button>
+      <button class="tile" data-c="#7cc4b8" data-t="Varavīksnes dārzs" data-d="Piparmētru un persiku toņi, ziedu vainagi, krītiņu stūrītis." aria-pressed="false"><svg viewBox="0 0 100 100"><path fill="none" stroke="#7cc4b8" stroke-width="22" d="M18 95V60a32 32 0 0 1 64 0v35"/></svg><span class="lab">Varavīksne</span></button>
+      <button class="tile" data-c="#f6b23c" data-t="Saules cirks" data-d="Sinepju dzeltens, svītrota telts, žonglēšana un popkorns." aria-pressed="false"><svg viewBox="0 0 100 100"><g fill="#f6b23c"><ellipse cx="50" cy="22" rx="12" ry="22"/><ellipse cx="50" cy="78" rx="12" ry="22"/><ellipse cx="22" cy="50" rx="22" ry="12"/><ellipse cx="78" cy="50" rx="22" ry="12"/><ellipse cx="30" cy="30" rx="10" ry="20" transform="rotate(-45 30 30)"/><ellipse cx="70" cy="70" rx="10" ry="20" transform="rotate(-45 70 70)"/><ellipse cx="70" cy="30" rx="10" ry="20" transform="rotate(45 70 30)"/><ellipse cx="30" cy="70" rx="10" ry="20" transform="rotate(45 30 70)"/></g></svg><span class="lab">Cirks</span></button>
+    </div>
+    <div class="preview" id="pv"><div class="sw" id="pvsw" style="background:#8fb4de"></div><div><h3 id="pvt">Mākoņu ballīte</h3><p id="pvd">Maigi zils, balti mākoņi, miega maskas dāvanu maisiņos.</p></div></div>
+  </div>
+</section>
+
+<section class="how" id="ka">
+  <div class="wrap">
+    <div>
+      <h2>Trīs soļi līdz ballītei</h2>
+      <ol class="steps">
+        <li><b>Izveido ielūgumu</b>Izvēlies tēmu, ieraksti vārdu, datumu un vietu.</li>
+        <li><b>Nosūti saiti</b>Klases čatā, WhatsApp vai e-pastā. Viesi atbild ar vienu pieskārienu.</li>
+        <li><b>Svini mierīgi</b>Programma, dāvanu saraksts un foto albums vienuviet.</li>
+      </ol>
+    </div>
+    <div class="photo-blob"><div class="note"><span class="script">12 nāks!</span><p style="margin:6px 0 0;font-size:15px">3 vēl domā · 1 nevarēs<br>Atgādinājums tiks nosūtīts piektdien.</p></div></div>
+  </div>
+</section>
+
+<section class="shop" id="veikals">
+  <div class="wrap">
+    <div class="sh"><div><span class="script">no mūsu darbnīcas</span><h2>Galdam un dāvanām</h2></div><a class="btn y" href="#">Uz veikalu</a></div>
+    <div class="prods">
+      <div class="prod"><div class="img" style="background:#fde3dc"><span class="tag">jauns</span><svg width="120" height="120" viewBox="0 0 120 120"><rect x="20" y="40" width="80" height="50" rx="6" fill="#fff"/><path d="M20 40l40-22 40 22" fill="#f7b8ae"/><text x="60" y="72" text-anchor="middle" font-family="Sacramento" font-size="22" fill="#f0705a">Elza</text></svg></div><h3>Galda kartītes</h3><p>no 0,80 €</p></div>
+      <div class="prod"><div class="img" style="background:#dff1ee"><svg width="140" height="90" viewBox="0 0 140 90"><path d="M5 10q65 30 130 0" stroke="#2c3a5c" stroke-width="2" fill="none"/><g><path d="M15 15l12 4-2 22z" fill="#f0705a"/><path d="M38 21l12 2 -4 22z" fill="#f6b23c"/><path d="M62 24h12l-6 22z" fill="#7cc4b8"/><path d="M88 23l12-2-6 22z" fill="#4f7fb5"/><path d="M112 19l12-4-10 20z" fill="#f7b8ae"/></g></svg></div><h3>Vārda virtene</h3><p>14,00 €</p></div>
+      <div class="prod"><div class="img" style="background:#fdeccb"><span class="tag">populārs</span><svg width="110" height="110" viewBox="0 0 110 110"><rect x="25" y="50" width="60" height="40" rx="4" fill="#f0705a"/><rect x="20" y="40" width="70" height="14" rx="3" fill="#f6b23c"/><path d="M55 40v50" stroke="#fff" stroke-width="6"/><path d="M55 40c-10-20-28-10-14 0M55 40c10-20 28-10 14 0" stroke="#4f7fb5" stroke-width="5" fill="none"/></svg></div><h3>Dāvanu maisiņi</h3><p>no 2,50 €</p></div>
+      <div class="prod"><div class="img" style="background:#e3ecf7"><svg width="110" height="110" viewBox="0 0 110 110"><path d="M30 95h50l-6-40H36z" fill="#4f7fb5"/><path d="M36 55c0-14 38-14 38 0" fill="#f6b23c"/><rect x="52" y="22" width="6" height="20" fill="#f7b8ae"/><path d="M55 10c4 6 4 10 0 12-4-2-4-6 0-12z" fill="#f0705a"/></svg></div><h3>Kūkas karodziņš</h3><p>6,50 €</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="scallop"></div><div class="wrap"><span class="big">DIGI.PARTY</span><a class="btn c" href="#">Izveidot ballīti</a></div></footer>
+
+<script>
+const L=document.getElementById('logo');L.innerHTML=[...L.textContent].map(c=>`<span>${c}</span>`).join('');
+const H=document.getElementById('h1');H.innerHTML=[...H.textContent].map(c=>`<span>${c}</span>`).join('');
+document.querySelectorAll('#rsvp button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#rsvp button').forEach(x=>x.classList.toggle('on',x===b))});
+document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tile').forEach(x=>x.setAttribute('aria-pressed',x===t));pvsw.style.background=t.dataset.c;pvt.textContent=t.dataset.t;pvd.textContent=t.dataset.d});
+</script>
+</body>
+</html>
