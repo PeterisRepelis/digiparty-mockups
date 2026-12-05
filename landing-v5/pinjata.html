@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi.party · Pinjāta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gluten:wght@600;800&family=Caveat:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1d2;--coral:#f2694f;--mustard:#f6b02c;--pink:#f59bb4;--teal:#5fbcae;--blue:#4c78b5;--lilac:#b9a3e8;--ink:#2e2a4f;--cream:#fffaf0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Gluten,cursive;font-weight:800;margin:0;line-height:1}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hand{font-family:Caveat,cursive;font-weight:700}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.logo{font:800 26px Gluten}.logo b{color:var(--coral)}
+.nav a{margin-left:18px;font-weight:800;text-decoration:none;color:inherit}
+.stage{position:relative;height:720px;overflow:hidden;border-bottom:8px solid var(--ink);background:radial-gradient(circle at 50% 30%,#fff9e8,var(--bg) 60%)}
+.rays{position:absolute;left:50%;top:180px;width:1400px;height:1400px;margin-left:-700px;margin-top:-700px;background:repeating-conic-gradient(rgba(246,176,44,.13) 0 8deg,transparent 8deg 16deg);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.head{position:absolute;left:6%;top:150px;max-width:360px;z-index:3;pointer-events:none}
+.head p{font-size:17px;margin:12px 0 0}
+.head .hand{font-size:32px;color:var(--coral)}
+.head h1{font-size:clamp(46px,6vw,82px)}
+.head h1 span{color:var(--teal)}
+.hang{position:absolute;left:50%;top:0;width:230px;margin-left:-115px;height:490px;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite;z-index:2}
+.rope{position:absolute;left:50%;top:0;width:3px;height:240px;background:var(--ink)}
+#pin{position:absolute;left:0;top:232px;width:230px;cursor:crosshair;touch-action:manipulation;transform-origin:50% 0}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+#pin.hit{animation:hit .35s}
+@keyframes hit{30%{transform:rotate(12deg) scale(.96)}70%{transform:rotate(-8deg)}}
+#pin .crack{opacity:0;transition:opacity .2s}
+.lvl1 .c1,.lvl2 .c1,.lvl2 .c2,.lvl3 .c1,.lvl3 .c2,.lvl3 .c3{opacity:1!important}
+#pin.broken{animation:fall 1s forwards}
+@keyframes fall{to{transform:translateY(700px) rotate(40deg);opacity:0}}
+.bat{position:absolute;width:160px;height:24px;border-radius:12px;background:linear-gradient(90deg,#b07a46,#d9a66d);border:3px solid var(--ink);pointer-events:none;z-index:4;transform-origin:10% 50%;opacity:0}
+.bat.sw{animation:bat .3s}
+@keyframes bat{0%{opacity:1;transform:rotate(-70deg)}60%{opacity:1;transform:rotate(20deg)}100%{opacity:0;transform:rotate(25deg)}}
+.meter{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;background:var(--cream);border:3px solid var(--ink);border-radius:999px;padding:8px 18px;display:flex;gap:12px;align-items:center;font-weight:800}
+.meter .bar{width:180px;height:14px;border-radius:999px;background:#eee;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mustard),var(--coral));transition:width .2s}
+.candy{position:absolute;width:74px;height:74px;z-index:5;cursor:pointer;border:0;background:none;padding:0;transition:filter .2s}
+.candy:hover{filter:drop-shadow(0 0 8px #fff) brightness(1.08)}
+.candy .lab{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font:800 13px Nunito;background:var(--ink);color:#fff;border-radius:999px;padding:1px 8px;opacity:0;transition:opacity .3s}
+.candy.rest .lab{opacity:1}
+.pop{position:absolute;z-index:8;width:300px;background:var(--cream);border:3px solid var(--ink);border-radius:22px;padding:18px;box-shadow:6px 6px 0 var(--ink);display:none}
+.pop.on{display:block;animation:pp .3s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pp{from{transform:scale(.6)}}
+.pop h3{font-size:26px;margin-bottom:6px}
+.pop p{margin:0;font-size:15px}
+.pop .x{position:absolute;top:8px;right:12px;border:0;background:none;font-size:20px;font-weight:800}
+.again{position:absolute;right:24px;bottom:24px;z-index:6;border:3px solid var(--ink);background:var(--mustard);border-radius:999px;padding:8px 16px;font-weight:800;display:none}
+.found{position:absolute;left:24px;bottom:24px;z-index:6;font-weight:800;background:var(--cream);border:3px solid var(--ink);border-radius:16px;padding:8px 14px;display:none}
+/* bags */
+.bags{padding:80px 0}
+.bags h2{font-size:52px;text-align:center}
+.bags>p{text-align:center}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.bag{background:var(--cream);border:3px solid var(--ink);border-radius:10px 10px 28px 28px;padding:56px 22px 24px;position:relative;text-align:center;transition:transform .3s}
+.bag:hover{transform:translateY(-6px) rotate(-1deg)}
+.bag::before{content:"";position:absolute;top:-34px;left:50%;width:90px;height:60px;margin-left:-45px;border:6px solid var(--ink);border-bottom:0;border-radius:50px 50px 0 0}
+.bag .top{position:absolute;top:0;left:0;right:0;height:26px;background:repeating-linear-gradient(90deg,var(--c) 0 18px,var(--cream) 18px 36px);border-bottom:3px solid var(--ink);border-radius:6px 6px 0 0}
+.bag h3{font-size:30px;margin-bottom:6px}
+.bag .pr{font:800 34px Gluten;color:var(--coral)}
+.bag ul{list-style:none;padding:0;margin:14px 0 18px;font-size:15px;text-align:left}
+.bag li{padding:4px 0;border-bottom:1px dashed #e0d5bd}
+.bag li::before{content:"✦ ";color:var(--mustard)}
+.btn{display:inline-block;border:3px solid var(--ink);background:var(--teal);color:#fff;border-radius:999px;padding:10px 22px;font-weight:800;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}
+footer{background:var(--ink);color:var(--cream);text-align:center;padding:60px 0}
+footer h2{font-size:48px;color:var(--mustard);margin-bottom:16px}
+@media(max-width:860px){.head{left:0;right:0;top:10px;max-width:none;text-align:center}.head p{display:none}.hang{top:110px}.bgrid{grid-template-columns:1fr}.nav{display:none}.stage{height:760px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="logo">digi<b>.</b>party</span><nav class="nav"><a href="#maisi">Cenas</a><a href="#">Veikals</a><a href="#">Ienākt</a></nav></div></header>
+
+<section class="stage" id="stage">
+  <div class="rays"></div>
+  <div class="head"><span class="hand">uzsit pinjātai, lai uzzinātu</span><h1>Kas ir <span>iekšā?</span></h1><p>Sit ar peli vai pirkstu. Katra konfekte ir viena Digi.party iespēja.</p></div>
+  <div class="hang" id="hang"><div class="rope" id="rope"></div>
+  <svg id="pin" viewBox="0 0 230 250" role="button" tabindex="0" aria-label="Pinjāta: uzsit">
+    <defs><clipPath id="star"><path d="M115 4l30 66 72 8-54 48 16 70-64-36-64 36 16-70L13 78l72-8z"/></clipPath></defs>
+    <g clip-path="url(#star)">
+      <rect width="230" height="250" fill="#f59bb4"/>
+      <g stroke="#2e2a4f" stroke-width="0">
+      <rect y="40" width="230" height="22" fill="#f6b02c"/><rect y="84" width="230" height="22" fill="#5fbcae"/><rect y="128" width="230" height="22" fill="#f2694f"/><rect y="172" width="230" height="22" fill="#b9a3e8"/><rect y="216" width="230" height="22" fill="#4c78b5"/></g>
+      <g fill="none" stroke="#fffaf0" stroke-width="3" opacity=".6"><path d="M0 50h230M0 94h230M0 138h230M0 182h230M0 226h230" stroke-dasharray="4 6"/></g>
+    </g>
+    <path d="M115 4l30 66 72 8-54 48 16 70-64-36-64 36 16-70L13 78l72-8z" fill="none" stroke="#2e2a4f" stroke-width="5" stroke-linejoin="round"/>
+    <g fill="none" stroke="#2e2a4f" stroke-width="4" stroke-linecap="round">
+      <path class="crack c1" d="M90 90l14 16-8 14 14 10"/>
+      <path class="crack c2" d="M140 110l-10 18 12 10-6 18M70 150l20 4"/>
+      <path class="crack c3" d="M110 170l6 20-12 14M150 160l14 10M60 110l18 8"/>
+    </g>
+    <circle cx="96" cy="96" r="6" fill="#2e2a4f"/><circle cx="134" cy="96" r="6" fill="#2e2a4f"/><path d="M100 116q15 12 30 0" stroke="#2e2a4f" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </svg></div>
+  <div class="bat" id="bat"></div>
+  <div class="meter" id="meter"><span id="mtxt">Sitieni: 0 / 6</span><span class="bar"><i id="mbar"></i></span></div>
+  <div class="found" id="found">Atrastas 0 / 7 konfektes</div>
+  <button class="again" id="again">↻ Jauna pinjāta</button>
+  <div class="pop" id="pop"><button class="x" id="px" aria-label="Aizvērt">×</button><h3 id="pt"></h3><p id="pd"></p></div>
+</section>
+
+<section class="bags wrap" id="maisi">
+  <h2>Izvēlies savu maisiņu</h2>
+  <p class="hand" style="font-size:26px;color:var(--coral)">pamatlietas vienmēr bez maksas</p>
+  <div class="bgrid">
+    <div class="bag" style="--c:var(--teal)"><div class="top"></div><h3>Mazais</h3><div class="pr">0 €</div><ul><li>Ielūgums ar tēmu</li><li>Atbildes un viesu saraksts</li><li>Dāvanu saraksts</li></ul><a class="btn" href="#">Sākt</a></div>
+    <div class="bag" style="--c:var(--coral)"><div class="top"></div><h3>Lielais</h3><div class="pr">4,90 €</div><ul><li>Viss no mazā</li><li>Automātiski atgādinājumi</li><li>Foto albums bez limita</li><li>Pateicības kartītes</li></ul><a class="btn" href="#" style="background:var(--coral)">Izvēlēties</a></div>
+    <div class="bag" style="--c:var(--mustard)"><div class="top"></div><h3>Ar darbnīcu</h3><div class="pr">no 19 €</div><ul><li>Viss no lielā</li><li>Galda kartītes ar vārdiem</li><li>Vārda virtene</li><li>Dāvanu maisiņi viesiem</li></ul><a class="btn" href="#" style="background:var(--mustard);color:var(--ink)">Uz veikalu</a></div>
+  </div>
+</section>
+<footer><h2>Vairāk konfekšu nekā sitienu</h2><a class="btn" href="#">Izveidot ballīti</a></footer>
+
+<script>
+const F=[
+ {t:'Ielūgums vienā saitē',d:'12 tēmas, karte un kalendārs. Sūti WhatsApp, e-pastā vai klases čatā.',c:'#f2694f',s:'wrap'},
+ {t:'Atbildes',d:'Viesi atbild bez konta. Tu redzi, kas nāk, cik bērnu un kādas alerģijas.',c:'#5fbcae',s:'round'},
+ {t:'Dāvanu saraksts',d:'Katrs rezervē savu dāvanu, tāpēc vienādu nebūs.',c:'#f6b02c',s:'lolly'},
+ {t:'Atgādinājumi',d:'Tie, kas klusē, saņem pieklājīgu atgādinājumu. Tev nav jāzvana.',c:'#b9a3e8',s:'wrap'},
+ {t:'Programma',d:'Laiki, aktivitātes un kad bērnus savākt. Viesi redz to savā telefonā.',c:'#4c78b5',s:'round'},
+ {t:'Foto albums',d:'Visi vecāki ielādē bildes vienā privātā vietā.',c:'#f59bb4',s:'lolly'},
+ {t:'Darbnīca',d:'Īstas galda kartītes, virtenes un maisiņi ar vārdiem pa pastu.',c:'#f2694f',s:'round'}
+];
+const stage=document.getElementById('stage'),pin=document.getElementById('pin'),bat=document.getElementById('bat');
+let hits=0,need=6,bodies=[],seen=new Set(),raf;
+function candySVG(f){if(f.s==='wrap')return `<svg viewBox="0 0 74 74"><path d="M6 24l14 13-14 13zM68 24 54 37l14 13z" fill="${f.c}" stroke="#2e2a4f" stroke-width="3" stroke-linejoin="round"/><ellipse cx="37" cy="37" rx="20" ry="16" fill="${f.c}" stroke="#2e2a4f" stroke-width="3"/><path d="M27 30q10 14 20 0" stroke="#fffaf0" stroke-width="3" fill="none"/></svg>`;
+ if(f.s==='lolly')return `<svg viewBox="0 0 74 74"><rect x="34" y="40" width="6" height="32" rx="3" fill="#fffaf0" stroke="#2e2a4f" stroke-width="2"/><circle cx="37" cy="28" r="22" fill="${f.c}" stroke="#2e2a4f" stroke-width="3"/><path d="M37 28m-12 0a12 12 0 1 1 12 12a7 7 0 1 1 -7-7" fill="none" stroke="#fffaf0" stroke-width="4"/></svg>`;
+ return `<svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="24" fill="${f.c}" stroke="#2e2a4f" stroke-width="3"/><circle cx="29" cy="29" r="6" fill="#fffaf0" opacity=".7"/></svg>`}
+function hit(e){if(hits>=need)return;hits++;pin.classList.remove('hit','lvl1','lvl2','lvl3');void pin.getBBox();pin.classList.add('hit');
+ const lv=hits>=5?3:hits>=3?2:hits>=1?1:0;if(lv)pin.classList.add('lvl'+lv);
+ const r=stage.getBoundingClientRect(),x=(e&&e.clientX?e.clientX:r.left+r.width/2+120)-r.left,y=(e&&e.clientY?e.clientY:r.top+340)-r.top;
+ bat.style.left=(x+10)+'px';bat.style.top=(y-12)+'px';bat.classList.remove('sw');void bat.offsetWidth;bat.classList.add('sw');
+ mtxt.textContent=`Sitieni: ${hits} / ${need}`;mbar.style.width=hits/need*100+'%';
+ // a single sweet drops on early hits
+ if(hits===2)spawn([F[0]],x);if(hits===4)spawn([F[1]],x);
+ if(hits>=need){const pr=pin.getBoundingClientRect();pin.classList.add('broken');document.getElementById('rope').style.height='200px';spawn(F.slice(2),pr.left-r.left+pr.width/2,true);meter.style.display='none';again.style.display='block'}}
+function spawn(list,x,burst){const r=stage.getBoundingClientRect();list.forEach((f,i)=>{const b=document.createElement('button');b.className='candy';b.innerHTML=candySVG(f)+`<span class="lab">${f.t}</span>`;b.setAttribute('aria-label',f.t);stage.appendChild(b);
+ const o={el:b,f,x:x-37+(burst?(Math.random()-.5)*60:0),y:330,vx:(burst?(Math.random()-.5)*18:(Math.random()-.5)*6),vy:burst?-Math.random()*12-6:-4,rot:0,vr:(Math.random()-.5)*20,rest:false};bodies.push(o);
+ b.onclick=ev=>{ev.stopPropagation();open(o)}});found.style.display='block';if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){const W=stage.clientWidth,H=stage.clientHeight-74-30;let moving=false;
+ bodies.forEach(o=>{if(o.rest)return;moving=true;o.vy+=.6;o.x+=o.vx;o.y+=o.vy;o.rot+=o.vr;
+  if(o.x<10){o.x=10;o.vx*=-.6}if(o.x>W-84){o.x=W-84;o.vx*=-.6}
+  if(o.y>H){o.y=H;o.vy*=-.45;o.vx*=.8;o.vr*=.7;if(Math.abs(o.vy)<1.5){o.vy=0;o.rest=true;o.el.classList.add('rest')}}
+  // spread out resting candies
+  bodies.forEach(p=>{if(p!==o&&p.rest&&Math.abs(p.x-o.x)<70&&o.y>H-40){o.x+=o.x<p.x?-6:6}});
+  o.el.style.transform=`translate(${o.x}px,${o.y}px) rotate(${o.rot}deg)`});
+ raf=moving?requestAnimationFrame(tick):null}
+function open(o){seen.add(o.f.t);found.textContent=`Atrastas ${seen.size} / ${F.length} konfektes`;pt.textContent=o.f.t;pt.style.color=o.f.c;pd.textContent=o.f.d;
+ const W=stage.clientWidth;pop.style.left=Math.min(W-320,Math.max(10,o.x-110))+'px';pop.style.top=Math.max(120,o.y-190)+'px';pop.classList.remove('on');void pop.offsetWidth;pop.classList.add('on');
+ if(seen.size===F.length){pd.textContent+=' Tu atradi visas! Pamatlietas ir bez maksas, skaties maisiņus zemāk.'}}
+px.onclick=()=>pop.classList.remove('on');
+pin.addEventListener('pointerdown',hit);pin.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hit()}});
+again.onclick=()=>{bodies.forEach(o=>o.el.remove());bodies=[];hits=0;seen.clear();pin.className.baseVal='';pin.setAttribute('class','');document.getElementById('rope').style.height='240px';meter.style.display='flex';again.style.display='none';found.style.display='none';pop.classList.remove('on');mtxt.textContent='Sitieni: 0 / 6';mbar.style.width='0'};
+</script>
+</body>
+</html>

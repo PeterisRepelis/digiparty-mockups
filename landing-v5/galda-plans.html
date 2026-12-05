@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi.party · Galda plāns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Dancing+Script:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf3e4;--paper:#fffaf1;--navy:#27406b;--blue:#5a84bd;--sky:#a9c8ec;--coral:#ee7360;--mustard:#f2b33d;--teal:#6fbfae;--pink:#f3aebb;--ink:#22355a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Grandstander,sans-serif;font-weight:800;margin:0;line-height:1}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1220px;margin:0 auto;padding:0 24px}
+.script{font-family:"Dancing Script",cursive;font-weight:700}
+header{background:var(--navy);color:#fff;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:20px;background:radial-gradient(circle at 20px 0,var(--navy) 19px,transparent 20px) 0 0/40px 20px repeat-x;z-index:1}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+.logo{font:800 24px Grandstander}.logo b{color:var(--mustard)}
+.steps{display:flex;gap:6px;font-size:14px;font-weight:800}
+.steps span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+.steps span.on{background:var(--mustard);color:var(--ink)}
+.intro{text-align:center;padding:60px 0 24px}
+.intro .script{font-size:36px;color:var(--coral)}
+.intro h1{font-size:clamp(44px,5.8vw,74px);color:var(--navy)}
+.intro p{max-width:640px;margin:12px auto 0}
+.app{display:grid;grid-template-columns:260px 1fr 300px;gap:24px;padding:20px 0 60px;align-items:start}
+.panel{background:var(--paper);border-radius:24px;padding:18px;box-shadow:0 16px 30px -24px rgba(34,53,90,.5)}
+.panel h3{font-size:20px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.panel h3 small{font:800 13px Nunito;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:6px;border-radius:16px;transition:background .2s}
+.chips.over{background:#eef3fb}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:999px;padding:4px 12px 4px 6px;background:#fff;font-weight:800;font-size:14px;cursor:grab;user-select:none;touch-action:none}
+.chip i{width:20px;height:20px;border-radius:50%;display:inline-block}
+.chip.kid i{background:var(--mustard)}.chip.adult i{background:var(--sky)}
+.chip.sel{background:var(--ink);color:#fff}
+.chip.drag{opacity:.4}
+.ghost{position:fixed;pointer-events:none;z-index:90;transform:rotate(-4deg)}
+.tools{display:grid;gap:8px;margin-top:14px}
+.tb{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px;text-align:left}
+.tb:hover{background:var(--cream)}
+.legend{font-size:13px;margin-top:10px;display:flex;gap:12px}
+.legend span{display:flex;align-items:center;gap:5px}.legend i{width:12px;height:12px;border-radius:50%}
+.room{background:var(--sky);border-radius:36px;position:relative;min-height:560px;overflow:hidden;background-image:linear-gradient(45deg,rgba(255,255,255,.18) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.18) 75%),linear-gradient(45deg,rgba(255,255,255,.18) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.18) 75%);background-size:60px 60px;background-position:0 0,30px 30px}
+.shape-tog{position:absolute;top:16px;left:50%;transform:translateX(-50%);display:flex;background:#fff;border-radius:999px;padding:4px;z-index:3}
+.shape-tog button{border:0;background:none;padding:6px 16px;border-radius:999px;font-weight:800;font-size:14px}
+.shape-tog button[aria-pressed=true]{background:var(--navy);color:#fff}
+.table{position:absolute;background:var(--paper);border:6px solid var(--navy);box-shadow:0 20px 40px -20px rgba(0,0,0,.35);display:grid;place-items:center;text-align:center;transition:all .5s}
+.table::before{content:"";position:absolute;inset:10px;border:3px dashed var(--pink);border-radius:inherit}
+.table .script{font-size:30px;color:var(--coral);line-height:1}
+.table small{font-weight:800;font-size:13px}
+.seat{position:absolute;width:92px;height:56px;margin:-28px 0 0 -46px;border-radius:14px;border:3px dashed var(--navy);background:rgba(255,255,255,.55);display:grid;place-items:center;font-weight:800;font-size:13px;transition:left .5s,top .5s,background .2s,transform .2s;z-index:2;cursor:pointer}
+.seat.over,.seat.hint{background:#fff;transform:scale(1.08)}
+.seat.full{border-style:solid;background:#fff}
+.seat .pc{display:flex;flex-direction:column;align-items:center;line-height:1}
+.seat .pc b{font-family:"Dancing Script";font-size:22px;color:var(--pc,#ee7360)}
+.seat .pc em{font-style:normal;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.seat .rm{position:absolute;top:-10px;right:-10px;width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);background:var(--coral);color:#fff;font-size:12px;line-height:1;display:none}
+.seat.full:hover .rm{display:block}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:280px;overflow:auto;padding:4px}
+.pcard{aspect-ratio:3/2;background:#fff;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 3px 8px -4px rgba(0,0,0,.3);animation:in .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes in{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+.pcard b{font-family:"Dancing Script";font-size:22px;line-height:1}
+.pcard em{font-style:normal;font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.st-stripe .pcard::before{content:"";position:absolute;top:6px;left:8px;right:8px;height:5px;background:repeating-linear-gradient(90deg,var(--pc) 0 8px,transparent 8px 13px)}
+.st-scallop .pcard{border-radius:20px 20px 8px 8px;border-top:6px solid var(--pc)}
+.st-star .pcard::after{content:"★";position:absolute;top:2px;right:8px;color:var(--mustard)}
+.styles{display:flex;gap:6px;margin-bottom:10px}
+.styles button{flex:1;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:5px;font-size:13px;font-weight:800}
+.styles button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pcs{display:flex;gap:8px;margin-bottom:10px}
+.pcs button{width:28px;height:28px;border-radius:50%;border:3px solid #fff;outline:2px solid #ccc}
+.pcs button[aria-pressed=true]{outline:3px solid var(--ink)}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:2px dashed #e5d9c2}
+.total b{font:800 28px Grandstander;color:var(--coral)}
+.btn{border:0;background:var(--coral);color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;box-shadow:0 4px 0 #c25443}
+.btn:disabled{opacity:.45}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--navy);color:#fff;border-radius:999px;padding:10px 20px;font-weight:800;transition:transform .35s;z-index:80}
+.toast.on{transform:translateX(-50%)}
+.why{padding:30px 0 80px}
+.why .g{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.why .it{background:var(--paper);border-radius:24px 24px 24px 6px;padding:22px}
+.why h3{font-size:24px;margin-bottom:6px;color:var(--navy)}
+@media(max-width:1060px){.app{grid-template-columns:1fr}.why .g{grid-template-columns:1fr}.steps{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="logo">digi<b>.</b>party</span><div class="steps"><span>1 Ielūgums</span><span>2 Atbildes</span><span class="on">3 Galda plāns</span><span>4 Kartītes</span></div></div></header>
+
+<section class="intro wrap"><span class="script">no atbildēm līdz galdam</span><h1>Kurš sēdēs blakus kam?</h1><p>Viesi, kas atbildēja „nāksim”, jau ir sarakstā. Ievelc viņus pie galda vai uzspied uz vārda un tad uz krēsla. Kartītes ar vārdiem veidojas pa labi, un tās var pasūtīt no mūsu darbnīcas.</p></section>
+
+<section class="wrap app">
+  <aside class="panel">
+    <h3>Nāks <small id="left">12 bez vietas</small></h3>
+    <div class="chips" id="pool"></div>
+    <div class="legend"><span><i style="background:var(--mustard)"></i>bērns</span><span><i style="background:var(--sky)"></i>pieaugušais</span></div>
+    <div class="tools">
+      <button class="tb" id="auto">✦ Sasēdināt automātiski</button>
+      <button class="tb" id="kids">☺ Bērni kopā, vecāki kopā</button>
+      <button class="tb" id="clear">↺ Notīrīt galdu</button>
+    </div>
+  </aside>
+  <div class="room" id="room">
+    <div class="shape-tog" role="group" aria-label="Galda forma"><button aria-pressed="true" data-s="round">Apaļš</button><button aria-pressed="false" data-s="long">Garš</button></div>
+    <div class="table" id="table"><div><span class="script">Elzas 6!</span><br><small>14. marts · 14:00</small></div></div>
+  </div>
+  <aside class="panel">
+    <h3>Galda kartītes <small id="cnt">0 gab.</small></h3>
+    <div class="styles" role="group" aria-label="Stils"><button aria-pressed="true" data-st="stripe">Svītras</button><button aria-pressed="false" data-st="scallop">Arka</button><button aria-pressed="false" data-st="star">Zvaigzne</button></div>
+    <div class="pcs" role="group" aria-label="Krāsa"><button style="background:#ee7360" data-c="#ee7360" aria-pressed="true" aria-label="Koraļļu"></button><button style="background:#5a84bd" data-c="#5a84bd" aria-pressed="false" aria-label="Zila"></button><button style="background:#6fbfae" data-c="#6fbfae" aria-pressed="false" aria-label="Zaļgana"></button><button style="background:#e48aa0" data-c="#e48aa0" aria-pressed="false" aria-label="Rozā"></button></div>
+    <div class="cards st-stripe" id="cards" style="--pc:#ee7360"><p style="grid-column:1/-1;font-size:14px;opacity:.7;margin:6px">Kartītes parādīsies, kad viesi apsēdīsies.</p></div>
+    <div class="total"><span><b id="price">0,00 €</b><br><small>0,80 € gabalā, drukāts uz kartona</small></span><button class="btn" id="order" disabled>Pasūtīt</button></div>
+  </aside>
+</section>
+
+<section class="why wrap"><div class="g">
+  <div class="it"><h3>Nekā nav jāpārraksta</h3><p>Vārdi nāk no atbildēm. Ja kāds atsakās, viņa kartīte pazūd pati.</p></div>
+  <div class="it"><h3>Alerģijas pie šķīvja</h3><p>Pēc vēlēšanās kartītes otrā pusē uzdrukājam „bez riekstiem”.</p></div>
+  <div class="it"><h3>Pa pastu 3 dienās</h3><p>Izgriežam darbnīcā Rīgā un sūtām uz Omniva pakomātu.</p></div>
+</div></section>
+<div class="toast" id="toast"></div>
+
+<script>
+const G=[['Elza','kid'],['Otto','kid'],['Mia','kid'],['Kārlis','kid'],['Emīlija','kid'],['Rūdolfs','kid'],['Sofija','kid'],['Markuss','kid'],['Laura','adult'],['Jānis','adult'],['Ilze','adult'],['Andris','adult']];
+const N=G.length,room=document.getElementById('room'),table=document.getElementById('table'),pool=document.getElementById('pool');
+let shape='round',seats=new Array(N).fill(null),selected=null,pc='#ee7360';
+G.forEach(([n,t])=>{const c=document.createElement('span');c.className='chip '+t;c.dataset.n=n;c.innerHTML=`<i></i>${n}`;pool.appendChild(c);bindChip(c)});
+const seatEls=[];for(let i=0;i<N;i++){const s=document.createElement('div');s.className='seat';s.dataset.i=i;s.innerHTML='<span>+</span>';room.appendChild(s);seatEls.push(s);
+ s.onclick=e=>{if(e.target.classList.contains('rm')){unseat(i);return}if(selected){seatGuest(selected,i);selected.classList.remove('sel');selected=null;hint(false)}}}
+function layout(){const W=room.clientWidth,H=room.clientHeight;
+ if(shape==='round'){const R=Math.min(W,H)*.25;Object.assign(table.style,{width:2*R+'px',height:2*R+'px',left:W/2-R+'px',top:H/2-R+20+'px',borderRadius:'50%'});
+  seatEls.forEach((s,i)=>{const a=i/N*Math.PI*2-Math.PI/2,r=R+58;s.style.left=W/2+Math.cos(a)*r+'px';s.style.top=H/2+20+Math.sin(a)*r+'px'})}
+ else{const tw=Math.min(W*.7,560),th=110;Object.assign(table.style,{width:tw+'px',height:th+'px',left:W/2-tw/2+'px',top:H/2-th/2+20+'px',borderRadius:'26px'});
+  const per=(N-2)/2;seatEls.forEach((s,i)=>{let x,y;if(i<per){x=W/2-tw/2+tw*(i+.5)/per;y=H/2+20-th/2-44}else if(i<2*per){x=W/2-tw/2+tw*(i-per+.5)/per;y=H/2+20+th/2+44}else{x=i===N-2?W/2-tw/2-62:W/2+tw/2+62;y=H/2+20}s.style.left=x+'px';s.style.top=y+'px'})}}
+function render(){seatEls.forEach((s,i)=>{const n=seats[i];s.classList.toggle('full',!!n);s.innerHTML=n?`<span class="pc" style="--pc:${pc}"><b>${n}</b><em>${G.find(g=>g[0]===n)[1]==='kid'?'viesis':'vecāks'}</em></span><button class="rm" aria-label="Noņemt">×</button>`:'<span>+</span>'});
+ [...pool.children].forEach(c=>c.style.display=seats.includes(c.dataset.n)?'none':'');
+ const placed=seats.filter(Boolean);left.textContent=(N-placed.length)+' bez vietas';cnt.textContent=placed.length+' gab.';
+ cards.innerHTML=placed.length?placed.map(n=>`<div class="pcard"><b style="color:${pc}">${n}</b><em>Elzas ballīte</em></div>`).join(''):'<p style="grid-column:1/-1;font-size:14px;opacity:.7;margin:6px">Kartītes parādīsies, kad viesi apsēdīsies.</p>';
+ price.textContent=(placed.length*.8).toFixed(2).replace('.',',')+' €';order.disabled=!placed.length}
+function seatGuest(chip,i){const n=chip.dataset?chip.dataset.n:chip;const old=seats.indexOf(n);if(old>-1)seats[old]=seats[i];else if(seats[i]){} seats[i]=n;render()}
+function unseat(i){seats[i]=null;render()}
+function hint(on){seatEls.forEach(s=>s.classList.toggle('hint',on&&!s.classList.contains('full')))}
+function bindChip(c){let ghost,moved=false,sx,sy;
+ c.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;moved=false;c.setPointerCapture(e.pointerId);
+  c.onpointermove=m=>{if(!moved&&Math.hypot(m.clientX-sx,m.clientY-sy)>6){moved=true;ghost=c.cloneNode(true);ghost.classList.add('ghost');document.body.appendChild(ghost);c.classList.add('drag')}
+   if(moved){ghost.style.left=m.clientX-30+'px';ghost.style.top=m.clientY-16+'px';seatEls.forEach(s=>{const r=s.getBoundingClientRect();s.classList.toggle('over',m.clientX>r.left&&m.clientX<r.right&&m.clientY>r.top&&m.clientY<r.bottom)})}};
+  c.onpointerup=u=>{c.onpointermove=null;if(moved){ghost.remove();c.classList.remove('drag');const t=seatEls.find(s=>s.classList.contains('over'));seatEls.forEach(s=>s.classList.remove('over'));if(t)seatGuest(c,+t.dataset.i)}
+   else{if(selected===c){c.classList.remove('sel');selected=null;hint(false)}else{selected&&selected.classList.remove('sel');selected=c;c.classList.add('sel');hint(true)}}}})}
+// seated cards can also be dragged back by clicking × ; pool accepts nothing extra
+auto.onclick=()=>{const free=G.map(g=>g[0]).filter(n=>!seats.includes(n));seats=seats.map(s=>s||free.shift()||null);render();toast_('Visi apsēdināti')};
+kids.onclick=()=>{const k=G.filter(g=>g[1]==='kid').map(g=>g[0]),a=G.filter(g=>g[1]==='adult').map(g=>g[0]);seats=[...k,...a];render();toast_('Bērni vienā galā, vecāki otrā')};
+clear.onclick=()=>{seats=new Array(N).fill(null);render()};
+document.querySelectorAll('.shape-tog button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.shape-tog button').forEach(x=>x.setAttribute('aria-pressed',x===b));shape=b.dataset.s;layout()});
+document.querySelectorAll('.styles button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.styles button').forEach(x=>x.setAttribute('aria-pressed',x===b));cards.className='cards st-'+b.dataset.st});
+document.querySelectorAll('.pcs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pcs button').forEach(x=>x.setAttribute('aria-pressed',x===b));pc=b.dataset.c;cards.style.setProperty('--pc',pc);render()});
+order.onclick=()=>toast_(`${seats.filter(Boolean).length} kartītes ielikts grozā`);
+function toast_(t){toast.textContent=t;toast.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>toast.classList.remove('on'),2000)}
+addEventListener('resize',layout);layout();render();
+</script>
+</body>
+</html>
