@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi.party · Personalizācija un QR dāvanas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#33284f;--ink-soft:#5f5677;--ink-faint:#958da8;--paper:#faf7f3;--card:#fff;--line:#ece5dc;--line-strong:#dcd0c1;
+  --balloon:#d35d86;--balloon-deep:#a8436a;--balloon-wash:#fbeef2;--grape:#7d63c2;--grape-deep:#5a439b;--grape-wash:#f1ecfa;
+  --mint:#3f9c78;--mint-wash:#e8f4ee;--sherbet:#e2a93b;--sherbet-wash:#fbf5e1;
+  --r:14px;--r-lg:18px;--r-sm:8px;
+  --shadow:0 1px 2px rgba(51,40,79,.05),0 12px 28px -18px rgba(51,40,79,.28);
+  --shadow-lg:0 2px 4px rgba(51,40,79,.04),0 28px 56px -30px rgba(51,40,79,.38);
+  --display:'Playfair Display',Georgia,serif;--body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--body)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+.top{padding:28px 0 8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;color:var(--ink-soft);font-size:13px;text-transform:uppercase}
+.brand i{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--balloon),var(--grape));display:inline-block}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:14px}
+.hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.1;max-width:780px}
+.hero h1 em{font-style:italic;color:var(--balloon-deep)}
+.hero p{color:var(--ink-soft);max-width:640px;margin:10px 0 0}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow)}
+.tabs button{border:0;background:none;padding:9px 16px;border-radius:999px;font-weight:700;color:var(--ink-soft)}
+.tabs button.on{background:var(--ink);color:#fff}
+section.view{display:none;padding:22px 0 60px}
+section.view.on{display:block}
+
+/* kinds rail */
+.rail{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px 8px 10px;font-weight:600;color:var(--ink-soft);transition:.15s}
+.chip .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--grape-wash);font-size:14px}
+.chip:hover{border-color:var(--line-strong);color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.on .ic{background:rgba(255,255,255,.16)}
+.kindhead{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.kindhead h2{font-size:30px}
+.kindhead p{margin:4px 0 0;color:var(--ink-soft);max-width:720px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{font-size:12.5px;font-weight:600;background:var(--grape-wash);color:var(--grape-deep);padding:4px 10px;border-radius:999px}
+.pill.mint{background:var(--mint-wash);color:#2c7457}
+.pill.pink{background:var(--balloon-wash);color:var(--balloon-deep)}
+.pill.sun{background:var(--sherbet-wash);color:#8a6215}
+
+.stage{display:grid;grid-template-columns:330px minmax(0,1fr) 320px;gap:18px;align-items:start}
+@media(max-width:1180px){.stage{grid-template-columns:1fr 1fr}.stage .phonecol{grid-column:1/-1;justify-self:center}}
+@media(max-width:760px){.stage{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:18px}
+.card h3{font-size:18px;margin-bottom:4px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin:14px 0 6px}
+.lbl:first-of-type{margin-top:6px}
+.inp{width:100%;border:1px solid var(--line-strong);border-radius:10px;padding:9px 12px;background:#fff}
+.inp:focus{outline:2px solid var(--grape-wash);border-color:var(--grape)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line-strong);background:#fff;border-radius:10px;padding:7px 11px;font-weight:600;font-size:13.5px}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sw button{border:2px solid transparent;border-radius:12px;padding:0;background:none;text-align:left}
+.sw button.on{border-color:var(--ink)}
+.sw .tone{display:block;height:34px;border-radius:9px 9px 0 0}
+.sw .nm{display:block;font-size:11px;font-weight:600;padding:3px 5px 5px;line-height:1.2}
+.sw .nm small{display:block;color:var(--balloon-deep);font-weight:700}
+.sw .nm small.ok{color:var(--mint)}
+.note{font-size:12.5px;color:var(--ink-faint);margin-top:8px}
+.btn{border:0;border-radius:11px;padding:10px 14px;font-weight:700;background:var(--ink);color:#fff;display:inline-flex;align-items:center;gap:8px}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line-strong)}
+.btn.pink{background:var(--balloon)}
+.btn.mint{background:var(--mint)}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* recorder */
+.rec{border:1px dashed var(--line-strong);border-radius:14px;padding:12px;background:#fdfbf8}
+.rec canvas{width:100%;height:54px;display:block;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.rec .time{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;color:var(--ink-soft)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--balloon);display:inline-block}
+.recording .dot{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.err{color:var(--balloon-deep);font-size:12.5px;margin-top:6px}
+
+/* item */
+.itemcard{padding:14px}
+.itemtop{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 8px}
+.itemtop b{font-family:var(--display);font-size:18px}
+.itemsvg{width:100%;height:auto;display:block;border-radius:14px;background:radial-gradient(circle at 30% 20%,#fff,#f3eee7)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-soft);margin:10px 4px 0}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.scanhint{display:flex;gap:10px;align-items:center;background:var(--sherbet-wash);border-radius:12px;padding:9px 12px;margin-top:10px;font-size:13px}
+
+/* phone */
+.phonecol{display:flex;flex-direction:column;align-items:center;gap:10px}
+.who{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--grape-wash);color:var(--grape-deep)}
+.who.b{background:var(--balloon-wash);color:var(--balloon-deep)}
+.who.m{background:var(--mint-wash);color:#2c7457}
+.who.s{background:var(--sherbet-wash);color:#8a6215}
+.phone{width:300px;height:610px;border-radius:44px;background:#1c1726;padding:11px;box-shadow:var(--shadow-lg);position:relative}
+.phone:before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#1c1726;z-index:3}
+.screen{width:100%;height:100%;border-radius:34px;background:#fff;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.urlbar{padding:44px 14px 8px;font-size:11.5px;color:var(--ink-faint);text-align:center;border-bottom:1px solid var(--line);background:#fbf9f6;flex:none}
+.urlbar b{color:var(--ink-soft);font-weight:600}
+.scr{flex:1;overflow:auto;padding:16px 16px 22px;font-size:13.5px;scrollbar-width:thin}
+.scr h4{font-family:var(--display);font-size:21px;margin:0 0 4px;line-height:1.15}
+.scr .muted{color:var(--ink-faint);font-size:12.5px}
+.scr .box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff}
+.scr .soft{background:#faf7f3;border-color:#f0e9df}
+.scr .sbtn{display:block;width:100%;text-align:center;border:0;border-radius:11px;padding:10px;font-weight:700;background:var(--ink);color:#fff;margin-top:8px}
+.scr .sbtn.alt{background:#fff;color:var(--ink);border:1px solid var(--line-strong)}
+.scr .sbtn.pink{background:var(--balloon)}
+.scr .sbtn.mint{background:var(--mint)}
+.scr .sinp{width:100%;border:1px solid var(--line-strong);border-radius:10px;padding:8px 10px;margin-top:6px}
+.scr .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.scr .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.scr .ph{border-radius:9px;overflow:hidden;aspect-ratio:1;display:block}
+.scr .ph svg{width:100%;height:100%;display:block}
+.scr .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--grape-wash);color:var(--grape-deep)}
+.scr .tag.b{background:var(--balloon-wash);color:var(--balloon-deep)}
+.scr .tag.m{background:var(--mint-wash);color:#2c7457}
+.scr .li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.scr .li:last-child{border-bottom:0}
+.scr .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;flex:none}
+.player{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px;margin:10px 0}
+.player button{width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:14px;flex:none}
+.player svg{flex:1;height:38px}
+.memorial{background:#f6f4f1}
+.memorial h4{font-weight:500}
+.sealed{background:linear-gradient(180deg,#2c2440,#4a3b6b);color:#fff;border-radius:16px;padding:18px;text-align:center}
+.sealed .big{font-family:var(--display);font-size:44px;line-height:1}
+.toast{position:absolute;left:12px;right:12px;bottom:14px;background:var(--ink);color:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px;z-index:5;animation:up .25s ease}
+@keyframes up{from{transform:translateY(10px);opacity:0}}
+.fullplay{position:absolute;inset:0;background:#120e1a;color:#fff;z-index:6;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+.fullplay .x{position:absolute;top:44px;right:16px;border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:50%;width:30px;height:30px}
+
+/* process */
+.process{margin-top:22px}
+.process .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.process h3{font-size:22px}
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:10px;overflow-x:auto;padding-bottom:4px}
+.step{border:1px solid var(--line);background:#fff;border-radius:16px;padding:12px 14px;text-align:left;position:relative;min-height:120px;transition:.15s}
+.step .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--grape-wash);color:var(--grape-deep);font-weight:800;font-size:13px}
+.step b{display:block;margin:8px 0 3px;font-size:14.5px}
+.step span{display:block;font-size:12.5px;color:var(--ink-soft);line-height:1.4}
+.step small{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint)}
+.step.on{border-color:var(--ink);box-shadow:var(--shadow)}
+.step.on .n{background:var(--ink);color:#fff}
+.step.done .n{background:var(--mint);color:#fff}
+
+/* portal */
+.portal{display:grid;grid-template-columns:250px minmax(0,1fr) 320px;gap:18px;align-items:start}
+@media(max-width:1180px){.portal{grid-template-columns:1fr 1fr}.portal .phonecol{grid-column:1/-1}}
+@media(max-width:760px){.portal{grid-template-columns:1fr}}
+.tools{display:flex;flex-direction:column;gap:6px}
+.tool{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:13px;padding:10px 12px;text-align:left;font-weight:600}
+.tool .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--grape-wash);flex:none}
+.tool small{display:block;font-weight:500;color:var(--ink-faint);font-size:11.5px;line-height:1.3}
+.tool.on{border-color:var(--ink);box-shadow:var(--shadow)}
+.ticket{border-radius:18px;padding:20px;color:#fff;position:relative;overflow:hidden;min-height:190px}
+.ticket h3{font-size:28px;line-height:1.1}
+.ticket .meta{opacity:.9;margin-top:6px;font-weight:600}
+.ticket .stub{position:absolute;right:0;top:0;bottom:0;width:96px;border-left:2px dashed rgba(255,255,255,.45);display:grid;place-items:center}
+.tables{display:grid;grid-template-columns:repeat(3,minmax(0,150px));gap:18px;justify-content:center}
+.tbl{border:1px solid var(--line);border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;background:#fff;font-size:12px;cursor:pointer}
+.tbl b{font-family:var(--display);font-size:16px}
+.tbl.over{border-color:var(--balloon);background:var(--balloon-wash)}
+.tbl.target{outline:3px solid var(--grape-wash);border-color:var(--grape)}
+.gchip{border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600;margin:3px}
+.gchip.on{background:var(--grape);border-color:var(--grape);color:#fff}
+.proj{background:#0f0c14;border-radius:14px;aspect-ratio:16/9;position:relative;overflow:hidden}
+.proj svg.sl{position:absolute;inset:0;width:100%;height:100%}
+.proj .cap{position:absolute;left:14px;bottom:12px;color:#fff;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.proj .qr{position:absolute;right:10px;bottom:10px;background:#fff;border-radius:8px;padding:5px;width:74px;text-align:center;font-size:9px;font-weight:700}
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kit .p{border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center;font-size:12px;font-weight:600;background:#fff;position:relative}
+.kit .p.off{opacity:.35}
+.kit .p svg{width:100%;height:90px;display:block}
+
+/* tag view */
+.tagview{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+@media(max-width:1000px){.tagview{grid-template-columns:1fr}}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow .node{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 11px;font-size:13px;font-weight:600}
+.flow .arr{color:var(--ink-faint)}
+.timeline{position:relative;height:64px;margin:18px 9px 4px}
+.timeline .bar{position:absolute;left:0;right:0;top:28px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--mint) 0 83.3%,var(--sherbet) 83.3% 85.7%,var(--balloon) 85.7% 100%)}
+.timeline .mk{position:absolute;top:0;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--ink-soft);text-align:center;white-space:nowrap}
+.timeline .mk:after{content:"";display:block;width:2px;height:12px;background:var(--line-strong);margin:3px auto 0}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px}
+.kv dt{color:var(--ink-faint)}
+.kv dd{margin:0;font-weight:600}
+.foot{color:var(--ink-faint);font-size:12.5px;border-top:1px solid var(--line);padding:18px 0 40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><i></i> Digi.party · Iespēju karte</div>
+    <div class="hero">
+      <div>
+        <h1>Katrs priekšmets savs, un aiz QR koda <em>dzīva lapa</em></h1>
+        <p>Izvēlies produkta veidu, ieraksti savu balsi, maini vārdus, materiālu un formu. Blakus redzi priekšmetu, telefonu un katru soli no pasūtījuma līdz tam brīdim, kad saņēmējs noskenē kodu.</p>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button data-act="tab" data-arg="products" class="on">Produkti ar QR</button>
+        <button data-act="tab" data-arg="portal">Ballīšu portāls</button>
+        <button data-act="tab" data-arg="tag">Digitālais tags</button>
+      </nav>
+    </div>
+  </div>
+
+  <section class="view on" id="v-products">
+    <div class="rail" id="rail"></div>
+    <div class="kindhead" id="kindhead"></div>
+    <div class="stage">
+      <div class="card" id="custom"></div>
+      <div class="card itemcard" id="item"></div>
+      <div class="phonecol" id="phonecol"></div>
+    </div>
+    <div class="process card" id="process"></div>
+  </section>
+
+  <section class="view" id="v-portal">
+    <div class="kindhead">
+      <div>
+        <h2>Ballītes kokpits: viss viesiem vienuviet</h2>
+        <p>Viens portāls jebkuriem svētkiem: jubilejai, kāzām, klases salidojumam vai uzņēmuma pasākumam. Pa kreisi rīki, vidū ko redz saimnieks, pa labi ko viesis redz telefonā.</p>
+      </div>
+      <div style="min-width:260px">
+        <div class="lbl">Svētku veids</div>
+        <select class="inp" id="ptype"></select>
+      </div>
+    </div>
+    <div class="portal">
+      <div class="tools" id="tools"></div>
+      <div class="card" id="host"></div>
+      <div class="phonecol" id="gphone"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-tag">
+    <div class="kindhead"><div>
+      <h2>Digitālais tags: viena adrese visam mūžam</h2>
+      <p>Katram izgatavotajam gabalam ir pastāvīga īsa adrese ar QR un NFC. Uz koka iegravētais kods nemainās, bet tas, kas aiz tā atveras, var mainīties.</p>
+    </div></div>
+    <div class="tagview">
+      <div>
+        <div class="card" id="tagflow"></div>
+        <div class="card" style="margin-top:18px" id="tagtime"></div>
+      </div>
+      <div class="phonecol" id="tphone"></div>
+    </div>
+  </section>
+
+  <div class="foot">Iespēju karte rāda Digi.party funkcijas, kas uzbūvētas zarā <code>feature/mazula-gads</code> (2026-12). Bildes ir zīmētas ainas, melodijas ir mūzikas kastītes paraugi, vārdi un adreses izdomāti. QR kodi ir īsti un nolasāmi, bet adreses ir parauga adreses. Ieraksts no mikrofona paliek tikai tavā pārlūkā un netiek nekur sūtīts.</div>
+</div>
+
+<script>
+const QR = {"greeting":["11111110001001110111101111111","10000010010011111100101000001","10111010110011010010001011101","10111010110000110100001011101","10111010110010011111101011101","10000010101000000100101000001","11111110101010101010101111111","00000000111010101011100000000","10111110001000001101001111100","11111101010111110011011010001","10111111011011111010101110000","00000001110111010001111001010","00110111110000110110000001100","01011100010100011111101110001","11011010010110000000110101100","00101101010000101001110110010","00000011101110001111000001100","10001101101111110001011110101","10010010100001111000110110100","10101001011011010010000000010","10110011111110110111111110111","00000000110110011001100011111","11111110001010000011101011100","10000010101010101011100010010","10111010100010001010111110101","10111010111110110110000001100","10111010110100111101001111110","10000010010000110111110011010","11111110111011110001011110100"],"letter":["11111110010010100011001111111","10000010001110001110001000001","10111010010110110101101011101","10111010001001001011101011101","10111010000000000000001011101","10000010110010011101001000001","11111110101010101010101111111","00000000000001011111100000000","10010110110110101001010100000","01010000011001011110011101001","11110111100111110001011111110","10011100000001001001011010110","01100111101100111101111001011","11111000011011111111100000000","11111011110001101100101001111","10111100000010000110110001010","00111010100101001100110000010","01100000100101100100111101001","10100111101010100000001110011","00001100100110111100001110011","10110111110100000001111110100","00000000100110101100100010111","11111110000000001000101010010","10000010111010101010100011100","10111010011010000110111110001","10111010110101001000001111110","10111010011111100101010011101","10000010010110000110110100010","11111110101110110100101111010"],"capsule":["11111110100000011011101111111","10000010110110110100001000001","10111010010011110010001011101","10111010111010001101001011101","10111010010011000111001011101","10000010010100100001101000001","11111110101010101010101111111","00000000110101100101000000000","10110111000101101110001001011","10110001000100011001011010001","10000011000010110000011000110","11101000111011110011100010001","11111010011100000101000001100","00100001010101000111011000111","01000011000010100011101110111","11000000111001010001110110010","00001111011100011011110111010","01001100101111011100000101110","10110011101000010000110110100","00010101011010010100110110100","01101110100011000110111111100","00000000110001100011100011111","11111110100111000101101011010","10000010101000001010100011011","10111010011010111110111110110","10111010110000110000110111001","10111010101111001010010100101","10000010001000000001110011010","11111110101101001001101000010"],"wedding":["11111110110011110010001111111","10000010100011110101001000001","10111010100001100011001011101","10111010000000110100101011101","10111010110001010011001011101","10000010010011100000101000001","11111110101010101010101111111","00000000011110100010000000000","10011111111011111100010010111","10100100101000100011100010110","11110110100110100110001010100","00111101101110110100100101001","01111011010111100010101100001","11110000101000000110011111111","01100111100010110001111100101","00110000001101101001001110101","00100110111000010001100101000","10111100100010000011000010110","11000111010111101011011011001","11100000110001011011110001100","11101011001001001100111111110","00000000111101001011100011000","11111110101101011111101011000","10000010110111011101100010010","10111010100011010001111111000","10111010110010111111110000010","10111010001100010100000110111","10000010001111101011001011101","11111110100010100001111010000"],"memorial":["11111110000010011110001111111","10000010111011101000001000001","10111010100111010001101011101","10111010110010001100001011101","10111010001010011011101011101","10000010000000010110101000001","11111110101010101010101111111","00000000111000111001100000000","10000010110000000101011001110","00010001111101001111100010110","10010010000011111000101110000","01001001011001001000101001000","11000011001011011000101100001","01011100101110011011111110011","00011111000010010010110101100","01001000011110011001001110101","10110110010010001101000001100","11111001100101111111001110111","11110111111110011101011011001","10111100110101001000010000000","10111110010110100101111110111","00000000110110110111100011000","11111110010110011001101011100","10000010011010100001100010001","10111010001101101001111111011","10111010000101111010010001101","10111010010000111011001111110","10000010011101000001001011101","11111110110110100111011110100"],"baby_year":["11111110011011001011001111111","10000010010001110100101000001","10111010000011001100101011101","10111010001101110010001011101","10111010001011101000001011101","10000010110001100101001000001","11111110101010101010101111111","00000000010110100101100000000","10010110101000010001010100000","01101101011010110110011101001","11011111010010001001011111110","10011100111010110001011010110","01000111000110001101111001011","01010000011100010101100000000","00011111110110011110101001111","11100000001011101110110001010","01001011001001110100110000010","01110000101100010010111101001","10000110111001000110001110011","00101000001011001110001110011","10110011011000100011111110100","00000000100111001000100010111","11111110010101100000101010010","10000010100001011010100011110","10111010000010101100111110001","10111010101010100100001111110","10111010001010000001010011101","10000010010000010110110100010","11111110100000000100101111010"],"sound":["11111110110111110110001111111","10000010110101110011001000001","10111010101001100001101011101","10111010011100110101101011101","10111010111011010011001011101","10000010011101100100101000001","11111110101010101010101111111","00000000000100100000000000000","10011111110011111100010010111","11001101010000100111100010110","01100111011000100100001010100","11101101100110110101000101001","01011011110111101001001100001","10110100010010000010011111111","10111110101010110011111100101","10101100000011111001001110101","00101011010000011001100101000","11001100011100010101000010110","11111110011111110011011011001","11110100010011010001110001100","11010011010111010110111111110","00000000110111010111100011000","11111110111001010101101011000","10000010100011000101100010011","10111010111101001001111111011","10111010111101111011110000001","10111010010100010110000110111","10000010000101101011001011101","11111110110111110001111010000"],"story":["11111110010000100011001111111","10000010101001000101101000001","10111010001100010000001011101","10111010000101001010001011101","10111010100001001111001011101","10000010001000111001101000001","11111110101010101010101111111","00000000001000010100100000000","10101010011100001101100010010","11001100001101011100011101001","11001010101100111010010110111","10011101101001101111111110010","10011110010010110111111001011","01100001000010110000101001001","10000111101011000000001101011","11011100111100010110110001010","10100111001010001101111001011","00011101111011011000011001101","10011011000110111100001110011","01001000100111101111000111010","10111111111100111101111110000","00000000100110110010100010111","11111110001101000111101011011","10000010010010010100100011001","10111010110010011100111110010","10111010000010001001000110100","10111010110101001101110111001","10000010010000011110110100010","11111110100010011101100110011"],"party":["11111110101111110010001111111","10000010100011110101001000001","10111010101101100011001011101","10111010011010111100101011101","10111010111101010011001011101","10000010001101100000101000001","11111110101010101010101111111","00000000011000100010000000000","10011111110011111100010010111","10101001001000110011100010110","10001110010000110110101010100","01000100101100100100000101001","10011010110001110001001100001","01010100110010011000011111111","11100111101000110111111100101","11001100111111100001001110101","00001111101010010011100101000","11011100110110010011000010110","11011011110111110101011011001","11000101100111000001110001100","11011010000101001110111111110","00000000111111010001100011000","11111110100101010101101011000","10000010100101010111100010010","10111010100011010011111111011","10111010100100111001110000001","10111010000011010010000110111","10000010001111110011001011101","11111110100100000011111010000"],"starmap":["11111110110001000010001111111","10000010111000101111001000001","10111010100001011001001011101","10111010001111101101101011101","10111010110011101111001011101","10000010000000100110101000001","11111110101010101010101111111","00000000010001001001000000000","10011111101010101101010010111","10010000100000011111000010110","00000010101100111100101010100","10111100000110111111100101001","11110111010010010001001100001","10101101111101011000011111111","00101111001110010111111100101","11101101111010101001001110101","01100011000110110011100101000","11000100011001010011000010110","11101110111100011001011011001","11101100011000111001110001100","11110011001101101100111111110","00000000110010110011100011000","11111110100010111101101011000","10000010110100101111100010001","10111010110001111001111111010","10111010101010011011110000001","10111010000100111010000110111","10000010001110010001001011101","11111110111010011001111010000"],"tag":["11111110011001110100101111111","10000010110110010100101000001","10111010101110101001001011101","10111010110110110001101011101","10111010001011110000101011101","10000010011001101010101000001","11111110101010101010101111111","00000000101111000001100000000","10000010111010110111011001110","10011001001100100001100010110","11010111101110000110001110000","10110100000100111010101001000","01001110000001100101001100001","10111101101001100110111110011","11010011000001111000110101100","01001100000001101001001110101","10001010110000110001000001100","10111100100000001011001110111","11101010000001101101011011001","10101100011100111010010000000","10001010101000001011111110111","00000000110101001111100011000","11111110001101111101101011100","10000010001011000111100010011","10111010010011011101111111010","10111010011001001010010001110","10111010011010000011001111110","10000010010000010001001011101","11111110100011001011011110100"],"invite":["11111110100001110010001111111","10000010101101110101001000001","10111010110001100011001011101","10111010010010110100101011101","10111010111001010011001011101","10000010000011100000101000001","11111110101010101010101111111","00000000001100100010000000000","10011111101111111100010010111","10011100100000100011100010110","10110011000100100110101010100","11011100111000110100000101001","01100011101011100001001100001","11111101000110000000011111111","00110110101110110111111100101","10101001100011101001001110101","10000010011010010011100101000","10111000100000000011000010110","11000111011101101101011011001","11101100101101011001110001100","11111111110101000110111111110","00000000110111001001100011000","11111110110111011101101011000","10000010110011001111100010011","10111010110001011011111111000","10111010100100101001110000010","10111010000111001010000110111","10000010001100010011001011101","11111110111110000111111010000"],"slideshow":["11111110000000111010001111111","10000010111001101100101000001","10111010100101000010001011101","10111010110110000100101011101","10111010010010001111101011101","10000010010000001100101000001","11111110101010101010101111111","00000000100010101011100000000","10000010110010010101011001110","11111001100011010011100010110","01101110111011110010001110000","10111100001001001000001001000","10001010110111011001001100001","00000101101110011001111110011","11010010001010010110110101100","10101100000010000001001110101","01111011101010000111000001100","10001100000101111111001110111","11001111101010010101011011001","10010101011111000000010000000","10010111110010100111111110111","00000000100110110001100011000","11111110001100010001101011100","10000010001010110011100010000","10111010011111111011111111001","10111010001101111000010001101","10111010010000011011001111110","10000010011101010011001011101","11111110110110100111011110100"]};
+
+/* ───────── helpers ───────── */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = t => `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+const LVM = ['janvārī','februārī','martā','aprīlī','maijā','jūnijā','jūlijā','augustā','septembrī','oktobrī','novembrī','decembrī'];
+const lvDate = iso => { const d = new Date(iso+'T12:00'); return isNaN(d) ? iso : `${d.getFullYear()}. gada ${d.getDate()}. ${LVM[d.getMonth()]}`; };
+const today = new Date('2026-12-18T12:00');
+const daysTo = iso => Math.ceil((new Date(iso+'T12:00') - today) / 864e5);
+
+function qrPath(key, x, y, size){
+  const m = QR[key] || QR.tag, n = m.length + 8, s = size / n; let d = '';
+  m.forEach((row, r) => { for (let c = 0; c < row.length; c++) if (row[c] === '1') d += `M${(x+(c+4)*s).toFixed(2)} ${(y+(r+4)*s).toFixed(2)}h${s.toFixed(2)}v${s.toFixed(2)}h-${s.toFixed(2)}z`; });
+  return d;
+}
+function qrSVG(key, x, y, size, ink, bg){
+  return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${size*.06}" fill="${bg||'none'}"/><path d="${qrPath(key,x,y,size)}" fill="${ink}"/>`;
+}
+function qrBlock(key, px){ return `<svg viewBox="0 0 100 100" width="${px}" height="${px}">${qrSVG(key,0,0,100,'#33284f','#fff')}</svg>`; }
+
+/* drawn "photos": no foreign photos, just little scenes */
+const SCENES = [
+  ['#f8d7a6','#f3a66b','sun'],['#cfe6f5','#8fc1df','balloons'],['#f6d6df','#e59ab2','heart'],['#dcefd9','#94c99a','hills'],
+  ['#e8def7','#b49be0','stars'],['#fbe9c4','#e9bd62','cake'],['#d8ece8','#7fbfb1','tree'],['#f3dfd2','#d89c7c','house'],
+];
+function scene(i, label){
+  const [a,b,k] = SCENES[i % SCENES.length]; const id = 'g'+i+Math.random().toString(36).slice(2,6);
+  let fig = '';
+  if (k==='sun') fig = `<circle cx="70" cy="34" r="14" fill="#fff6" /><path d="M0 78 Q30 58 55 72 T100 66 V100 H0Z" fill="#fff5"/>`;
+  if (k==='balloons') fig = `<ellipse cx="38" cy="38" rx="11" ry="14" fill="#e86a8f"/><ellipse cx="58" cy="32" rx="11" ry="14" fill="#7d63c2"/><ellipse cx="70" cy="46" rx="10" ry="13" fill="#e9bd62"/><path d="M38 52 L48 86 M58 46 L48 86 M70 59 L48 86" stroke="#fff9" stroke-width="1.2"/>`;
+  if (k==='heart') fig = `<path d="M50 80 C10 55 22 22 50 38 C78 22 90 55 50 80Z" fill="#fff8"/>`;
+  if (k==='hills') fig = `<path d="M0 70 Q25 45 50 66 T100 58 V100 H0Z" fill="#6aa974"/><path d="M0 84 Q40 66 100 82 V100 H0Z" fill="#4f8c5b"/>`;
+  if (k==='stars') fig = [[22,30],[44,20],[70,34],[58,58],[30,62],[80,70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#fff"/>`).join('')+`<path d="M22 30 L44 20 L70 34 L58 58 L30 62Z" stroke="#fff8" fill="none"/>`;
+  if (k==='cake') fig = `<rect x="28" y="52" width="44" height="26" rx="4" fill="#fff"/><rect x="28" y="52" width="44" height="8" fill="#e86a8f"/><rect x="48" y="38" width="4" height="14" fill="#7d63c2"/><circle cx="50" cy="35" r="3" fill="#f39a2e"/>`;
+  if (k==='tree') fig = `<rect x="47" y="58" width="6" height="22" fill="#7a5233"/><circle cx="50" cy="46" r="20" fill="#3f9c78"/>`;
+  if (k==='house') fig = `<path d="M28 56 L50 36 L72 56 V82 H28Z" fill="#fff"/><rect x="45" y="64" width="10" height="18" fill="#a8436a"/><path d="M24 58 L50 32 L76 58" stroke="#a8436a" stroke-width="4" fill="none"/>`;
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="100" fill="url(#${id})"/>${fig}${label?`<text x="6" y="94" font-size="9" font-weight="700" fill="#fff">${esc(label)}</text>`:''}</svg>`;
+}
+
+/* ───────── audio: recorder, sample tune, player ───────── */
+const Snd = {
+  ctx: null,
+  ac(){ if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); return this.ctx; },
+  peaks(buffer, n = 140){
+    const ch = buffer.getChannelData(0), step = Math.max(1, Math.floor(ch.length / n)), out = [];
+    for (let i = 0; i < n; i++){ let m = 0; for (let j = i*step; j < Math.min(ch.length,(i+1)*step); j += 8){ const v = Math.abs(ch[j]); if (v > m) m = v; } out.push(m); }
+    const max = Math.max(...out, .01); return out.map(v => Math.max(.04, v / max));
+  },
+  clip(buffer, label){ return { buffer, label, duration: buffer.duration, peaks: this.peaks(buffer) }; },
+  // A short music-box tune made on the spot, so nothing borrowed or licensed
+  async tune(seed = 0){
+    const notes = [[0,72],[.35,76],[.7,79],[1.05,84],[1.6,83],[1.95,79],[2.3,76],[2.65,77],[3.2,74],[3.55,77],[3.9,81],[4.25,79],[4.9,76],[5.25,72],[5.6,74],[5.95,72]];
+    const sr = 22050, dur = 7.2, oc = new OfflineAudioContext(1, sr*dur, sr);
+    notes.forEach(([t, midi]) => {
+      const f = 440 * Math.pow(2, (midi + (seed%3) - 69)/12);
+      [1, 2.01, 3.98].forEach((h, k) => {
+        const o = oc.createOscillator(), g = oc.createGain(); o.type = 'sine'; o.frequency.value = f*h;
+        const amp = [.32,.12,.05][k]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(amp, t+.008); g.gain.exponentialRampToValueAtTime(.0008, t+1.4);
+        o.connect(g).connect(oc.destination); o.start(t); o.stop(t+1.5);
+      });
+    });
+    return this.clip(await oc.startRendering(), 'Mūzikas kastīte (paraugs)');
+  },
+  async fromFile(file){ const ab = await file.arrayBuffer(); return this.clip(await this.ac().decodeAudioData(ab), file.name); },
+};
+
+const Rec = {
+  max: 120, media: null, stream: null, raf: 0,
+  get active(){ return this.media && this.media.state === 'recording'; },
+  async start({ onLevel, onDone, onError, max = 120 }){
+    this.max = max;
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder){ onError('Šis pārlūks neprot ierakstīt. Izvēlies failu vai paraugu.'); return; }
+    const ac = Snd.ac(); await ac.resume();
+    try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch(e){ onError('Mikrofons nav atļauts vai nav pieejams. Var izvēlēties failu vai paraugu.'); return; }
+    const src = ac.createMediaStreamSource(this.stream), an = ac.createAnalyser(); an.fftSize = 1024; src.connect(an);
+    const buf = new Uint8Array(an.fftSize), chunks = [];
+    this.media = new MediaRecorder(this.stream);
+    this.media.ondataavailable = e => e.data.size && chunks.push(e.data);
+    this.media.onstop = async () => {
+      cancelAnimationFrame(this.raf); this.stream.getTracks().forEach(t => t.stop());
+      try { const blob = new Blob(chunks, { type: this.media.mimeType }); onDone(Snd.clip(await ac.decodeAudioData(await blob.arrayBuffer()), 'Tavs ieraksts')); }
+      catch(e){ onError('Ierakstu neizdevās nolasīt. Pamēģini vēlreiz.'); }
+    };
+    this.media.start(); const t0 = performance.now();
+    const loop = () => {
+      an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v-128));
+      const el = (performance.now() - t0) / 1000; onLevel(m/128, el);
+      if (el >= this.max) return this.stop();
+      this.raf = requestAnimationFrame(loop);
+    };
+    loop();
+  },
+  stop(){ if (this.active) this.media.stop(); },
+};
+
+const Player = {
+  src: null, raf: 0, cur: null,
+  play(clip, onTick, onEnd){
+    this.stop(); const ac = Snd.ac(); ac.resume();
+    const s = ac.createBufferSource(); s.buffer = clip.buffer; s.connect(ac.destination); s.start();
+    const t0 = ac.currentTime; this.src = s; this.cur = clip;
+    const tick = () => { const p = Math.min(1, (ac.currentTime - t0) / clip.duration); onTick && onTick(p); if (p < 1 && this.src === s) this.raf = requestAnimationFrame(tick); };
+    tick();
+    s.onended = () => { if (this.src === s){ this.src = null; this.cur = null; onEnd && onEnd(); } };
+  },
+  stop(){ if (this.src){ const s = this.src; this.src = null; this.cur = null; try { s.stop(); } catch(e){} } cancelAnimationFrame(this.raf); },
+};
+
+/* waveform shapes: bar, circle, heart (like Store::Soundwave's Josla/Aplis/Sirds) */
+function demoPeaks(n = 140, seed = 3){
+  const out = []; let x = seed;
+  for (let i = 0; i < n; i++){ x = (x*9301 + 49297) % 233280; const r = x/233280; const env = Math.sin(Math.PI*i/n)**.6 * (0.55 + .45*Math.sin(i/7)); out.push(Math.max(.05, Math.min(1, env*(.45 + .55*r)))); }
+  return out;
+}
+function heartPath(cx, cy, w){
+  const s = w/32;
+  return `M${cx} ${cy+11*s} C${cx-20*s} ${cy-2*s} ${cx-14*s} ${cy-17*s} ${cx} ${cy-8*s} C${cx+14*s} ${cy-17*s} ${cx+20*s} ${cy-2*s} ${cx} ${cy+11*s}Z`;
+}
+function wave(peaks, shape, x, y, w, h, ink, prog = -1, dim = null){
+  const n = peaks.length; let out = '';
+  const col = i => (prog >= 0 && i/n > prog) ? (dim || ink) : ink;
+  if (shape === 'circle'){
+    const cx = x+w/2, cy = y+h/2, r0 = Math.min(w,h)*.22, L = Math.min(w,h)*.26;
+    peaks.forEach((p,i) => { const a = (i/n)*Math.PI*2 - Math.PI/2, l = 2 + p*L;
+      out += `<line x1="${(cx+Math.cos(a)*r0).toFixed(1)}" y1="${(cy+Math.sin(a)*r0).toFixed(1)}" x2="${(cx+Math.cos(a)*(r0+l)).toFixed(1)}" y2="${(cy+Math.sin(a)*(r0+l)).toFixed(1)}" stroke="${col(i)}" stroke-width="${(Math.PI*2*r0/n*.62).toFixed(2)}" stroke-linecap="round"/>`; });
+    return out;
+  }
+  const bw = w/n;
+  peaks.forEach((p,i) => { const bh = Math.max(1.5, p*h); out += `<rect x="${(x+i*bw+bw*.18).toFixed(2)}" y="${(y+h/2-bh/2).toFixed(2)}" width="${(bw*.64).toFixed(2)}" height="${bh.toFixed(2)}" rx="${(bw*.3).toFixed(2)}" fill="${col(i)}"/>`; });
+  if (shape === 'heart'){
+    const id = 'hc'+Math.random().toString(36).slice(2,7);
+    return `<defs><clipPath id="${id}"><path d="${heartPath(x+w/2, y+h/2+h*.04, Math.min(w, h*1.3))}"/></clipPath></defs><g clip-path="url(#${id})">${out}</g><path d="${heartPath(x+w/2, y+h/2+h*.04, Math.min(w, h*1.3))}" fill="none" stroke="${ink}" stroke-width="1.2" opacity=".5"/>`;
+  }
+  return out;
+}
+
+/* ───────── materials, fonts ───────── */
+const MAT = {
+  ozols:{n:'Ozols',fill:'#cfa06a',grain:'#b98a54',ink:'#4a2e14'},
+  berzs:{n:'Bērza saplāksnis',fill:'#ead6ad',grain:'#d9c191',ink:'#5a3d1c'},
+  valrieksts:{n:'Valrieksts',fill:'#7a5233',grain:'#684429',ink:'#f1dfc4'},
+  melns:{n:'Melns akrils',fill:'#221d29',ink:'#f4efe6'},
+  balts:{n:'Balts akrils',fill:'#f7f5f1',ink:'#33284f'},
+  salvija:{n:'Salvijas akrils',fill:'#a9c3a6',ink:'#25402b'},
+  zelts:{n:'Spoguļzelts',fill:'url(#gold)',ink:'#4d3708',days:4},
+  roza:{n:'Rozā akrils',fill:'#ecb6c6',ink:'#6e2443',days:6},
+};
+const FONTS = { serif:["Playfair","'Playfair Display',Georgia,serif"], script:["Rokraksts","'Great Vibes','Playfair Display',cursive"], sans:["Vienkāršs","'Manrope',system-ui,sans-serif"] };
+
+/* ───────── product kinds ───────── */
+const KINDS = {
+  sound: {
+    label:'Skaņas vilnis', ic:'〰️', item:'Skaņas viļņa plakāts', host:'s/mammas-balss', qr:'sound',
+    lead:'Balss ziņa, dziesma vai pirmie vārdi kļūst par iegravētu vilni, un QR kods atskaņo tieši šo ierakstu.',
+    pills:[['Ieraksts pārlūkā līdz 2 min'],['Fails līdz 25 MB','mint'],['Josla · aplis · sirds','pink'],['PNG, SVG un PDF fails','sun']],
+    d:{title:'Mammas balss', sub:'Ziemassvētki 2026', material:'ozols', font:'serif', shape:'bar'},
+    fields:['record','shape','title','sub','material','font'],
+    steps:[
+      ['Ieraksta','Produkta lapā "Ierakstīt balsi" vai izvēlas failu (balss, dziesma, video). Vilnis maketā parādās uzreiz.','Pircējs','sound_shop'],
+      ['Apmaksā','Pēc apmaksas rodas skaņas lapa /s/… un aktīvs digitālais tags. E-pastā ir saite pārvaldīšanai.','Pircējs','paid'],
+      ['Izgatavo','Vilnis ieliekas maketā <rect id="soundwave"> vietā, QR ieliekas pats. Lāzers gravē un griež.','Darbnīca','laser'],
+      ['Noskenē','Saņēmējs noskenē QR: ieraksts atskaņojas uzreiz, bez PIN un bez lietotnes. Meklētājos lapas nav.','Saņēmējs','sound_page'],
+      ['Pārvalda','Īpašnieks maina virsrakstu vai ierakstu, aizver lapu, lejupielādē vilni PNG vai SVG.','Īpašnieks','sound_owner'],
+      ['Glabā','3 gadi. E-pasti 30 un 7 dienas pirms beigām, pagarinājums par maksu, dzēš 6 mēnešus pēc beigām.','Īpašnieks','storage'],
+    ]},
+  greeting: {
+    label:'Grupas sveiciens', ic:'👥', item:'Dāvanas dēlītis ar QR', host:'g/anna-40', qr:'greeting',
+    lead:'Kolēģi, klase vai draugi iesūta video, balsi, foto vai tekstu līdz termiņam. Saņēmējs visu atver aiz QR koda uz dāvanas.',
+    pills:[['Video 1 min · balss 2 min'],['Bez lietotnes un konta','mint'],['Līdz 150 sveicieniem','pink'],['ZIP rīkotājam','sun']],
+    d:{title:'Anna', sub:'Tas ir tev! · 40', material:'berzs', font:'script'},
+    fields:['title','sub','material','font','greet'],
+    steps:[
+      ['Pasūta','Produkts ar grupas sveicienu vai cita produkta lauks "Grupas sveiciens" ar piemaksu. Grozā var pievienot ar vienu pogu.','Pircējs','greet_cart'],
+      ['Saite draugiem','Uzreiz pēc apmaksas rīkotājs saņem slepenu saiti /sveic/… un sūta to draugiem (kopēt, WhatsApp).','Rīkotājs','greet_org'],
+      ['Draugi iesūta','Draugi ieraksta balsi vai video pārlūkā, pievieno foto un tekstu. Cits cita sveicienus neredz.','Draugi','greet_friend'],
+      ['Gaida','Līdz atvēršanas dienai QR rāda tikai "Te top pārsteigums". No /sveic/ nevar uzminēt /g/ un otrādi.','Saņēmējs','greet_wait'],
+      ['Atver','Atvēršanas dienā vai kad rīkotājs spiež "Atvērt tagad": kartītes un "Skatīties visu" pa visu ekrānu.','Saņēmējs','greet_open'],
+      ['Glabā','3 gadi no atvēršanas, rīkotājs var lejupielādēt visu ZIP failā.','Rīkotājs','storage'],
+    ]},
+  letter: {
+    label:'Vēstule', ic:'✉️', item:'Piekariņš ar vēstuli', host:'m/vestule-k7q2', qr:'letter',
+    lead:'Gravēts priekšmets ar vēstuli, vēlējumu, balsi vai video aiz QR koda. Saturu ieliek pats saņēmējs vai dāvinātājs, ievadot kodu no kartītes.',
+    pills:[['Kods uz kartītes'],['PIN pēc izvēles','mint'],['Foto + 30 galerijā','pink'],['Video 100 MB · skaņa 15 min','sun']],
+    d:{title:'Mīļajam tētim', sub:'Atver, kad pietrūkst', material:'valrieksts', font:'script', template:'letter'},
+    fields:['title','sub','material','font','template','pin'],
+    steps:[
+      ['Pasūta','Produkts ar digitālo daļu "Atmiņu lapa priekšmetam" un ieteikto veidni. Der arī tirdziņam un Etsy.','Pircējs','paid'],
+      ['Kartīte','Katram gabalam savs tags un kartīte ar aktivizācijas kodu un īsu pamācību.','Darbnīca','card'],
+      ['Aktivizē','QR → kods no kartītes, veidne, virsraksts, e-pasts, PIN pēc izvēles. Uzreiz atveras labošana.','Īpašnieks','activate'],
+      ['Piepilda','Teksti, galvenais foto, galerija, video, skaņa (fails vai ieraksts pārlūkā līdz 5 min).','Īpašnieks','item_edit'],
+      ['Noskenē','Lapa atveras uzreiz (vai pēc PIN). Foto pa visu ekrānu, skaņa un video turpat.','Saņēmējs','item_page'],
+      ['Glabā','3 gadi, pagarinājums, ZIP, nodošana citam īpašniekam, taga pāradresēšana.','Īpašnieks','storage'],
+    ]},
+  capsule: {
+    label:'Laika kapsula', ic:'⏳', item:'Laika kapsulas kaste', host:'m/kapsula-2029', qr:'capsule',
+    lead:'Ziņas, balss, video un foto, kas aizzīmogotas līdz noteiktai dienai. Pa īstam: arī īpašnieks neredz saturu līdz atvēršanai.',
+    pills:[['Līdz 3 gadiem, tad pagarina'],['24 h var atcelt','mint'],['Ielūguma saite viesiem','pink'],['Atkārtoti gadadienās','sun']],
+    d:{title:'Mūsu klase', sub:'Izlaidums 2026', material:'ozols', font:'serif', open:'2029-06-20'},
+    fields:['title','sub','open','material','font','capsule'],
+    steps:[
+      ['Aktivizē','Kods no kartītes, veidne "Laika kapsula". Īpašnieks raksta vēstuli, pievieno foto, video, balsi.','Īpašnieks','activate'],
+      ['Aicina','Ielūguma saite /kapsula/…: citi bez konta iesūta vārdus, balsi, video vai foto. Īpašnieks redz tikai vārdu un veidu.','Viesi','cap_guest'],
+      ['Aizzīmogo','Atvēršanas datums no 2 dienām līdz 30 dienām pirms glabāšanas beigām. 24 stundas var atcelt.','Īpašnieks','cap_seal'],
+      ['Gaida','Noskenējot redz virsrakstu, datumu, dienas līdz atvēršanai un iesūtījumu skaitu. Labošana un ZIP slēgti.','Ikviens','cap_sealed'],
+      ['Atveras','Atvēršanas dienā pēc plkst. 8 e-pasts. Iesūtītais atskaņojas pēc kārtas. Var aizzīmogot vēlreiz.','Saņēmējs','cap_open'],
+      ['Glabā','Kopējie glabāšanas noteikumi; pēc pagarinājuma datumu var pārcelt tikai uz vēlāku.','Īpašnieks','storage'],
+    ]},
+  wedding: {
+    label:'Kāzas', ic:'💍', item:'Gredzenu paliktnis', host:'m/anna-janis', qr:'wedding',
+    lead:'Kāzu diena aiz QR koda: pirmās dejas dziesma, foto, video un stāsts. Gadadienās atgādinājums, ja pāris to ieslēdz.',
+    pills:[['Pirmās dejas dziesma'],['Saite vai savs ieraksts','mint'],['Gadadienas atgādinājums','pink'],['Kopā ar kāzu portālu','sun']],
+    d:{title:'Anna & Jānis', sub:'2026-08-08', material:'balts', font:'script', template:'wedding'},
+    fields:['title','sub','material','font','song','pin'],
+    steps:[
+      ['Pasūta','Gredzenu paliktnis ar ieteikto veidni "Kāzas un pirmā deja".','Pircējs','paid'],
+      ['Aktivizē','Pāris ievada kodu no kartītes un e-pastu, veidni var mainīt arī vēlāk.','Īpašnieks','activate'],
+      ['Piepilda','Pirmās dejas dziesma (nosaukums un saite vai savs ieraksts), foto, video, stāsts.','Īpašnieks','item_edit'],
+      ['Noskenē','Viesi un paši pēc gadiem noskenē un dzird dziesmu.','Saņēmējs','item_page'],
+      ['Gadadiena','2 nedēļas pirms gadadienas e-pasts ar dāvanu idejām, tikai ja pāris pats to ieslēdz.','Īpašnieks','anniv'],
+      ['Glabā','3 gadi, pagarinājums, ZIP.','Īpašnieks','storage'],
+    ]},
+  memorial: {
+    label:'Piemiņa', ic:'🕊️', item:'Piemiņas plāksne', host:'m/vecmamma-ilze', qr:'memorial',
+    lead:'Mierīga lapa cilvēkam: dzīves stāsts, foto, balss ieraksts. Bez reklāmām un "izveido savu ballīti" saitēm.',
+    pills:[['Mierīgs izskats visās tēmās'],['Bez veikala saitēm','mint'],['PIN ģimenei','pink'],['Balss ieraksts','sun']],
+    d:{title:'Ilze Ozola', sub:'1938 – 2026', material:'melns', font:'serif', template:'memorial'},
+    fields:['title','sub','material','font','record','pin'],
+    steps:[
+      ['Pasūta','Piemiņas plāksne ar veidni "Piemiņas lapa".','Pircējs','paid'],
+      ['Aktivizē','Ģimene ievada kodu, var ieslēgt PIN, lai lapu redz tikai tuvinieki.','Īpašnieks','activate'],
+      ['Piepilda','Dzīves stāsts, foto galerija, balss ieraksts vai video.','Īpašnieks','item_edit'],
+      ['Noskenē','Klusa lapa ar dzīves gadiem, stāstu un balsi.','Saņēmējs','item_page'],
+      ['Nodod','Lapu var nodot citam ģimenes loceklim, lejupielādēt visu ZIP.','Īpašnieks','storage'],
+    ]},
+  baby_year: {
+    label:'Mazuļa gads', ic:'👶', item:'Mēnešu ciparu komplekts', host:'m/martas-gads', qr:'baby_year',
+    lead:'12 mēnešu albums mēnešu ciparu komplektam: katru mēnesi atgādinājums un viens foto, beigās pasūtāms gada panelis.',
+    pills:[['12 mēneša ieraksti'],['Atgādinājums katru mēnesi','mint'],['Gada panelis 11. mēnesī','pink'],['Dekors, ne rotaļlieta','sun']],
+    d:{title:'Marta', sub:'Pirmais gads', material:'balts', font:'sans', born:'2026-02-14'},
+    fields:['title','sub','material','font','baby'],
+    steps:[
+      ['Pasūta','Komplekts no veikala vai Etsy. Viens tags visam komplektam, kartītē aktivizācijas kods.','Pircējs','paid'],
+      ['Aktivizē','Vecāki ievada kodu, e-pastu, dzimšanas datumu un PIN.','Īpašnieks','activate'],
+      ['Katru mēnesi','Atgādinājums e-pastā un viens foto ar mēneša ciparu. Nokavētos var aizpildīt vēlāk.','Īpašnieks','baby_grid'],
+      ['Gada panelis','11. mēnesī automātisks paneļa makets no lapas foto. Trūkstošos piedāvā pievienot.','Īpašnieks','baby_panel'],
+      ['Glabā','ZIP lejupielāde, PIN un īpašnieka maiņa, pagarinājums.','Īpašnieks','storage'],
+    ]},
+  story: {
+    label:'Mājas stāsts', ic:'🏡', item:'Mājas zīme', host:'m/maja-ozoli', qr:'story',
+    lead:'Mājas vai dzimtas stāsts pa gadiem. Uz plāksnes ir nosaukums un gads, aiz QR koda laika līnija ar foto.',
+    pills:[['Līdz 60 notikumiem'],['Katram gads, teksts, foto','mint'],['Ģimene papildina','pink']],
+    d:{title:'Ozoli', sub:'kopš 1932', material:'ozols', font:'serif', template:'story'},
+    fields:['title','sub','material','font','pin'],
+    steps:[
+      ['Pasūta','Mājas zīme ar veidni "Mājas vai ģimenes stāsts".','Pircējs','paid'],
+      ['Aktivizē','Kods no kartītes, e-pasts, PIN pēc izvēles.','Īpašnieks','activate'],
+      ['Piepilda','Notikumi ar gadu, tekstu un foto. Stāsts aug kopā ar māju.','Īpašnieks','story_edit'],
+      ['Noskenē','Viesi un kaimiņi redz laika līniju.','Saņēmējs','item_page'],
+      ['Glabā','3 gadi, pagarinājums, ZIP, nodošana nākamajiem saimniekiem.','Īpašnieks','storage'],
+    ]},
+  party: {
+    label:'Ballītes galda zīme', ic:'🎉', item:'Galda numurs ar QR', host:'p/annas-40/vieta', qr:'party',
+    lead:'Galda numurs, vārdu karte vai bāra karte no ballītes plāna. QR atver pašu ballīti: "Atrodi savu vietu", ēdienkarti, novēlējumus un bildes.',
+    pills:[['No galdu plāna'],['Vārdu kartes un glāžu marķieri','mint'],['Bāra karte A5 ar QR','pink'],['Makets pēc apmaksas','sun']],
+    d:{title:'Annas 40', sub:'Galds 3', material:'zelts', font:'script'},
+    fields:['title','sub','material','font'],
+    steps:[
+      ['Galdu plāns','Saimnieks portālā saliek viesus pie galdiem. No tā paša plāna pasūta galda numurus un vārdu kartes.','Saimnieks','tables_host'],
+      ['Makets','Pēc apmaksas makets. Plāna izmaiņas to pārzīmē; apstiprināts makets tiek iesaldēts.','Saimnieks','proof'],
+      ['Izgatavo','Loksnes 400 × 375 mm: gravēšana un griešana atsevišķos slāņos.','Darbnīca','laser'],
+      ['Viesis skenē','QR pie galda atver ballīti: "Atrodi savu vietu", bāra karte, novēlējumi, bildes.','Viesis','party_guest'],
+    ]},
+  starmap: {
+    label:'Zvaigžņu karte', ic:'✨', item:'Zvaigžņu kartes plakāts', host:'veikals/…', qr:'starmap',
+    lead:'Debesis tajā vietā un brīdī, kad kaut kas notika. Pilsētu izvēlas sarakstā vai kartē, zvaigznes rēķina pats veikals.',
+    pills:[['Pilsēta + datums + laiks'],['Bez ārēja servisa','mint'],['Var savienot ar skaņas lapu','pink']],
+    d:{title:'Nakts, kad satikāmies', sub:'2019-06-23', material:'melns', font:'serif', city:'Rīga'},
+    fields:['title','sub','city','material','font'],
+    steps:[
+      ['Izvēlas','Pilsēta sarakstā vai klikšķis kartē, datums un laiks. Priekšskatījums mainās uzreiz.','Pircējs','star_shop'],
+      ['Makets','Karte ieliekas maketā <rect id="starmap"> vietā. Digitālam produktam pircējs saņem PDF.','Pircējs','paid'],
+      ['Izgatavo','Gravē uz akrila vai koka, vai drukā.','Darbnīca','laser'],
+    ]},
+};
+
+/* ───────── state ───────── */
+const S = {
+  tab:'products', kind:'sound', step:0, v:{},
+  clip:null, recErr:'', recLevel:[], recT:0, recBusy:false, playP:-1,
+  greet:{ open:false, deadline:'2027-01-14', msgs:[
+    {n:'Līga', t:'voice', text:'Daudz laimes, Ann! Lai tev vienmēr tik gaiši.'},
+    {n:'Kristaps', t:'video', text:'Video no visas nodaļas'},
+    {n:'Ieva', t:'photo', text:'Tas brauciens uz Kolku 🌊', img:3},
+    {n:'Mārtiņš', t:'text', text:'Paldies par visiem kopīgajiem rītiem un kafiju!'},
+  ], sent:false, full:-1},
+  cap:{ sealed:false, sealedAt:0, opened:false, msgs:[{n:'Elza', t:'voice'},{n:'Toms', t:'video'},{n:'Klases audzinātāja', t:'text'},{n:'Rūta', t:'photo'}] },
+  baby:{ done:new Set([1,2,3,4,5,6,7,8,9,10]) },
+  pin:false, pinOk:false, anniv:false, toast:'',
+  scans:{ greeting:41, letter:7, capsule:12, wedding:58, memorial:23, baby_year:19, sound:34, story:9, party:126, starmap:0 },
+};
+Object.entries(KINDS).forEach(([k,o]) => S.v[k] = { ...o.d });
+const V = () => S.v[S.kind];
+const K = () => KINDS[S.kind];
+
+/* ───────── product view: rail, head, custom panel ───────── */
+function renderRail(){
+  $('#rail').innerHTML = Object.entries(KINDS).map(([k,o]) => `<button class="chip ${k===S.kind?'on':''}" data-act="kind" data-arg="${k}"><span class="ic">${o.ic}</span>${o.label}</button>`).join('');
+  const o = K();
+  $('#kindhead').innerHTML = `<div><h2>${o.label}</h2><p>${o.lead}</p><div class="pills">${o.pills.map(([t,c]) => `<span class="pill ${c||''}">${t}</span>`).join('')}</div></div>
+    <div class="row"><span class="pill">${S.scans[S.kind]} skenējumi šim paraugam</span></div>`;
+}
+
+function recorderHTML(title = 'Ieraksts', note = 'Līdz 2 minūtēm. Ieraksts paliek tavā pārlūkā.'){
+  const c = S.clip;
+  return `<div class="lbl">${title}</div>
+  <div class="rec ${S.recBusy?'recording':''}">
+    <canvas id="lvl" width="560" height="100"></canvas>
+    <div class="row" style="justify-content:space-between;margin-top:8px">
+      <span class="time">${S.recBusy ? `<span class="dot"></span> ${fmt(S.recT)} / 2:00` : c ? `✓ ${esc(c.label)} · ${fmt(c.duration)}` : 'Vēl nav ieraksta'}</span>
+    </div>
+    <div class="row" style="margin-top:8px">
+      ${S.recBusy ? `<button class="btn pink sm" data-act="rec-stop">■ Apturēt</button>` : `<button class="btn pink sm" data-act="rec-start">● Ierakstīt balsi</button>`}
+      <button class="btn alt sm" data-act="play-main" ${c&&!S.recBusy?'':'disabled'}>${S.playP>=0?'❚❚ Apturēt':'▶ Noklausīties'}</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn alt sm" data-act="rec-sample" ${S.recBusy?'disabled':''}>♪ Paraugs bez mikrofona</button>
+      <label class="btn alt sm" style="cursor:pointer">⤒ Fails<input type="file" accept="audio/*,video/*" id="recfile" hidden></label>
+    </div>
+    ${S.recErr ? `<div class="err">${esc(S.recErr)}</div>` : ''}
+    <div class="note">${note}</div>
+  </div>`;
+}
+
+function renderCustom(){
+  const v = V(), o = K(); let h = `<h3>Personalizē</h3><div class="muted note" style="margin:0 0 4px">Visu, ko maini šeit, redzi uz priekšmeta un telefonā.</div>`;
+  for (const f of o.fields){
+    if (f==='record') h += recorderHTML(S.kind==='memorial' ? 'Balss ieraksts lapā' : 'Ieraksts viļņam', S.kind==='memorial' ? 'Atmiņu lapā līdz 5 min ierakstam pārlūkā vai fails līdz 15 min.' : 'Līdz 2 minūtēm vai fails (balss, dziesma, video) līdz 25 MB.');
+    if (f==='shape') h += `<div class="lbl">Viļņa forma</div><div class="seg">${[['bar','Josla'],['circle','Aplis'],['heart','Sirds']].map(([k,t]) => `<button class="${v.shape===k?'on':''}" data-act="set" data-k="shape" data-arg="${k}">${t}</button>`).join('')}</div>`;
+    if (f==='title') h += `<div class="lbl">${{greeting:'Saņēmēja vārds',wedding:'Pāris',memorial:'Vārds, uzvārds',baby_year:'Mazuļa vārds',story:'Mājas vai dzimtas vārds',party:'Ballīte'}[S.kind]||'Virsraksts'}</div><input class="inp" data-k="title" value="${esc(v.title)}" maxlength="28">`;
+    if (f==='sub') h += `<div class="lbl">${{wedding:'Kāzu datums',memorial:'Dzīves gadi',starmap:'Datums',party:'Galds'}[S.kind]||'Otrā rinda'}</div><input class="inp" data-k="sub" ${S.kind==='wedding'||S.kind==='starmap'?'type="date"':''} value="${esc(v.sub)}" maxlength="32">`;
+    if (f==='open') h += `<div class="lbl">Atvēršanas diena</div><input class="inp" type="date" data-k="open" value="${v.open}" min="2026-12-20" max="2029-11-18"><div class="note">Agrākais pēc 2 dienām, vēlākais 30 dienas pirms glabāšanas beigām (3 gadi).</div>`;
+    if (f==='city') h += `<div class="lbl">Vieta</div><div class="seg">${['Rīga','Liepāja','Cēsis','Daugavpils','Ventspils'].map(c => `<button class="${v.city===c?'on':''}" data-act="set" data-k="city" data-arg="${c}">${c}</button>`).join('')}</div>`;
+    if (f==='material') h += `<div class="lbl">Materiāls no paletes</div><div class="sw">${Object.entries(MAT).map(([k,m]) => `<button class="${v.material===k?'on':''}" data-act="set" data-k="material" data-arg="${k}" title="${m.n}"><span class="tone" style="background:${k==='zelts'?'linear-gradient(135deg,#f6e3a1,#c9a246,#f3dc8f)':m.fill}"></span><span class="nm">${m.n}<small class="${m.days?'':'ok'}">${m.days?`+${m.days} dienas`:'noliktavā'}</small></span></button>`).join('')}</div><div class="note">Tonis, kura nav noliktavā, ir pieejams ar ilgāku termiņu, un piegādes datums to ņem vērā.</div>`;
+    if (f==='font') h += `<div class="lbl">Burti</div><div class="seg">${Object.entries(FONTS).map(([k,[n,ff]]) => `<button class="${v.font===k?'on':''}" style="font-family:${ff.replace(/"/g,"'")}" data-act="set" data-k="font" data-arg="${k}">${n}</button>`).join('')}</div>`;
+    if (f==='template') h += `<div class="lbl">Lapas veidne</div><div class="seg">${[['letter','Vēstule'],['wedding','Kāzas'],['memorial','Piemiņa'],['story','Stāsts'],['capsule','Kapsula']].map(([k,t]) => `<button class="${v.template===k?'on':''}" data-act="set" data-k="template" data-arg="${k}">${t}</button>`).join('')}</div><div class="note">Ražotājs iesaka veidni, īpašnieks var mainīt arī vēlāk. Citas veidnes lauki paliek saglabāti.</div>`;
+    if (f==='pin') h += `<div class="lbl">Piekļuve</div><label class="row" style="font-weight:600"><input type="checkbox" data-act="pin" ${S.pin?'checked':''}> Prasīt PIN</label><div class="note">Bez PIN lapa atveras uzreiz, bet meklētājos nav. PIN maiņa izlogo visus ar veco.</div>`;
+    if (f==='song') h += `<div class="lbl">Pirmās dejas dziesma</div><input class="inp" value="Mūsu dziesma · saite uz Spotify vai YouTube" disabled><div class="note">Vai savs ieraksts:</div>` + recorderHTML('Savs ieraksts', 'Par tiesībām uz mūziku atbild īpašnieks, to apstiprina aktivizējot.');
+    if (f==='greet') h += `<div class="lbl">Sveicieni</div><div class="box" style="border:1px solid var(--line);border-radius:12px;padding:10px">${S.greet.msgs.length} sveicieni no draugiem · vākšana līdz ${lvDate(S.greet.deadline)}<div class="row" style="margin-top:8px"><button class="btn sm ${S.greet.open?'alt':'mint'}" data-act="greet-open">${S.greet.open?'Aizvērt atpakaļ':'Atvērt tagad'}</button><button class="btn alt sm" data-act="step" data-arg="2">Iesūtīt kā draugs →</button></div></div>`;
+    if (f==='capsule') h += `<div class="lbl">Kapsulas stāvoklis</div><div class="seg">${[['top','Top'],['sealed','Aizzīmogota'],['open','Atvērta']].map(([k,t]) => `<button class="${capState()===k?'on':''}" data-act="cap" data-arg="${k}">${t}</button>`).join('')}</div>`;
+    if (f==='baby') h += `<div class="lbl">Dzimšanas diena</div><input class="inp" type="date" data-k="born" value="${v.born}"><div class="note">Mēneši ar foto: ${S.baby.done.size} no 12. Spied uz mēnesi telefonā.</div>`;
+  }
+  $('#custom').innerHTML = h;
+  drawLevel();
+}
+function capState(){ return S.cap.opened ? 'open' : S.cap.sealed ? 'sealed' : 'top'; }
+
+function drawLevel(){
+  const cv = $('#lvl'); if (!cv) return; const g = cv.getContext('2d'), W = cv.width, H = cv.height; g.clearRect(0,0,W,H);
+  const peaks = S.recBusy ? S.recLevel.slice(-140) : (S.clip ? S.clip.peaks : null);
+  if (!peaks){ g.fillStyle = '#ece5dc'; g.fillRect(0, H/2-1, W, 2); return; }
+  const n = S.recBusy ? 140 : peaks.length, bw = W/n;
+  peaks.forEach((p,i) => { const h = Math.max(2, p*H*.9); g.fillStyle = (!S.recBusy && S.playP>=0 && i/n <= S.playP) ? '#d35d86' : S.recBusy ? '#d35d86' : '#33284f'; g.fillRect(i*bw+bw*.2, H/2-h/2, bw*.6, h); });
+}
+
+/* ───────── physical item (SVG) ───────── */
+const peaksNow = () => S.clip ? S.clip.peaks : demoPeaks();
+function itemSVG(kind, v, opt = {}){
+  const m = MAT[v.material] || MAT.ozols, ff = FONTS[v.font][1].replace(/"/g,"'"), ink = m.ink, o = KINDS[kind];
+  const defs = `<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a1"/><stop offset=".45" stop-color="#c9a246"/><stop offset=".7" stop-color="#f3dc8f"/><stop offset="1" stop-color="#b8923a"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#33284f" flood-opacity=".22"/></filter></defs>`;
+  const grain = (x,y,w,h) => m.grain ? Array.from({length:9},(_,i)=>`<path d="M${x} ${y+h*(i+.5)/9} q${w*.25} ${(i%2?-6:6)} ${w*.5} 0 t${w*.5} 0" stroke="${m.grain}" stroke-width="1.3" fill="none" opacity=".55"/>`).join('') : '';
+  const cut = opt.laser ? 'stroke="#e0245e" stroke-width="1.2" stroke-dasharray="0"' : '';
+  const t = esc(v.title), s = esc(kind==='wedding'||kind==='starmap' ? lvDate(v.sub) : v.sub);
+  const qr = (x,y,sz) => opt.laser ? `<g>${qrSVG(o.qr,x,y,sz,'#2b6cb0')}</g>` : qrSVG(o.qr,x,y,sz,ink);
+  const txt = (x,y,size,str,extra='') => `<text x="${x}" y="${y}" text-anchor="middle" font-family="${ff}" font-size="${size}" fill="${opt.laser?'#2b6cb0':ink}" ${extra}>${str}</text>`;
+  let body = '';
+  if (kind==='sound'){
+    body = `<rect x="70" y="20" width="260" height="300" rx="6" fill="${m.fill}" filter="url(#sh)" ${cut}/>${grain(70,20,260,300)}
+      ${txt(200,66,24,t)}<g opacity=".95">${wave(peaksNow(), v.shape, 92, 86, 216, v.shape==='bar'?110:150, opt.laser?'#2b6cb0':ink)}</g>
+      ${txt(200,v.shape==='bar'?232:262,12,s,'font-family="Manrope" letter-spacing="2"')}${qr(176,268,48)}`;
+  } else if (kind==='greeting'){
+    body = `<rect x="40" y="40" width="320" height="240" rx="22" fill="${m.fill}" filter="url(#sh)" ${cut}/>${grain(40,40,320,240)}
+      ${txt(150,128,v.font==='script'?54:40,t)}${txt(150,168,15,s,'font-family="Manrope" font-weight="700"')}${txt(150,236,11,'Noskenē un skaties, ko tev saka draugi','font-family="Manrope"')}
+      ${qr(252,96,92)}`;
+  } else if (kind==='letter'){
+    body = `<path d="M120 60 h160 a24 24 0 0 1 24 24 v170 a24 24 0 0 1 -24 24 h-160 a24 24 0 0 1 -24 -24 v-170 a24 24 0 0 1 24 -24z" fill="${m.fill}" filter="url(#sh)" ${cut}/>${grain(96,60,208,218)}
+      <circle cx="200" cy="82" r="9" fill="#f3eee7" ${opt.laser?'stroke="#e0245e"':''}/><path d="M200 73 C196 40 210 22 226 18" stroke="#b8923a" stroke-width="3" fill="none"/>
+      ${txt(200,128,v.font==='script'?28:20,t)}${txt(200,150,11,s,'font-family="Manrope"')}${qr(158,164,84)}`;
+  } else if (kind==='capsule'){
+    body = `<path d="M60 120 L200 90 L340 120 L200 150Z" fill="${m.fill}" opacity=".85"/><rect x="60" y="120" width="280" height="170" fill="${m.fill}" filter="url(#sh)" ${cut}/>${grain(60,120,280,170)}
+      <path d="M60 120 L200 150 L340 120" stroke="${ink}" stroke-width="1" fill="none" opacity=".3"/>
+      ${txt(150,186,v.font==='script'?32:24,t)}${txt(150,208,11,s,'font-family="Manrope"')}${txt(150,250,12,'Atvērt '+lvDate(v.open),'font-family="Manrope" font-weight="700"')}
+      ${qr(256,170,74)}`;
+  } else if (kind==='wedding'){
+    body = `<circle cx="200" cy="165" r="130" fill="${m.fill}" filter="url(#sh)" ${cut}/>${grain(70,35,260,260)}
+      <circle cx="200" cy="165" r="116" fill="none" stroke="${ink}" stroke-width="1" opacity=".35"/>
+      ${txt(200,104,v.font==='script'?34:24,t)}${txt(200,126,11,s,'font-family="Manrope" letter-spacing="1.5"')}
+      <ellipse cx="160" cy="206" rx="20" ry="8" fill="none" stroke="${opt.laser?'#e0245e':ink}" stroke-width="2"/><ellipse cx="240" cy="206" rx="20" ry="8" fill="none" stroke="${opt.laser?'#e0245e':ink}" stroke-width="2"/>${qr(172,180,56)}`;
+  } else if (kind==='memorial'){
+    body = `<path d="M90 300 V130 A110 110 0 0 1 310 130 V300Z" fill="${m.fill}" filter="url(#sh)" ${cut}/>${grain(90,20,220,280)}
+      <path d="M190 72 c-14 -6 -26 2 -30 10 c10 -2 18 0 24 6 c-8 2 -12 8 -12 14 c8 -6 18 -8 26 -4 c4 -10 2 -20 -8 -26z" fill="${opt.laser?'#2b6cb0':ink}" opacity=".8"/>
+      ${txt(200,140,v.font==='script'?34:24,t)}${txt(200,164,13,s,'font-family="Manrope" letter-spacing="2"')}${qr(164,184,72)}${txt(200,278,10,'Atmiņai','font-family="Manrope" letter-spacing="3"')}`;
+  } else if (kind==='baby_year'){
+    const months = [1,2,3,6,12];
+    body = months.map((n,i) => `<g transform="translate(${44+i*68} ${i%2?150:110})"><circle cx="28" cy="28" r="30" fill="${m.fill}" filter="url(#sh)" ${cut}/><text x="28" y="${n>9?38:40}" text-anchor="middle" font-family="${ff}" font-size="${n>9?24:30}" font-weight="700" fill="${opt.laser?'#2b6cb0':ink}">${n}</text></g>`).join('') +
+      `<rect x="110" y="232" width="180" height="70" rx="12" fill="${m.fill}" filter="url(#sh)" ${cut}/>${txt(172,266,v.font==='script'?26:18,t)}${txt(172,284,9,esc(v.sub),'font-family="Manrope"')}${qr(236,240,54)}
+       ${txt(200,40,12,'Komplekts: cipari 1–12 + kartīte ar QR','font-family="Manrope" font-weight="700"')}`;
+  } else if (kind==='story'){
+    body = `<path d="M70 140 L200 40 L330 140 V290 H70Z" fill="${m.fill}" filter="url(#sh)" ${cut}/>${grain(70,40,260,250)}
+      ${txt(200,160,v.font==='script'?46:36,t)}${txt(200,184,12,s,'font-family="Manrope" letter-spacing="2"')}${qr(166,200,68)}`;
+  } else if (kind==='party'){
+    body = `<path d="M150 300 L170 250 H230 L250 300Z" fill="${m.fill}" opacity=".8"/><rect x="100" y="30" width="200" height="230" rx="14" fill="${m.fill}" filter="url(#sh)" ${cut}/>${grain(100,30,200,230)}
+      ${txt(200,76,v.font==='script'?30:22,t)}${txt(200,132,54,esc(v.sub.replace(/\D/g,'')||'3'),'font-family="Playfair Display" font-weight="700"')}${qr(160,150,80)}${txt(200,248,10,'Atrodi savu vietu','font-family="Manrope" font-weight="700"')}`;
+  } else if (kind==='starmap'){
+    const seed = [...(v.city+v.sub)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0, 7); let x = seed, stars = '';
+    for (let i = 0; i < 140; i++){ x = (x*1103515245+12345)>>>0; const a = (x%6283)/1000; x = (x*1103515245+12345)>>>0; const r = Math.sqrt((x%1000)/1000)*92; x=(x*1103515245+12345)>>>0;
+      stars += `<circle cx="${(200+Math.cos(a)*r).toFixed(1)}" cy="${(140+Math.sin(a)*r).toFixed(1)}" r="${(.5+(x%100)/60).toFixed(2)}" fill="${opt.laser?'#2b6cb0':ink}"/>`; }
+    body = `<rect x="80" y="14" width="240" height="306" rx="4" fill="${m.fill}" filter="url(#sh)" ${cut}/><circle cx="200" cy="140" r="98" fill="none" stroke="${ink}" opacity=".6"/>${stars}
+      ${txt(200,268,v.font==='script'?24:17,t)}${txt(200,290,10,esc(v.city)+' · '+s,'font-family="Manrope" letter-spacing="1.5"')}`;
+  }
+  return `<svg class="itemsvg" viewBox="0 0 400 330" xmlns="http://www.w3.org/2000/svg">${defs}${body}</svg>`;
+}
+
+function renderItem(){
+  const v = V(), o = K(), m = MAT[v.material];
+  $('#item').innerHTML = `<div class="itemtop"><b>${o.item}</b><span class="pill ${m.days?'pink':'mint'}">${m.n}${m.days?` · +${m.days} dienas`:''}</span></div>
+    ${itemSVG(S.kind, v)}
+    ${S.kind!=='starmap' ? `<div class="scanhint">📱 <span>Noskenē QR ar telefonu: kods ir īsts. Uz izstrādājuma tas ved uz <b>digi.party/${o.host}</b>, šeit uz parauga adresi.</span></div>` : `<div class="scanhint">✨ <span>Zvaigžņu kartei QR nav obligāts; to var apvienot ar skaņas lapu. Ilustrācijā zvaigznes ir zīmētas, veikalā tās rēķina no kataloga.</span></div>`}`;
+}
+
+/* ───────── phone screens ───────── */
+function phone(who, cls, url, inner){
+  return `<span class="who ${cls}">${who}</span><div class="phone"><div class="screen"><div class="urlbar">🔒 <b>${url}</b></div><div class="scr" id="scr">${inner}</div>${S.toast?`<div class="toast">${esc(S.toast)}</div>`:''}${fullplayHTML()}</div></div>`;
+}
+function fullplayHTML(){
+  if (S.greet.full < 0 || S.kind !== 'greeting') return '';
+  const msg = S.greet.msgs[S.greet.full]; if (!msg) return '';
+  return `<div class="fullplay"><button class="x" data-act="full-close">✕</button>
+    <div style="width:200px;height:200px;border-radius:20px;overflow:hidden;margin-bottom:16px">${scene(msg.img ?? S.greet.full)}</div>
+    <div style="font-family:var(--display);font-size:22px">${esc(msg.n)}</div><div style="opacity:.85;margin-top:6px">${esc(msg.text||'')}</div>
+    <div style="margin-top:14px;font-size:12px;opacity:.6">${S.greet.full+1} / ${S.greet.msgs.length}</div>
+    <div class="row" style="margin-top:12px;justify-content:center"><button class="btn alt sm" data-act="full-next">Nākamais →</button></div></div>`;
+}
+function playerHTML(clip, label){
+  const p = clip ? clip.peaks : demoPeaks(70, 9);
+  const prog = (Player.cur && Player.cur === clip) ? S.playP : -1;
+  return `<div class="player"><button data-act="play-clip" data-arg="${label}">${prog>=0?'❚❚':'▶'}</button><svg viewBox="0 0 200 38" preserveAspectRatio="none">${wave(p.length>70?p.filter((_,i)=>i%2===0):p,'bar',0,2,200,34,'#fff',prog,'rgba(255,255,255,.35)')}</svg><span style="font-size:11px;opacity:.8">${clip?fmt(clip.duration):'0:42'}</span></div>`;
+}
+const AVC = ['#d35d86','#7d63c2','#3f9c78','#e2a93b','#5a439b','#a8436a'];
+const av = (n,i) => `<span class="av" style="background:${AVC[i%AVC.length]}">${esc(n[0])}</span>`;
+const typeIc = t => ({voice:'🎙️',video:'🎬',photo:'📷',text:'✍️'}[t]);
+
+const SCREENS = {
+  storage(v,o){ return ['Īpašnieks','s',`digi.party/${o.host}/iestatijumi`, `<h4>Glabāšana un iestatījumi</h4><div class="muted">Lapa aktīva līdz ${lvDate('2029-12-18')}</div>
+    <div class="box soft"><b>3 gadi</b> iekļauti cenā. Atgādinājumi e-pastā 30 un 7 dienas pirms beigām.</div>
+    <button class="sbtn" data-act="toast" data-arg="Pagarinājums par maksu: vēl 3 gadi">Pagarināt glabāšanu</button>
+    <button class="sbtn alt" data-act="toast" data-arg="ZIP ar visiem foto, video un ierakstiem tiek gatavots">Lejupielādēt visu ZIP</button>
+    <button class="sbtn alt" data-act="toast" data-arg="Nodošana: jaunais īpašnieks saņem saiti e-pastā">Nodot citam īpašniekam</button>
+    <div class="box"><div class="li">🔔 <span>Ikmēneša atgādinājumi <span class="tag m">ieslēgti</span></span></div><div class="li">🔐 <span>PIN ${S.pin?'<span class="tag m">ieslēgts</span>':'<span class="tag">izslēgts</span>'}</span></div><div class="li">🌐 <span>Valoda: latviešu · English · русский</span></div></div>
+    <div class="muted">Ja nepagarina, lapa aizveras; saturu dzēš 6 mēnešus pēc beigām.</div>`]; },
+  paid(v,o){ return ['Pircējs','',`digi.party/veikals/pasutijums/DP-2481`, `<span class="tag m">Apmaksāts</span><h4 style="margin-top:8px">Paldies! Pasūtījums DP-2481</h4>
+    <div class="box"><div class="li"><span style="width:46px;flex:none">${miniItem()}</span><div><b>${o.item}</b><div class="muted">${esc(v.title)} · ${MAT[v.material].n}</div></div></div></div>
+    <div class="box soft"><b>Digitālais tags izveidots</b><div class="muted">digi.party/T/K7Q2MD · ${S.kind==='sound'?'skaņas lapa gatava':'gaida aktivizēšanu'}</div></div>
+    ${S.kind==='sound'?`<div class="box soft">✉️ E-pastā saite "Pārvaldīt skaņas lapu"</div>`:''}
+    ${(S.kind==='sound'||S.kind==='starmap')?`<button class="sbtn alt" data-act="toast" data-arg="PDF ar tavu ${S.kind==='sound'?'vilni':'zvaigžņu karti'} sagatavots">Lejupielādēt savu PDF</button>`:''}
+    <div class="muted" style="margin-top:8px">Izgatavošana: ${MAT[v.material].days?`${5+MAT[v.material].days} darba dienas (materiāls tiek pasūtīts)`:'5 darba dienas'}</div>`]; },
+  laser(v,o){ return ['Darbnīca','s','digi.party/panel/razosana', `<h4>Ražošanas fails</h4><div class="muted">Pasūtījums DP-2481 · ${MAT[v.material].n}</div>
+    <div class="box" style="padding:4px">${itemSVG(S.kind, v, {laser:true})}</div>
+    <div class="box soft"><div class="li"><span class="tag" style="background:#e8f0fb;color:#2b6cb0">gravesana-1</span> teksts, QR${S.kind==='sound'?', vilnis':''}</div><div class="li"><span class="tag b">griesana</span> kontūra, kerfs no materiāla</div></div>
+    <div class="muted">QR ielikts no {{qr}} vietas un pārbaudīts, vai tas ir nolasāms. NFC adrese ir ierakstīšanas sarakstā.</div>
+    <button class="sbtn" data-act="toast" data-arg="ZIP ar SVG lāzeram (Beam Studio) lejupielādēts">Lejupielādēt SVG</button>`]; },
+  card(v,o){ return ['Darbnīca','s','digi.party/panel/tagi/kartites', `<h4>Aktivizācijas kartīte</h4><div class="muted">Drukā kopā ar pasūtījumu</div>
+    <div class="box" style="text-align:center;padding:16px;background:#fdfbf8"><div style="font-family:var(--display);font-size:18px">Tavam priekšmetam ir sava lapa</div>
+    <div style="margin:10px auto;width:110px">${qrBlock(o.qr,110)}</div><div class="muted">1. Noskenē kodu · 2. Ievadi kodu · 3. Piepildi</div>
+    <div style="font:800 20px var(--body);letter-spacing:.15em;margin-top:8px">K7Q2-MD48</div></div>
+    <div class="muted">Ja kods pazūd, jaunu izsniedz no paneļa.</div>`]; },
+  activate(v,o){ const t = S.kind==='capsule'?'capsule':(v.template||'letter'); return ['Īpašnieks','s',`digi.party/T/K7Q2MD`, `<h4>Aktivizē savu lapu</h4><div class="muted">Ievadi kodu no kartītes</div>
+    <input class="sinp" value="K7Q2-MD48" style="letter-spacing:.12em;font-weight:800">
+    <div class="lbl" style="margin-top:10px">Veidne</div><div class="grid2">${[['letter','✉️ Vēstule'],['wedding','💍 Kāzas'],['memorial','🕊️ Piemiņa'],['story','🏡 Stāsts'],['capsule','⏳ Kapsula']].map(([k,n]) => `<div class="box ${k===t?'':'soft'}" style="margin:0;padding:8px;${k===t?'border-color:#33284f;font-weight:700':''}">${n}</div>`).join('')}</div>
+    <input class="sinp" value="${esc(v.title)}"><input class="sinp" value="tavs@epasts.lv">
+    <label class="row" style="margin-top:8px"><input type="checkbox" ${S.pin?'checked':''} data-act="pin"> PIN, lai lapu redz tikai tie, kam to iedod</label>
+    <button class="sbtn pink" data-act="step" data-arg="${S.step+1}">Aktivizēt →</button>`]; },
+  item_edit(v,o){ return ['Īpašnieks','s',`digi.party/${o.host}/labot`, `<h4>Labo lapu</h4><div class="muted">Saglabājas uzreiz</div>
+    <div class="lbl">Teksts</div><textarea class="sinp" rows="3">${S.kind==='memorial'?'Viņa mīlēja dārzu, dziesmas un mūs visus.':S.kind==='wedding'?'Mēs satikāmies Jāņos 2019. gadā…':'Tēti, kad šo lasi, zini, ka esmu lepns par tevi.'}</textarea>
+    <div class="lbl">Galvenais foto un galerija (līdz 30)</div><div class="grid3">${[0,1,2,3,4].map(i=>`<span class="ph">${scene(i+ (S.kind==='wedding'?2:0))}</span>`).join('')}<span class="ph" style="display:grid;place-items:center;border:1px dashed #dcd0c1;font-size:22px">+</span></div>
+    <div class="lbl">Skaņa</div>${S.clip?playerHTML(S.clip,'main'):`<div class="box soft">🎙️ Ieraksti pārlūkā (līdz 5 min) vai izvēlies failu. <button class="sbtn alt" data-act="rec-sample">♪ Pievienot paraugu</button></div>`}
+    <div class="lbl">Video</div><div class="box soft">🎬 Viens video līdz 100 MB</div>`]; },
+  item_page(v,o){
+    const t = S.kind==='capsule' ? 'capsule' : (v.template || {wedding:'wedding',memorial:'memorial',story:'story'}[S.kind] || 'letter');
+    if (S.pin && !S.pinOk) return ['Saņēmējs','b',`digi.party/${o.host}`, `<div style="text-align:center;padding-top:60px"><div style="font-size:38px">🔐</div><h4>${esc(v.title)}</h4><div class="muted">Šī lapa ir aizsargāta ar PIN</div><input class="sinp" value="2026" style="text-align:center;letter-spacing:.3em;font-weight:800;max-width:140px"><button class="sbtn" data-act="pin-ok">Atvērt</button></div>`];
+    return ['Saņēmējs', t==='memorial'?'':'b', `digi.party/${o.host}`, TEMPLATES[t](v)];
+  },
+  story_edit(v,o){ return ['Īpašnieks','s',`digi.party/${o.host}/labot`, `<h4>Stāsta notikumi</h4><div class="muted">Līdz 60 notikumiem, katram gads, teksts un foto</div>
+    ${[['1932','Vectēvs Jānis uzceļ māju',7],['1961','Piebūvē verandu',0],['1994','Atgūstam māju',3],['2024','Jauns jumts un dārzs',6]].map(([y,t,i])=>`<div class="li"><span style="width:44px;height:44px;border-radius:8px;overflow:hidden;flex:none">${scene(i)}</span><div><b>${y}</b><div class="muted">${t}</div></div></div>`).join('')}
+    <button class="sbtn alt" data-act="toast" data-arg="Jauns notikums pievienots">+ Pievienot notikumu</button>`]; },
+  anniv(v,o){ return ['Īpašnieks','s',`digi.party/${o.host}/labot`, `<h4>Gadadienas</h4><label class="box row" style="font-weight:600"><input type="checkbox" data-act="anniv" ${S.anniv?'checked':''}> Atgādināt 2 nedēļas pirms kāzu gadadienas</label>
+    <div class="muted">Izslēgts pēc noklusējuma, jo e-pastā ir dāvanu idejas.</div>
+    ${S.anniv?`<div class="box soft" style="margin-top:12px"><span class="tag b">E-pasts · 25. jūlijs</span><div style="margin-top:6px"><b>Pēc 2 nedēļām jūsu 1. kāzu gadadiena</b><div class="muted">Kokvilnas kāzas. Ielūkojies savā lapā un dāvanās ar QR kodu.</div></div></div>`:''}
+    <div class="box"><b>Atkārtota aizzīmogošana</b><div class="muted">Lapu var pārvērst laika kapsulā, ko atvērt 5. vai 10. gadadienā.</div></div>`]; },
+  sound_shop(v,o){ return ['Pircējs','','digi.party/veikals/skanas-vilnis', `<h4>${o.item}</h4><div class="muted">Ozols, akrils vai spoguļzelts · QR uz ierakstu</div>
+    <div class="box" style="padding:4px">${itemSVG('sound', v)}</div>
+    <div class="lbl">Tavs ieraksts</div>
+    ${S.clip?playerHTML(S.clip,'main'):''}
+    ${S.recBusy?`<button class="sbtn pink" data-act="rec-stop">■ Apturēt · ${fmt(S.recT)}</button>`:`<button class="sbtn pink" data-act="rec-start">● Ierakstīt balsi</button>`}
+    <button class="sbtn alt" data-act="rec-sample">♪ Paraugs bez mikrofona</button>
+    <div class="lbl">Forma</div><div class="row">${[['bar','Josla'],['circle','Aplis'],['heart','Sirds']].map(([k,t]) => `<button class="btn sm ${v.shape===k?'':'alt'}" data-act="set" data-k="shape" data-arg="${k}">${t}</button>`).join('')}</div>
+    <button class="sbtn" data-act="step" data-arg="1">Ielikt grozā</button>`]; },
+  sound_page(v,o){ return ['Saņēmējs','b',`digi.party/${o.host}`, `<div style="text-align:center;padding-top:10px"><span class="tag b">Skaņas lapa</span><h4 style="margin-top:10px;font-size:26px">${esc(v.title)}</h4><div class="muted">${esc(v.sub)}</div></div>
+    <div style="margin:16px 0"><svg viewBox="0 0 260 ${v.shape==='bar'?90:170}" width="100%">${wave(peaksNow(), v.shape, 6, 6, 248, v.shape==='bar'?78:158, '#33284f', (Player.cur&&Player.cur===S.clip)?S.playP:-1, '#dcd0c1')}</svg></div>
+    ${playerHTML(S.clip,'main')}
+    ${S.clip?'':`<div class="muted" style="text-align:center">Vēl nav ieraksta: ieraksti balsi pa kreisi vai spied "Paraugs bez mikrofona".</div>`}
+    <div class="muted" style="text-align:center;margin-top:16px">Atskaņojas uzreiz, bez PIN un lietotnes.<br>Lapa nav meklētājos.</div>`]; },
+  sound_owner(v,o){ return ['Īpašnieks','s',`digi.party/${o.host}/parvaldit`, `<h4>Tava skaņas lapa</h4><div class="muted">Saite no e-pasta, konts nav vajadzīgs</div>
+    <div class="lbl">Virsraksts</div><input class="sinp" data-k="title" value="${esc(v.title)}">
+    <div class="lbl">Ieraksts</div>${playerHTML(S.clip,'main')}<button class="sbtn alt" data-act="rec-start">● Ierakstīt no jauna</button>
+    <div class="grid2" style="margin-top:8px"><button class="sbtn alt" data-act="dl" data-arg="png">⤓ Vilnis PNG</button><button class="sbtn alt" data-act="dl" data-arg="svg">⤓ Vilnis SVG</button></div>
+    <button class="sbtn alt" data-act="toast" data-arg="Lapa aizvērta: QR rāda, ka ieraksts nav pieejams">Aizvērt lapu</button>
+    <div class="muted" style="margin-top:8px">Skenējumi: ${S.scans.sound}</div>`]; },
+  greet_cart(v,o){ return ['Pircējs','','digi.party/veikals/grozs', `<h4>Grozs</h4><div class="box"><div class="li"><span style="width:46px;flex:none">${miniItem()}</span><div><b>${o.item}</b><div class="muted">${esc(v.title)} · ${MAT[v.material].n}</div></div></div></div>
+    <div class="box soft"><b>👥 Pievieno grupas sveicienu</b><div class="muted">Draugi iesūta video un balsi, saņēmējs tos atver aiz QR koda uz dāvanas.</div><button class="sbtn mint" data-act="toast" data-arg="Grupas sveiciens pievienots dāvanai">Pievienot ar vienu pogu</button></div>
+    <button class="sbtn" data-act="step" data-arg="1">Apmaksāt</button>`]; },
+  greet_org(v,o){ const g = S.greet; return ['Rīkotājs','s','digi.party/g/anna-40/parvaldit', `<h4>Sveiciens: ${esc(v.title)}</h4><div class="muted">${g.msgs.length} sveicieni · vākšana līdz ${lvDate(g.deadline)}</div>
+    <div class="box soft"><b>Saite draugiem</b><div class="muted" style="word-break:break-all">digi.party/sveic/q8Zt…Lw2</div><div class="grid2" style="margin-top:6px"><button class="sbtn alt" data-act="toast" data-arg="Saite nokopēta">Kopēt</button><button class="sbtn mint" data-act="toast" data-arg="Atveras WhatsApp ar saiti">WhatsApp</button></div></div>
+    ${g.msgs.map((m,i) => `<div class="li">${av(m.n,i)}<div style="flex:1"><b>${esc(m.n)}</b> <span class="muted">${typeIc(m.t)}</span></div><button class="btn alt sm" data-act="greet-del" data-arg="${i}">Paslēpt</button></div>`).join('')}
+    <button class="sbtn ${g.open?'alt':'pink'}" data-act="greet-open">${g.open?'Atvērts saņēmējam ✓':'Atvērt tagad'}</button>
+    <button class="sbtn alt" data-act="toast" data-arg="ZIP ar visiem sveicieniem tiek gatavots">Lejupielādēt ZIP</button>`]; },
+  greet_friend(v,o){ const g = S.greet; return ['Draugi','m','digi.party/sveic/q8Zt…Lw2', g.sent ? `<div style="text-align:center;padding-top:40px"><div style="font-size:40px">💌</div><h4>Paldies!</h4><div class="muted">Tavs sveiciens ir iekšā. ${esc(v.title)} to redzēs atvēršanas dienā.</div><button class="sbtn alt" data-act="greet-again">Iesūtīt vēl vienu</button><button class="sbtn alt" data-act="greet-undo">Izdzēst savu</button></div>` :
+    `<h4>Sveiciens priekš ${esc(v.title)}</h4><div class="muted">Līdz ${lvDate(g.deadline)} · citi sveicieni nav redzami</div>
+    <input class="sinp" id="gname" placeholder="Tavs vārds (obligāts)" value="Tu">
+    <div class="grid2" style="margin-top:8px"><button class="sbtn ${S.recBusy?'pink':''}" data-act="${S.recBusy?'rec-stop':'greet-rec'}">${S.recBusy?'■ '+fmt(S.recT):'🎙️ Balss'}</button><button class="sbtn alt" data-act="toast" data-arg="Video līdz 1 min ar priekšējo kameru">🎬 Video</button></div>
+    ${S.clip?playerHTML(S.clip,'main'):''}
+    <textarea class="sinp" id="gtext" rows="2" placeholder="Vēlējums tekstā">Lai tev izdodas viss iecerētais!</textarea>
+    <button class="sbtn alt" data-act="toast" data-arg="Foto pievienots, EXIF dati noņemti">📷 Pievienot foto</button>
+    <button class="sbtn pink" data-act="greet-send">Sūtīt sveicienu</button>`]; },
+  greet_wait(v,o){ const g = S.greet; if (g.open) return SCREENS.greet_open(v,o); return ['Saņēmējs','b','digi.party/g/anna-40', `<div style="text-align:center;padding-top:50px"><div style="font-size:54px">🎁</div><h4 style="font-size:24px">Te top pārsteigums</h4><div class="muted">Atnāc atpakaļ ${lvDate('2027-01-15')}</div>
+    <div class="box soft" style="margin-top:24px">Kods ir pareizs. Kad pienāks diena, šeit būs kaut kas tikai tev.</div>
+    <button class="sbtn alt" data-act="greet-open">(Rīkotājs: Atvērt tagad)</button></div>`]; },
+  greet_open(v,o){ const g = S.greet; if (!g.open) return SCREENS.greet_wait(v,o); return ['Saņēmējs','b','digi.party/g/anna-40', `<h4>${esc(v.title)}: tas ir tev!</h4><div class="muted">${g.msgs.length} sveicieni no draugiem</div>
+    <button class="sbtn pink" data-act="full" data-arg="0">▶ Skatīties visu</button>
+    <div class="grid2" style="margin-top:10px">${g.msgs.map((m,i) => `<div class="box" style="margin:0;padding:0;overflow:hidden;cursor:pointer" data-act="full" data-arg="${i}"><span class="ph" style="border-radius:0">${scene(m.img ?? i)}</span><div style="padding:6px 8px"><b style="font-size:12.5px">${esc(m.n)}</b> ${typeIc(m.t)}<div class="muted" style="font-size:11px;line-height:1.3">${esc((m.text||'').slice(0,40))}</div></div></div>`).join('')}</div>`]; },
+  cap_guest(v,o){ return ['Viesi','m','digi.party/kapsula/r2Kp…', capState()!=='top' ? `<div style="text-align:center;padding-top:60px"><div style="font-size:40px">🔒</div><h4>Kapsula jau aizzīmogota</h4><div class="muted">Iesūtīt vairs nevar.</div></div>` : `<h4>Ieliec ko kapsulā "${esc(v.title)}"</h4><div class="muted">Atvērs ${lvDate(v.open)} · bez konta</div>
+    <input class="sinp" placeholder="Tavs vārds" value="Tu">
+    <div class="grid2" style="margin-top:8px"><button class="sbtn ${S.recBusy?'pink':''}" data-act="${S.recBusy?'rec-stop':'cap-rec'}">${S.recBusy?'■ '+fmt(S.recT):'🎙️ Balss'}</button><button class="sbtn alt" data-act="toast" data-arg="Video līdz 1 min">🎬 Video</button></div>
+    <textarea class="sinp" rows="2">Sveiks, nākotnes es! Vai joprojām spēlē ģitāru?</textarea>
+    <button class="sbtn pink" data-act="cap-send">Ielikt kapsulā</button>
+    <div class="lbl" style="margin-top:12px">Īpašnieks redz tikai vārdus</div>${S.cap.msgs.map((m,i)=>`<div class="li">${av(m.n,i)}<b>${esc(m.n)}</b> <span class="muted">${typeIc(m.t)} saturs paslēpts</span></div>`).join('')}`]; },
+  cap_seal(v,o){ const st = capState(); return ['Īpašnieks','s',`digi.party/${o.host}/capsule`, `<h4>Aizzīmogot kapsulu</h4><div class="muted">${S.cap.msgs.length} iesūtījumi + tava vēstule</div>
+    <div class="lbl">Atvēršanas diena</div><input class="sinp" type="date" data-k="open" value="${v.open}" min="2026-12-20" max="2029-11-18">
+    <div class="box soft">Pēc aizzīmogošanas saturu neredz neviens, arī tu. Valoda, PIN, nodošana, pagarināšana un dzēšana strādā.</div>
+    ${st==='top' ? `<label class="row"><input type="checkbox" checked> Saprotu, ka līdz ${lvDate(v.open)} neredzēšu saturu</label><button class="sbtn pink" data-act="cap" data-arg="sealed">🔒 Aizzīmogot</button>` :
+      st==='sealed' ? `<div class="box" style="border-color:#3f9c78"><b>Aizzīmogota</b><div class="muted">Atcelt var vēl 23 h 59 min</div></div><button class="sbtn alt" data-act="cap" data-arg="top">Atcelt aizzīmogošanu</button><button class="sbtn alt" data-act="toast" data-arg="Datumu var pārcelt tikai uz vēlāku">Pārcelt uz vēlāku</button>` :
+      `<div class="box"><b>Atvērta</b><div class="muted">Var labot un aizzīmogot vēlreiz.</div></div><button class="sbtn" data-act="cap" data-arg="top">Aizzīmogot vēlreiz</button>`}`]; },
+  cap_sealed(v,o){ const st = capState(); if (st==='open') return SCREENS.cap_open(v,o); return ['Ikviens','b',`digi.party/${o.host}`, st==='top' ? `<div style="text-align:center;padding-top:50px"><div style="font-size:40px">⏳</div><h4>Kapsula top</h4><div class="muted">${esc(v.title)} vēl vāc atmiņas.</div><button class="sbtn" data-act="cap" data-arg="sealed">(Īpašnieks: aizzīmogot)</button></div>` :
+    `<div class="sealed"><div style="font-size:30px">🔒</div><div style="font-family:var(--display);font-size:22px;margin:6px 0">${esc(v.title)}</div><div style="opacity:.8">${esc(v.sub)}</div>
+    <div class="big" style="margin-top:18px">${daysTo(v.open)}</div><div style="opacity:.8">dienas līdz ${lvDate(v.open)}</div>
+    <div style="margin-top:14px;font-size:12px;opacity:.75">Iekšā ${S.cap.msgs.length+1} atmiņas</div></div>
+    <button class="sbtn mint" data-act="cap" data-arg="open">⏩ Pārtīt uz atvēršanas dienu</button>`]; },
+  cap_open(v,o){ if (capState()!=='open') return SCREENS.cap_sealed(v,o); return ['Saņēmējs','b',`digi.party/${o.host}`, `<span class="tag m">Atvērta ${lvDate(v.open)}</span><h4 style="margin-top:8px">${esc(v.title)}</h4><div class="muted">${esc(v.sub)}</div>
+    <div class="box soft" style="font-family:var(--display);font-style:italic">“Mīļā klase, ja lasāt šo, tad trīs gadi ir pagājuši…”</div>
+    ${playerHTML(S.clip,'main')}
+    ${S.cap.msgs.map((m,i)=>`<div class="li">${av(m.n,i)}<div><b>${esc(m.n)}</b><div class="muted">${typeIc(m.t)} ${m.t==='text'?'Lai jums izdodas!':m.t==='photo'?'Klases bilde pie skolas':'Atskaņot'}</div></div></div>`).join('')}
+    <div class="muted" style="margin-top:8px">E-pasts īpašniekam atvēršanas dienā pēc plkst. 8, bez reklāmas.</div>`]; },
+  baby_grid(v,o){ const b = S.baby.done; return ['Īpašnieks','s',`digi.party/${o.host}`, `<h4>${esc(v.title)}: pirmais gads</h4><div class="muted">Dzimusi ${lvDate(v.born)} · ${b.size}/12</div>
+    <div class="grid3" style="margin-top:10px">${Array.from({length:12},(_,i)=>i+1).map(n => b.has(n) ? `<span class="ph" style="position:relative;cursor:pointer" data-act="baby" data-arg="${n}">${scene(n, n+'. mēn.')}</span>` : `<span class="ph" data-act="baby" data-arg="${n}" style="display:grid;place-items:center;border:1px dashed #dcd0c1;cursor:pointer;color:#958da8;font-weight:700">${n}<br><small>+ foto</small></span>`).join('')}</div>
+    <div class="box soft" style="margin-top:10px">🔔 Nākamais atgādinājums: ${lvDate('2027-01-14')}</div>`]; },
+  baby_panel(v,o){ const b = S.baby.done; return ['Īpašnieks','s',`digi.party/${o.host}/gada-panelis`, `<h4>Gada panelis</h4><div class="muted">Makets no lapas foto</div>
+    <div class="box" style="background:${MAT[v.material].fill.startsWith('url')?'#f3dc8f':MAT[v.material].fill};padding:10px"><div style="text-align:center;font-family:${FONTS[v.font][1].replace(/"/g,"'")};font-size:20px;color:${MAT[v.material].ink}">${esc(v.title)}</div>
+    <div class="grid3" style="grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px">${Array.from({length:12},(_,i)=>i+1).filter(n=>b.has(n)).map(n=>`<span class="ph">${scene(n,String(n))}</span>`).join('')}</div></div>
+    ${b.size<12?`<div class="box soft">Trūkst ${12-b.size} mēnešu foto. Makets tos izlaiž; vari pievienot tagad.</div>`:'<div class="box soft">Visi 12 mēneši ir iekšā ✓</div>'}
+    <button class="sbtn pink" data-act="toast" data-arg="Makets apstiprināts, panelis pasūtīts">Apstiprināt un pasūtīt</button>`]; },
+  tables_host(v,o){ return ['Saimnieks','s','digi.party/party/annas-40/galdi', `<h4>Galdu plāns</h4><div class="muted">3 galdi · 22 viesi</div>
+    ${[['Galds 1','Anna, Jānis, Līga, Kristaps, Ieva, Mārtiņš'],['Galds 2','Elza, Toms, Rūta, Pēteris, Laura, Kārlis, Inese'],['Galds 3','Ilze, Oskars, Baiba, Andris']].map(([t,g])=>`<div class="box"><b>${t}</b><div class="muted">${g}</div></div>`).join('')}
+    <div class="lbl">Pasūtīt no plāna</div><div class="box soft"><div class="li">☐ Galda numuri × 3</div><div class="li">☐ Vārdu kartes × 22</div><div class="li">☐ Glāžu marķieri × 22</div></div>
+    <button class="sbtn" data-act="step" data-arg="1">Pasūtīt</button>`]; },
+  proof(v,o){ return ['Saimnieks','s','digi.party/veikals/pasutijums/DP-2502', `<h4>Makets apstiprināšanai</h4><div class="grid2">${['Anna','Jānis','Līga','Kristaps'].map(n=>`<div class="box" style="margin:0;text-align:center;font-family:${FONTS[v.font][1].replace(/"/g,"'")};font-size:${v.font==='script'?22:16}px;background:${MAT[v.material].fill.startsWith('url')?'linear-gradient(135deg,#f6e3a1,#c9a246)':MAT[v.material].fill};color:${MAT[v.material].ink}">${n}</div>`).join('')}</div>
+    <div class="box soft">Mainīji plānu? Makets pārzīmējas pats. Apstiprināts makets tiek iesaldēts.</div><button class="sbtn pink" data-act="toast" data-arg="Makets apstiprināts un iesaldēts">Apstiprināt</button>`]; },
+  party_guest(v,o){ return ['Viesis','b','digi.party/p/annas-40/vieta', PARTY_GUEST(v)]; },
+  star_shop(v,o){ return ['Pircējs','','digi.party/veikals/zvaigznu-karte', `<h4>${o.item}</h4><div class="box" style="padding:4px">${itemSVG('starmap', v)}</div>
+    <div class="lbl">Pilsēta</div><div class="row">${['Rīga','Liepāja','Cēsis'].map(c=>`<button class="btn sm ${v.city===c?'':'alt'}" data-act="set" data-k="city" data-arg="${c}">${c}</button>`).join('')}</div>
+    <div class="lbl">Datums</div><input class="sinp" type="date" data-k="sub" value="${v.sub}"><button class="sbtn" data-act="step" data-arg="1">Ielikt grozā</button>`]; },
+};
+function miniItem(){ return itemSVG(S.kind, V()).replace('class="itemsvg"','width="46" height="38"'); }
+
+const TEMPLATES = {
+  letter: v => `<div style="text-align:center;padding:8px 0"><span class="tag b">Vēstule</span><h4 style="margin-top:10px;font-family:'Great Vibes',cursive;font-size:34px;font-weight:400">${esc(v.title)}</h4><div class="muted">${esc(v.sub)}</div></div>
+    <span class="ph" style="aspect-ratio:4/3">${scene(0)}</span>
+    <div class="box soft" style="font-family:var(--display);font-size:15px;line-height:1.6">Tēti, kad šo lasi, zini, ka esmu lepns par tevi. Paldies par katru rītu, kad tu biji pirmais augšā.<div style="text-align:right;font-style:italic;margin-top:6px">Tavs Pēteris</div></div>
+    <div class="lbl">Balss</div>${playerHTML(S.clip,'main')}
+    <div class="grid3">${[1,2,3].map(i=>`<span class="ph" data-act="toast" data-arg="Foto atveras pa visu ekrānu">${scene(i)}</span>`).join('')}</div>`,
+  wedding: v => `<div style="text-align:center;padding:10px 0"><div style="font-size:22px">💍</div><h4 style="font-family:'Great Vibes',cursive;font-size:38px;font-weight:400">${esc(v.title)}</h4><div class="muted" style="letter-spacing:.1em">${esc(lvDate(v.sub||'2026-08-08'))}</div></div>
+    <span class="ph" style="aspect-ratio:4/3">${scene(2)}</span>
+    <div class="lbl">Pirmā deja</div>${playerHTML(S.clip,'main')}<div class="muted">${S.clip?esc(S.clip.label):'Mūsu dziesma'} · vai saite uz Spotify</div>
+    <div class="box soft" style="font-family:var(--display);font-style:italic">“Mēs satikāmies Jāņos 2019. gadā, un viņš nemācēja dejot…”</div>
+    <div class="grid3">${[4,5,1,0,6,3].map(i=>`<span class="ph">${scene(i)}</span>`).join('')}</div>`,
+  memorial: v => `<div class="memorial" style="margin:-16px -16px 0;padding:24px 16px;text-align:center"><span class="ph" style="width:110px;margin:0 auto;border-radius:50%">${scene(6)}</span><h4 style="margin-top:12px;font-size:24px">${esc(v.title)}</h4><div class="muted" style="letter-spacing:.15em">${esc(v.sub)}</div></div>
+    <div style="font-family:var(--display);font-size:15px;line-height:1.7;margin-top:14px;color:#5f5677">Viņa mīlēja dārzu, dziesmas un mūs visus. Katru vasaru viņas virtuvē smaržoja pēc jāņogām.</div>
+    <div class="lbl">Viņas balss</div>${playerHTML(S.clip,'main')}
+    <div class="grid3">${[3,6,0].map(i=>`<span class="ph" style="filter:saturate(.6)">${scene(i)}</span>`).join('')}</div>
+    <div class="muted" style="text-align:center;margin-top:14px">Bez reklāmām un veikala saitēm.</div>`,
+  story: v => `<div style="text-align:center"><span class="tag">Mājas stāsts</span><h4 style="margin-top:8px;font-size:28px">${esc(v.title)}</h4><div class="muted">${esc(v.sub)}</div></div>
+    <div style="border-left:2px solid #dcd0c1;margin:14px 0 0 8px;padding-left:14px">${[['1932','Vectēvs Jānis uzceļ māju no pašu cirstiem baļķiem.',7],['1961','Piebūvē verandu, kur svin visas kāzas.',0],['1994','Ģimene atgūst māju.',3],['2024','Jauns jumts un ābeļdārzs.',6]].map(([y,t,i])=>`<div style="margin-bottom:14px;position:relative"><span style="position:absolute;left:-21px;top:4px;width:12px;height:12px;border-radius:50%;background:#7d63c2"></span><b style="font-family:var(--display);font-size:18px">${y}</b><div class="muted" style="color:#5f5677">${t}</div><span class="ph" style="aspect-ratio:16/9;margin-top:6px">${scene(i)}</span></div>`).join('')}</div>`,
+  capsule: v => SCREENS.cap_sealed(v, KINDS.capsule)[3],
+};
+
+function PARTY_GUEST(v){
+  const q = (S.seatQ||'').toLowerCase();
+  const guests = [['Anna',1],['Jānis',1],['Līga',1],['Elza',2],['Toms',2],['Rūta',2],['Ilze',3],['Oskars',3],['Baiba',3]];
+  const hits = q.length>=3 ? guests.filter(([n]) => n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q.normalize('NFD').replace(/[̀-ͯ]/g,''))).slice(0,5) : [];
+  return `<h4>${esc(v.title)}</h4><div class="muted">Sestdien, 19:00 · Vecā dzirnava</div>
+    <div class="box soft"><b>🔎 Atrodi savu vietu</b><input class="sinp" id="seatq" placeholder="Raksti vismaz 3 burtus" value="${esc(S.seatQ||'')}">
+    ${hits.map(([n,t])=>`<div class="li"><b>${n}</b> <span class="tag b">Galds ${t}</span></div>`).join('') || (q.length>=3?'<div class="muted">Neatradu. Pajautā saimniekam.</div>':'')}</div>
+    <div class="box"><b>🍸 Bāra karte</b><div class="li">Annas kokteilis <span class="muted">· džins, rabarbers, toniks</span></div><div class="li">Jāņa limonāde <span class="tag m">bez alkohola</span></div></div>
+    <button class="sbtn pink" data-act="toast" data-arg="Novēlējums: ieraksti balsi līdz 2 min vai video līdz 1 min">🎙️ Atstāj novēlējumu</button>
+    <button class="sbtn alt" data-act="toast" data-arg="Bilde nonāk albumā un dzīvajā slaidrādē">📷 Pievieno bildi slaidrādei</button>`;
+}
+
+function renderPhone(){
+  const o = K(), st = o.steps[S.step], fn = SCREENS[st[3]];
+  const [who, cls, url, inner] = fn(V(), o);
+  $('#phonecol').innerHTML = phone(who, cls, url, inner);
+}
+function renderProcess(){
+  const o = K();
+  $('#process').innerHTML = `<div class="head"><div><h3>Process: no pasūtījuma līdz rezultātam</h3><div class="muted note" style="margin:0">Spied uz soli: telefonā redzi, ko tajā brīdī redz konkrētais cilvēks.</div></div>
+    <div class="row"><button class="btn alt sm" data-act="step" data-arg="${Math.max(0,S.step-1)}">← Iepriekšējais</button><button class="btn sm" data-act="step" data-arg="${Math.min(o.steps.length-1,S.step+1)}">Nākamais →</button></div></div>
+    <div class="steps">${o.steps.map(([t,d,w],i) => `<button class="step ${i===S.step?'on':i<S.step?'done':''}" data-act="step" data-arg="${i}"><span class="n">${i<S.step?'✓':i+1}</span><b>${t}</b><span>${esc(d)}</span><small>${w}</small></button>`).join('')}</div>`;
+}
+function renderProducts(){ renderRail(); renderCustom(); renderItem(); renderPhone(); renderProcess(); }
+function refreshLive(){ renderItem(); renderPhone(); drawLevel(); } // no input re-render: keeps focus
+
+/* ───────── portal ───────── */
+const PTYPES = [['Bērniem',[['birthday','Bērna dzimšanas diena','confetti'],['kindergarten_party','Bērnudārza ballīte','balloons'],['school_party','Klases ballīte','balloons'],['playground_party','Ballīte laukumā','sunshine']]],
+  ['Draugiem un jubilejām',[['adult_birthday','Jubileja vai dzimšanas diena','elegant'],['wedding','Kāzas','elegant'],['anniversary','Kāzu jubileja','elegant'],['name_day','Vārdadiena','botanical'],['hen_stag_party','Vecmeitu vai vecpuišu ballīte','retro'],['graduation','Izlaidums','night_sky'],['housewarming','Sālsmaize','sunshine']]],
+  ['Ģimenei un svētkiem',[['family_celebration','Ģimenes svētki','sunshine'],['christening','Kristības','botanical'],['baby_shower','Mazuļa gaidību svētki','candy'],['holiday_party','Ziemassvētki vai Jaunais gads','night_sky'],['garden_party','Dārza svētki vai Jāņi','sunshine']]],
+  ['Darbam un kopienai',[['company_party','Uzņēmuma pasākums','elegant'],['reunion','Salidojums','retro'],['workshop','Darbnīca','candy'],['sports_party','Sporta ballīte','balloons'],['other','Cita ballīte','confetti']]]];
+const ECARD = { confetti:'linear-gradient(135deg,#d35d86,#7d63c2)', balloons:'linear-gradient(135deg,#5aa9e6,#7d63c2)', sunshine:'linear-gradient(135deg,#f2b544,#e7825a)', elegant:'linear-gradient(135deg,#33284f,#5a439b)', botanical:'linear-gradient(135deg,#3f9c78,#7bb58f)', retro:'linear-gradient(135deg,#e7825a,#a8436a)', night_sky:'linear-gradient(135deg,#1f2a5a,#5a439b)', candy:'linear-gradient(135deg,#f39ac0,#b49be0)' };
+const P = { type:'adult_birthday', tool:'invite', title:'Annas 40', date:'2027-03-13', rsvp:{ans:null,count:2,names:['','']}, tables:{1:['Anna','Jānis','Līga'],2:['Elza','Toms'],3:['Ilze']}, free:['Rūta','Oskars','Baiba','Kārlis'], pick:null, cap:4,
+  drinks:[{n:'Rabarberu spritz',c:'Annas kokteilis',i:'prosekko, rabarbers, soda',na:false},{n:'Ingvera limonāde',c:'',i:'ingvers, laims, medus',na:true}], wishes:[{n:'Līga',t:'voice'},{n:'Toms',t:'video'}], approve:true, slide:0, interval:5, captions:true, slideQR:true, style:'klasika', skip:new Set(), privacy:'link', vend:null };
+const ptype = () => PTYPES.flatMap(g=>g[1]).find(t=>t[0]===P.type);
+const TOOLS = [
+  ['invite','🎟️','Ielūgums un biļete','21 svētku veids, savs izskats'],
+  ['rsvp','✅','Atbildes un pavadoņi','RSVP ar viesu vārdiem'],
+  ['tables','🪑','Galdu plāns','"Atrodi savu vietu"'],
+  ['bar','🍸','Bāra karte','Kokteiļi ar vārdiem, A5 ar QR'],
+  ['wishes','🎙️','Balss un video novēlējumi','Ieraksts pārlūkā'],
+  ['slideshow','🖼️','Dzīvā slaidrāde','Viesu bildes uz ekrāna'],
+  ['kit','🎨','Komplekts tavā stilā','Fonts + krāsa + materiāls'],
+  ['vendors','🤝','Pakalpojumi','Fotogrāfi, kūkas, dekori'],
+  ['privacy','🔐','Kas redz ballīti','Publiska, ar saiti, tikai ielūgtie'],
+];
+function renderPortal(){
+  $('#ptype').innerHTML = PTYPES.map(([g,ts]) => `<optgroup label="${g}">${ts.map(([k,n]) => `<option value="${k}" ${k===P.type?'selected':''}>${n}</option>`).join('')}</optgroup>`).join('');
+  $('#tools').innerHTML = TOOLS.map(([k,ic,n,s]) => `<button class="tool ${P.tool===k?'on':''}" data-act="ptool" data-arg="${k}"><span class="ic">${ic}</span><span>${n}<small>${s}</small></span></button>`).join('');
+  renderHost(); renderGuestPhone();
+}
+function kidsType(){ return ['birthday','kindergarten_party','school_party','playground_party'].includes(P.type); }
+function renderHost(){
+  const t = ptype(), g = ECARD[t[2]]; let h = '';
+  if (P.tool==='invite') h = `<h3>Ielūgums un biļete</h3><div class="muted note" style="margin:0 0 12px">Svētku veids nosaka izskatu, sākuma plānu un to, kam par godu svin${t[0]==='wedding'?'; kāzām ir ceremonija un svinības ar savu laiku un vietu':''}.</div>
+    <div class="ticket" style="background:${g}"><div style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.85">${t[1]}</div><h3 style="margin-top:8px;max-width:70%">${esc(P.title)}</h3><div class="meta">${lvDate(P.date)} · 18:00</div><div class="meta" style="font-weight:500">${t[0]==='wedding'?'Ceremonija 15:00 · Svinības 18:00':'Vecā dzirnava, Cēsis'}</div><div class="stub">${qrBlock('invite',70).replace('#fff','#ffffffee')}</div></div>
+    <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><div><div class="lbl">Nosaukums</div><input class="inp" data-p="title" value="${esc(P.title)}"></div><div><div class="lbl">Datums</div><input class="inp" type="date" data-p="date" value="${P.date}"></div></div>
+    <div class="note">${kidsType()?'Bērnu ballītei viesi redz tikai bērna iniciāli, ja vien neizvēlas citādi.':'Teksti rakstīti viesiem un saimniekam, ne "vecākiem un bērniem".'}</div>`;
+  if (P.tool==='rsvp'){ const yes = 14 + (P.rsvp.ans==='yes'?P.rsvp.count:0); h = `<h3>Atbildes un pavadoņi</h3><div class="muted note" style="margin:0 0 12px">Atvērtajā RSVP viesis norāda, cik būs, un ieraksta pavadoņu vārdus. Ielūguma saitē vārdus prasa saimnieka pievienotajiem "+1".</div>
+    <div class="grid2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${[['Nāks',yes,'mint'],['Varbūt',3,'sun'],['Nenāks',2,'pink']].map(([n,c,cl])=>`<div class="card" style="padding:12px;box-shadow:none"><div class="pill ${cl}">${n}</div><div style="font:700 30px var(--display);margin-top:6px">${c}</div></div>`).join('')}</div>
+    <div class="lbl">Jaunākās atbildes</div>${P.rsvp.ans?`<div class="card" style="padding:10px;box-shadow:none;border-color:var(--grape)"><b>Tu</b> · ${P.rsvp.ans==='yes'?`nāks ar ${P.rsvp.count-1} pavadoņiem: ${P.rsvp.names.slice(1).filter(Boolean).join(', ')||'(vārdi vēl nav)'}`:'nenāks'}</div>`:''}
+    <div class="card" style="padding:10px;box-shadow:none;margin-top:6px"><b>Līga</b> · nāks ar Kristapu</div><div class="note">Pamēģini atbildēt telefonā pa labi.</div>`; }
+  if (P.tool==='tables'){ h = `<h3>Galdu plāns</h3><div class="muted note" style="margin:0 0 10px">Izvēlies viesi, tad galdu ("Likt šeit"). Pārsniegums iekrāsojas. Dienu pirms svētkiem atgādinājums parādīt plānu viesiem.</div>
+    <div>${P.free.map(n=>`<button class="gchip ${P.pick===n?'on':''}" data-act="tpick" data-arg="${n}">${n}</button>`).join('') || '<span class="pill mint">Visi viesi pie galdiem ✓</span>'}</div>
+    <div class="tables" style="margin-top:12px">${[1,2,3].map(i=>{ const g = P.tables[i]; return `<div class="tbl ${g.length>P.cap?'over':''} ${P.pick?'target':''}" data-act="tput" data-arg="${i}"><b>Galds ${i}</b>${g.length}/${P.cap} vietas<div style="font-size:11px;color:var(--ink-faint);margin-top:4px">${g.join(', ')}</div></div>`; }).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="btn alt sm" data-act="ptool" data-arg="kit">Pasūtīt galda numurus un vārdu kartes →</button><span class="note" style="margin:0">Telefonā viesis meklē savu vārdu.</span></div>`; }
+  if (P.tool==='bar') h = `<h3>Bāra karte</h3><div class="muted note" style="margin:0 0 10px">Ēdienkartē dzērienam ir sastāvs, kokteiļa vārds un atzīme "bez alkohola". Viesu lapā pie ēdienkartes, A5 PDF ar QR līdz 14 dzērieniem.</div>
+    ${P.drinks.map((d,i)=>`<div class="card" style="padding:10px 12px;box-shadow:none;margin-bottom:6px"><b>${esc(d.c||d.n)}</b> ${d.na?'<span class="pill mint">bez alkohola</span>':''}<div class="note" style="margin:2px 0 0">${esc(d.i)}</div></div>`).join('')}
+    <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><input class="inp" id="dn" placeholder="Kokteiļa vārds, piem. Jāņa kokteilis"><input class="inp" id="di" placeholder="Sastāvs"></div>
+    <div class="row" style="margin-top:8px"><label class="row"><input type="checkbox" id="dna"> bez alkohola</label><button class="btn sm" data-act="drink-add">+ Pievienot</button><button class="btn alt sm" data-act="ptoast" data-arg="A5 PDF ar QR drukai mājās">⤓ A5 PDF</button></div>`;
+  if (P.tool==='wishes') h = `<h3>Balss un video novēlējumi</h3><div class="muted note" style="margin:0 0 10px">Viesi ieraksta pārlūkā (balss līdz 2 min, video līdz 1 min) vai izvēlas failu. Nonāk albumā ar atzīmi "Novēlējums".</div>
+    <label class="row" style="font-weight:600"><input type="checkbox" data-act="papprove" ${P.approve?'checked':''}> Pieprasīt apstiprināšanu</label>
+    <div class="lbl">Albums</div>${P.wishes.map((w,i)=>`<div class="card" style="padding:10px 12px;box-shadow:none;margin-bottom:6px;display:flex;gap:10px;align-items:center">${av(w.n,i).replace('class="av"','class="av" style="background:'+AVC[i%6]+';width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800"')}<div style="flex:1"><b>${esc(w.n)}</b> ${typeIc(w.t)} <span class="pill">Novēlējums</span> ${w.wait?'<span class="pill sun">gaida</span>':''}</div>${w.clip?`<button class="btn alt sm" data-act="pplay" data-arg="${i}">▶</button>`:''}${w.wait?`<button class="btn mint sm" data-act="papp" data-arg="${i}">Apstiprināt</button>`:''}</div>`).join('')}
+    <div class="note">Balss novēlējumi uz slaidrādes ekrāna nenonāk. Saimnieks var novēlējumus izslēgt.</div>`;
+  if (P.tool==='slideshow'){ const pics = [0,1,2,3,4,5,6,7]; const i = P.slide % pics.length; h = `<h3>Dzīvā slaidrāde</h3><div class="muted note" style="margin:0 0 10px">Saite zāles datoram bez pieslēgšanās. Apstiprinātās bildes pēc kārtas, jaunās parādās nākamās.</div>
+    <div class="proj"><svg class="sl" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice">${scene(pics[i]).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>${P.captions?`<div class="cap">${['Līga','Toms','Ieva','Kristaps','Rūta','Elza','Oskars','Tu'][i]}</div>`:''}${P.slideQR?`<div class="qr">${qrBlock('slideshow',64)}<div>Pievieno savu</div></div>`:''}</div>
+    <div class="row" style="margin-top:10px"><span class="lbl" style="margin:0">Katra bilde</span><div class="seg">${[5,8,12,20].map(s=>`<button class="${P.interval===s?'on':''}" data-act="pint" data-arg="${s}">${s} s</button>`).join('')}</div></div>
+    <div class="row" style="margin-top:8px"><label class="row"><input type="checkbox" data-act="pcap" ${P.captions?'checked':''}> paraksti</label><label class="row"><input type="checkbox" data-act="pqr" ${P.slideQR?'checked':''}> QR stūrī</label><button class="btn alt sm" data-act="ptoast" data-arg="Jauna saite izveidota, vecā vairs nedarbojas">Jauna saite</button></div>`; }
+  if (P.tool==='kit'){ const ST = {klasika:['Playfair','#33284f','berzs'],rokraksts:['Rokraksts','#a8436a','balts'],moderns:['Vienkāršs','#3f9c78','melns'],zelts:['Rokraksts','#4d3708','zelts']}; const s = ST[P.style];
+    const prod = [['Ielūgums','invite'],['Galda numurs','num'],['Vārdu karte','name'],['Glāžu marķieris','glass']];
+    const fk = {Playfair:'serif',Rokraksts:'script','Vienkāršs':'sans'}[s[0]], ff = FONTS[fk][1].replace(/"/g,"'"), m = MAT[s[2]], fill = m.fill.startsWith('url')?'#e3c574':m.fill;
+    h = `<h3>Komplekts tavā stilā</h3><div class="muted note" style="margin:0 0 10px">Stils ir fonts + krāsa + materiāls. Tas aizpilda visu komplekta produktu laukus. Liekos var izņemt, grozā visi reizē, komplekta atlaide paliek.</div>
+    <div class="seg">${Object.keys(ST).map(k=>`<button class="${P.style===k?'on':''}" data-act="pstyle" data-arg="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>
+    <div class="kit" style="margin-top:12px">${prod.map(([n,k])=>`<div class="p ${P.skip.has(k)?'off':''}"><svg viewBox="0 0 100 90"><rect x="${k==='glass'?8:k==='name'?10:18}" y="${k==='glass'?34:k==='name'?24:10}" width="${k==='glass'?84:k==='name'?80:64}" height="${k==='glass'?22:k==='name'?42:70}" rx="5" fill="${fill}" stroke="#0001"/><text x="50" y="${k==='num'?58:k==='glass'?50:k==='name'?52:44}" text-anchor="middle" font-family="${ff}" font-size="${k==='num'?30:k==='glass'?11:k==='name'?16:11}" fill="${m.ink}">${k==='num'?'3':k==='invite'?esc(P.title):k==='glass'?'Līga':'Jānis'}</text></svg>${n}<div><button class="btn alt sm" style="margin-top:4px;padding:3px 8px" data-act="pskip" data-arg="${k}">${P.skip.has(k)?'Atgriezt':'Izņemt'}</button></div></div>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="ptoast" data-arg="${4-P.skip.size} produkti grozā ar komplekta atlaidi">Visu grozā</button><span class="note" style="margin:0">${m.n}${m.days?` · +${m.days} dienas, jo tonis tiek pasūtīts`:' · noliktavā'}</span></div>`; }
+  if (P.tool==='vendors') h = `<h3>Pakalpojumi ballītei</h3><div class="muted note" style="margin:0 0 10px">Vietējie pakalpojumu sniedzēji tieši no ballītes: saimnieks nosūta pieprasījumu ar datumu un viesu skaitu.</div>
+    ${[['📸','Fotogrāfs','Cēsis un apkārtne'],['🎂','Kūkas un saldie galdi','Pasūtījumi no 10 personām'],['🎈','Dekori un baloni','Uzstādīšana uz vietas'],['🎵','DJ un mūziķi','Vakara programma']].map(([ic,n,s],i)=>`<div class="card" style="padding:10px 12px;box-shadow:none;margin-bottom:6px;display:flex;gap:10px;align-items:center"><span style="font-size:22px">${ic}</span><div style="flex:1"><b>${n}</b><div class="note" style="margin:0">${s}</div></div><button class="btn sm ${P.vend===i?'mint':'alt'}" data-act="pvend" data-arg="${i}">${P.vend===i?'Nosūtīts ✓':'Pieprasīt'}</button></div>`).join('')}`;
+  if (P.tool==='privacy') h = `<h3>Kas redz ballīti</h3><div class="muted note" style="margin:0 0 10px">Ballīšu lapas nekad nav sitemap. Saimnieks izvēlas, cik atvērta ir lapa.</div>
+    ${[['public','Ikviens ar saiti','Viesi var pārsūtīt saiti citiem; atvērtais RSVP'],['link','Tikai ar ielūguma saitēm','Katram viesim sava saite; QR pie galda joprojām atrod vietu'],['hidden','Paslēpta','Redz tikai saimnieks; viesu lapa aizvērta']].map(([k,n,s])=>`<label class="card" style="padding:10px 12px;box-shadow:none;margin-bottom:6px;display:flex;gap:10px;cursor:pointer;${P.privacy===k?'border-color:var(--ink)':''}"><input type="radio" name="priv" data-act="ppriv" data-arg="${k}" ${P.privacy===k?'checked':''}><span><b>${n}</b><div class="note" style="margin:0">${s}</div></span></label>`).join('')}
+    <div class="note">${kidsType()?'Bērnu ballītei bērna vārdu viesi redz kā iniciāli.':''} Interaktīvā pamācība saimniekam parāda katru rīku; jaunie rīki atzīmēti "Jaunums".</div>`;
+  $('#host').innerHTML = h;
+}
+function renderGuestPhone(){
+  const t = ptype(); let who='Viesis', cls='b', url='digi.party/p/annas-40', inner='';
+  const head = `<div class="ticket" style="background:${ECARD[t[2]]};min-height:120px;padding:14px;border-radius:14px"><div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.85">${t[1]}</div><h3 style="font-size:22px;margin-top:4px">${esc(P.title)}</h3><div class="meta" style="font-size:12px">${lvDate(P.date)}</div></div>`;
+  if (P.tool==='invite' || P.tool==='rsvp'){ const r = P.rsvp; inner = head + `<div class="box"><b>Vai nāksi?</b><div class="grid2" style="margin-top:6px"><button class="sbtn ${r.ans==='yes'?'mint':'alt'}" data-act="prsvp" data-arg="yes">Nākšu</button><button class="sbtn ${r.ans==='no'?'pink':'alt'}" data-act="prsvp" data-arg="no">Nevarēšu</button></div>
+    ${r.ans==='yes'?`<div class="lbl" style="margin-top:8px">Cik jūs būsiet?</div><div class="row">${[1,2,3,4].map(n=>`<button class="btn sm ${r.count===n?'':'alt'}" data-act="pcount" data-arg="${n}">${n}</button>`).join('')}</div>${Array.from({length:r.count-1},(_,i)=>`<input class="sinp" data-pname="${i+1}" placeholder="Pavadoņa vārds" value="${esc(r.names[i+1]||'')}">`).join('')}`:''}</div>
+    <div class="box soft">📍 ${t[0]==='wedding'?'Ceremonija un svinības · "Kā nokļūt"':'Vecā dzirnava · "Kā nokļūt"'}<br>📅 Pievienot kalendāram</div>`; }
+  if (P.tool==='tables'){ url='digi.party/p/annas-40/vieta'; const q = (S.seatQ||''); const all = Object.entries(P.tables).flatMap(([t,g])=>g.map(n=>[n,t]));
+    const hits = q.length>=3 ? all.filter(([n]) => n.toLowerCase().includes(q.toLowerCase())).slice(0,5) : [];
+    inner = `<h4>Atrodi savu vietu</h4><div class="muted">${esc(P.title)}</div><input class="sinp" id="seatq" placeholder="Tavs vārds (vismaz 3 burti)" value="${esc(q)}">${hits.map(([n,t])=>`<div class="box" style="text-align:center"><b style="font-size:16px">${n}</b><div style="font:700 36px var(--display)">Galds ${t}</div></div>`).join('') || (q.length>=3?'<div class="muted" style="margin-top:8px">Neatradu. Pajautā saimniekam.</div>':'<div class="muted" style="margin-top:8px">Pamēģini: "Anna", "Elz", "Ilz"</div>')}<div class="muted" style="margin-top:10px">Bez garumzīmēm un reģistra, jebkurā alfabētā.</div>`; }
+  if (P.tool==='bar'){ url='digi.party/p/annas-40/bars'; inner = `<h4>🍸 Bāra karte</h4><div class="muted">${esc(P.title)}</div>${P.drinks.map(d=>`<div class="box"><b>${esc(d.c||d.n)}</b> ${d.na?'<span class="tag m">bez alkohola</span>':''}<div class="muted">${esc(d.i)}</div></div>`).join('')}`; }
+  if (P.tool==='wishes'){ inner = head + `<div class="box"><b>Atstāj novēlējumu</b><div class="muted">Balss līdz 2 min vai video līdz 1 min</div>
+    <div class="grid2" style="margin-top:6px"><button class="sbtn ${S.recBusy?'pink':''}" data-act="${S.recBusy?'rec-stop':'pwish-rec'}">${S.recBusy?'■ '+fmt(S.recT):'🎙️ Balss'}</button><button class="sbtn alt" data-act="pwish-sample">♪ Paraugs</button></div>
+    ${S.recErr?`<div class="err">${esc(S.recErr)}</div>`:''}<div class="muted" style="margin-top:6px">Ja mikrofons nav atļauts, var izvēlēties failu no telefona.</div></div>`; }
+  if (P.tool==='slideshow'){ inner = head + `<div class="box"><b>📷 Pievieno bildi</b><div class="muted">Tā parādīsies uz lielā ekrāna nākamā${P.approve?' pēc apstiprināšanas':''}.</div><button class="sbtn pink" data-act="pslide-add">Izvēlēties bildi</button></div>`; }
+  if (P.tool==='kit'){ who='Saimnieks'; cls='s'; url='digi.party/veikals/komplekts'; inner = `<h4>Komplekts: ${esc(P.title)}</h4><div class="muted">Stils: ${P.style}</div><div class="box soft">Vārdi un datums ievadīti vienreiz un ielikti visos produktos. Galda numuri un vārdu kartes ņem vārdus no galdu plāna.</div><div class="box">${['Ielūgums','Galda numurs × 3','Vārdu karte × 22','Glāžu marķieris × 22'].map((n,i)=>`<div class="li">${P.skip.has(['invite','num','name','glass'][i])?'☐':'☑'} ${n}</div>`).join('')}</div>`; }
+  if (P.tool==='vendors'){ who='Pakalpojumu sniedzējs'; cls='m'; url='digi.party/studija'; inner = `<h4>Studija</h4><div class="muted">Pieprasījumi</div>${P.vend!=null?`<div class="box" style="border-color:#3f9c78"><span class="tag m">Jauns</span><div><b>${esc(P.title)}</b></div><div class="muted">${lvDate(P.date)} · 40 viesi · ${ptype()[1]}</div><div class="grid2" style="margin-top:6px"><button class="sbtn mint" data-act="ptoast" data-arg="Piedāvājums nosūtīts saimniekam">Atbildēt</button><button class="sbtn alt">Vēlāk</button></div></div>`:'<div class="muted" style="margin-top:20px">Vēl nav pieprasījumu. Nosūti tos no saimnieka puses.</div>'}`; }
+  if (P.tool==='privacy'){ inner = P.privacy==='hidden' ? `<div style="text-align:center;padding-top:80px"><div style="font-size:38px">🙈</div><h4>Šī ballīte nav redzama</h4></div>` : head + `<div class="box soft">${P.privacy==='link'?'Tu atvēri savu ielūguma saiti: "Sveiks, Toms!"':'Atvērts ar parasto saiti'}</div>`; }
+  $('#gphone').innerHTML = phone(who, cls, url, inner);
+}
+
+/* ───────── tag view ───────── */
+const T = { target:'memory', scans:12, time:4, activated:true };
+const TARGETS = { memory:['Atmiņu lapa','m/vestule-k7q2'], sound:['Skaņas lapa','s/mammas-balss'], greeting:['Grupas sveiciens','g/anna-40'], party:['Ballītes vieta','p/annas-40/vieta'], blocked:['Slēgta (panelis)',''] };
+function renderTag(){
+  $('#tagflow').innerHTML = `<h3>Ceļš</h3><div class="flow" style="margin-top:8px">${['Pasūtījums','Tags /T/K7Q2MD','QR lāzera failā + NFC saraksts','Kartīte ar kodu','Aktivizē: kods + e-pasts + PIN','Skenējumi','Glabāšana 3 gadi'].map((n,i,a)=>`<span class="node">${n}</span>${i<a.length-1?'<span class="arr">→</span>':''}`).join('')}</div>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:18px;margin-top:16px;align-items:start">
+      <div style="text-align:center">${qrBlock('tag',150)}<div class="note">digi.party/T/K7Q2MD</div></div>
+      <div><dl class="kv"><dt>Aktivizēts</dt><dd>${T.activated?'jā, īpašnieks tavs@epasts.lv':'nē, gaida kodu'}</dd><dt>Mērķis</dt><dd>${TARGETS[T.target][0]}</dd><dt>Skenējumi</dt><dd>${T.scans}</dd><dt>NFC</dt><dd>NTAG215, adrese ierakstīšanas sarakstā</dd></dl>
+      <div class="lbl">Mainīt mērķi pēc izgatavošanas</div><div class="seg">${Object.entries(TARGETS).map(([k,[n]])=>`<button class="${T.target===k?'on':''}" data-act="ttarget" data-arg="${k}">${n}</button>`).join('')}</div>
+      <div class="row" style="margin-top:12px"><button class="btn pink" data-act="tscan">📱 Noskenēt</button><label class="row"><input type="checkbox" data-act="tact" ${T.activated?'checked':''}> aktivizēts</label></div>
+      <div class="note">Kods uz koka nemainās. Ja kods pazūd, panelī izsniedz jaunu; anulēts tags QR vairs neatver.</div></div></div>`;
+  const y = T.time/12; const state = y < 2.92 ? ['Aktīva','mint'] : y < 3 ? ['Drīz beigsies: e-pasts 30 un 7 dienas iepriekš','sun'] : y < 3.5 ? ['Aizvērta: var pagarināt, saturs vēl ir','pink'] : ['Saturs dzēsts (6 mēneši pēc beigām)','pink'];
+  $('#tagtime').innerHTML = `<h3>Glabāšanas laiks</h3><div class="muted note" style="margin:0">Velc slīdni, lai redzētu, kas notiek ar lapu laika gaitā.</div>
+    <div class="timeline"><div class="bar"></div>${[[0,'Aktivizēta'],[28.6,'1 gads'],[57.1,'2 gadi'],[85.7,'3 gadi'],[100,'+6 mēn.']].map(([p,n])=>`<span class="mk" style="left:${p}%">${n}</span>`).join('')}</div>
+    <input type="range" min="0" max="42" value="${T.time}" data-act="ttime">
+    <div class="row" style="justify-content:space-between;margin-top:8px"><b>${Math.floor(T.time/12)} g. ${T.time%12} mēn.</b><span class="pill ${state[1]}">${state[0]}</span></div>
+    <div class="row" style="margin-top:12px"><button class="btn alt sm" data-act="ttoast" data-arg="Vēl 3 gadi">Pagarināt</button><button class="btn alt sm" data-act="ttoast" data-arg="ZIP gatavojas">ZIP</button><button class="btn alt sm" data-act="ttoast" data-arg="Saite jaunajam īpašniekam nosūtīta">Nodot</button></div>`;
+  renderTagPhone(y);
+}
+function renderTagPhone(y = T.time/12){
+  let inner, url = 'digi.party/T/K7Q2MD', who = 'Kas noskenē', cls = 'b';
+  if (T.target==='blocked') inner = `<div style="text-align:center;padding-top:80px"><div style="font-size:38px">⛔</div><h4>Lapa nav pieejama</h4><div class="muted">Slēgta panelī. Saturs paliek, lapu var atvērt atpakaļ.</div></div>`;
+  else if (!T.activated) inner = `<h4>Aktivizē savu lapu</h4><div class="muted">Ievadi kodu no kartītes</div><input class="sinp" placeholder="XXXX-XXXX"><input class="sinp" placeholder="E-pasts"><button class="sbtn pink" data-act="tact-on">Aktivizēt</button>`;
+  else if (y >= 3) inner = `<div style="text-align:center;padding-top:80px"><div style="font-size:38px">🗝️</div><h4>Lapas glabāšana beigusies</h4><div class="muted">${y<3.5?'Īpašnieks var to pagarināt.':'Saturs ir dzēsts.'}</div></div>`;
+  else { url = 'digi.party/'+TARGETS[T.target][1]; inner = `<span class="tag m">Pāradresēts</span><h4 style="margin-top:8px">${TARGETS[T.target][0]}</h4><div class="muted">${url}</div><span class="ph" style="aspect-ratio:4/3;margin-top:10px">${scene({memory:0,sound:4,greeting:1,party:5}[T.target])}</span><div class="box soft">Skenējums Nr. ${T.scans} saskaitīts.</div>`; }
+  $('#tphone').innerHTML = phone(who, cls, url, inner);
+}
+
+/* ───────── events ───────── */
+let toastT;
+function toast(msg, where = 'products'){
+  S.toast = msg; clearTimeout(toastT);
+  rerenderPhone(where);
+  toastT = setTimeout(() => { S.toast = ''; rerenderPhone(where); }, 2200);
+}
+function rerenderPhone(where){ if (where==='portal') renderGuestPhone(); else if (where==='tag') renderTagPhone(); else renderPhone(); }
+
+function startRec(onDone, where = 'products'){
+  S.recErr = ''; Player.stop(); S.playP = -1;
+  Rec.start({
+    onLevel:(l,t) => { if (!S.recBusy){ S.recBusy = true; S.recLevel = []; rerenderAll(where); } S.recLevel.push(Math.max(.04,l)); S.recT = t; drawLevel(); if (Math.floor(t*4) !== Math.floor((t-0.02)*4)) updateRecLabels(); },
+    onDone: clip => { S.recBusy = false; onDone(clip); rerenderAll(where); },
+    onError: msg => { S.recBusy = false; S.recErr = msg; rerenderAll(where); },
+  });
+}
+function updateRecLabels(){ document.querySelectorAll('[data-act="rec-stop"]').forEach(b => b.textContent = '■ ' + (b.closest('.scr') ? fmt(S.recT) : 'Apturēt')); const tm = document.querySelector('.rec .time'); if (tm) tm.innerHTML = `<span class="dot"></span> ${fmt(S.recT)} / 2:00`; }
+function rerenderAll(where){ if (where==='portal'){ renderHost(); renderGuestPhone(); } else { renderCustom(); refreshLive(); } }
+
+function playMain(clip, where){
+  if (Player.cur === clip){ Player.stop(); S.playP = -1; rerenderAll(where); return; }
+  if (!clip) return;
+  S.playP = 0; rerenderAll(where);
+  Player.play(clip, p => { S.playP = p; drawLevel(); updateProgress(); }, () => { S.playP = -1; rerenderAll(where); });
+}
+let lastProg = 0;
+function updateProgress(){ const now = performance.now(); if (now - lastProg < 120) return; lastProg = now; if (S.tab==='products') { const sc = $('#scr'); const top = sc ? sc.scrollTop : 0; renderPhone(); const sc2 = $('#scr'); if (sc2) sc2.scrollTop = top; if (['sound'].includes(S.kind)) renderItem(); } }
+
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const a = el.dataset.act, arg = el.dataset.arg;
+  if (el.tagName === 'INPUT' && !['pin','anniv','papprove','pcap','pqr','ppriv','tact'].includes(a)) return;
+  switch (a){
+    case 'tab': S.tab = arg; S.toast = ''; clearTimeout(toastT); document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.arg===arg)); document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id==='v-'+arg)); Player.stop(); S.playP=-1; if (arg==='portal') renderPortal(); if (arg==='tag') renderTag(); if (arg==='products') renderProducts(); break;
+    case 'kind': S.toast = ''; S.kind = arg; S.step = 0; S.greet.full = -1; S.pinOk = false; Player.stop(); S.playP = -1; renderProducts(); break;
+    case 'step': S.greet.full = -1; S.step = Math.max(0, Math.min(K().steps.length-1, +arg)); renderProcess(); renderPhone(); break;
+    case 'set': V()[el.dataset.k] = arg; renderCustom(); refreshLive(); break;
+    case 'pin': S.pin = el.checked; S.pinOk = false; renderCustom(); renderPhone(); break;
+    case 'pin-ok': S.pinOk = true; renderPhone(); break;
+    case 'anniv': S.anniv = el.checked; renderPhone(); break;
+    case 'toast': toast(arg); break;
+    case 'rec-start': startRec(c => { S.clip = c; }); break;
+    case 'rec-stop': Rec.stop(); break;
+    case 'rec-sample': S.recErr=''; S.clip = await Snd.tune(); rerenderAll('products'); break;
+    case 'play-main': case 'play-clip': if (!S.clip){ S.clip = await Snd.tune(); } playMain(S.clip, 'products'); break;
+    case 'dl': downloadWave(arg); break;
+    case 'greet-open': S.greet.open = !S.greet.open; renderCustom(); renderPhone(); toast(S.greet.open ? 'Saņēmējs tagad redz sveicienus' : 'Atkal "Te top pārsteigums"'); break;
+    case 'greet-rec': startRec(c => { S.clip = c; }); break;
+    case 'greet-send': { const n = ($('#gname')?.value || 'Tu').trim() || 'Tu', tx = $('#gtext')?.value || ''; S.greet.msgs.push({ n, t: S.clip ? 'voice' : 'text', text: tx, img: 5 }); S.greet.sent = true; renderCustom(); renderPhone(); break; }
+    case 'greet-again': S.greet.sent = false; renderPhone(); break;
+    case 'greet-undo': S.greet.msgs.pop(); S.greet.sent = false; renderCustom(); renderPhone(); toast('Tavs sveiciens izdzēsts'); break;
+    case 'greet-del': S.greet.msgs.splice(+arg,1); renderCustom(); renderPhone(); break;
+    case 'full': S.greet.full = +arg; renderPhone(); break;
+    case 'full-next': S.greet.full = (S.greet.full+1) % S.greet.msgs.length; renderPhone(); break;
+    case 'full-close': S.greet.full = -1; renderPhone(); break;
+    case 'cap': S.cap.sealed = arg!=='top'; S.cap.opened = arg==='open'; renderCustom(); renderPhone(); break;
+    case 'cap-rec': startRec(c => { S.clip = c; S.cap.msgs.push({n:'Tu', t:'voice'}); toast('Balss ielikta kapsulā'); }); break;
+    case 'cap-send': S.cap.msgs.push({n:'Tu', t:'text'}); renderPhone(); toast('Ielikts kapsulā. Atsaukt var līdz aizzīmogošanai.'); break;
+    case 'baby': { const n = +arg; S.baby.done.has(n) ? S.baby.done.delete(n) : S.baby.done.add(n); renderCustom(); renderPhone(); break; }
+    // portal
+    case 'ptool': P.tool = arg; S.recErr=''; renderPortal(); break;
+    case 'ptoast': toast(arg, 'portal'); break;
+    case 'prsvp': P.rsvp.ans = arg; renderHost(); renderGuestPhone(); break;
+    case 'pcount': P.rsvp.count = +arg; renderHost(); renderGuestPhone(); break;
+    case 'tpick': P.pick = P.pick===arg ? null : arg; renderHost(); break;
+    case 'tput': if (P.pick){ P.tables[arg].push(P.pick); P.free = P.free.filter(n => n!==P.pick); const over = P.tables[arg].length > P.cap; P.pick = null; renderHost(); renderGuestPhone(); if (over) toast('Galdā vietu pārsniegums', 'portal'); } break;
+    case 'drink-add': { const n = $('#dn').value.trim(); if (!n) return; P.drinks.push({ n, c:n, i:$('#di').value.trim() || '—', na:$('#dna').checked }); P.tool='bar'; renderHost(); renderGuestPhone(); break; }
+    case 'papprove': P.approve = el.checked; break;
+    case 'pwish-rec': startRec(c => { P.wishes.unshift({ n:'Tu', t:'voice', clip:c, wait:P.approve }); }, 'portal'); break;
+    case 'pwish-sample': { const c = await Snd.tune(1); P.wishes.unshift({ n:'Tu', t:'voice', clip:c, wait:P.approve }); renderHost(); toast(P.approve ? 'Novēlējums gaida apstiprināšanu' : 'Novēlējums ir albumā', 'portal'); break; }
+    case 'pplay': { const w = P.wishes[+arg]; if (w?.clip) Player.play(w.clip); break; }
+    case 'papp': P.wishes[+arg].wait = false; renderHost(); break;
+    case 'pint': P.interval = +arg; renderHost(); restartSlides(); break;
+    case 'pcap': P.captions = el.checked; renderHost(); break;
+    case 'pqr': P.slideQR = el.checked; renderHost(); break;
+    case 'pslide-add': P.slide = 7; renderHost(); toast(P.approve ? 'Bilde gaida apstiprināšanu, tad parādīsies nākamā' : 'Tava bilde ir nākamā uz ekrāna', 'portal'); break;
+    case 'pstyle': P.style = arg; renderHost(); renderGuestPhone(); break;
+    case 'pskip': P.skip.has(arg) ? P.skip.delete(arg) : P.skip.add(arg); renderHost(); renderGuestPhone(); break;
+    case 'pvend': P.vend = +arg; renderHost(); renderGuestPhone(); break;
+    case 'ppriv': P.privacy = arg; renderHost(); renderGuestPhone(); break;
+    // tag
+    case 'ttarget': T.target = arg; renderTag(); break;
+    case 'tscan': T.scans++; renderTag(); break;
+    case 'tact': T.activated = el.checked; renderTag(); break;
+    case 'tact-on': T.activated = true; renderTag(); break;
+    case 'ttoast': toast(arg, 'tag'); break;
+  }
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.k){ V()[el.dataset.k] = el.value; if (el.closest('#custom')) refreshLive(); else { renderItem(); const inp = el; } }
+  if (el.dataset.p){ P[el.dataset.p] = el.value; renderGuestPhone(); const t = $('#host .ticket h3'); if (t && el.dataset.p==='title') t.textContent = el.value; }
+  if (el.dataset.pname){ P.rsvp.names[+el.dataset.pname] = el.value; renderHost(); }
+  if (el.id === 'seatq'){ S.seatQ = el.value; const pos = el.selectionStart; if (S.tab==='portal') renderGuestPhone(); else renderPhone(); const n = $('#seatq'); if (n){ n.focus(); n.setSelectionRange(pos,pos); } }
+  if (el.dataset.act === 'ttime'){ T.time = +el.value; renderTag(); const r = $('#tagtime input[type=range]'); r && r.focus(); }
+});
+document.addEventListener('change', async e => {
+  const el = e.target;
+  if (el.id === 'recfile' && el.files[0]){ try { S.clip = await Snd.fromFile(el.files[0]); S.recErr=''; } catch(err){ S.recErr = 'Šo failu neizdevās nolasīt kā skaņu.'; } rerenderAll('products'); }
+  if (el.id === 'ptype'){ P.type = el.value; const t = ptype(); P.title = {wedding:'Anna & Jānis',company_party:'Gada noslēgums',reunion:'Klases salidojums',birthday:'Martas 6',graduation:'Izlaidums 2027',christening:'Kristības'}[t[0]] || P.title; renderPortal(); }
+});
+
+function downloadWave(fmt){
+  const v = V(), peaks = peaksNow(), svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 ${v.shape==='bar'?240:600}" width="1200" height="${v.shape==='bar'?480:1200}">${wave(peaks, v.shape, 20, 20, 560, v.shape==='bar'?200:560, '#33284f')}</svg>`;
+  const go = (href, name) => { const a = document.createElement('a'); a.href = href; a.download = name; a.click(); };
+  if (fmt==='svg'){ go(URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})), 'vilnis.svg'); return; }
+  const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const g = c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0); go(c.toDataURL('image/png'), 'vilnis.png'); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+let slideT;
+function restartSlides(){ clearInterval(slideT); slideT = setInterval(() => { if (S.tab==='portal' && P.tool==='slideshow'){ P.slide++; const proj = $('.proj'); if (proj) renderHost(); } }, P.interval*1000); }
+
+renderProducts(); restartSlides();
+</script>
+</body>
+</html>
